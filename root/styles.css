@@ -652,3 +652,9 @@ body.home .foot-links a{color:#E7E0FF}
   body.home .path{flex-direction:column;align-items:stretch;padding:16px}
   body.home .path .btn{justify-content:center;width:100%}
 }
+
+/* a11y: links inside running text must be distinguishable without color (WCAG 1.4.1) */
+main p a:not(.btn):not(.cta),main li a:not(.btn):not(.cta),main td a:not(.btn),.sub a,.lead a{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+body.home .tag:not(.live){color:#E7E0FF;background:rgba(255,255,255,.08);border-color:rgba(183,156,255,.45)}
+.navlinks a{white-space:nowrap}
+@media(min-width:720px) and (max-width:1120px){.navlinks{gap:12px}.navlinks a{font-size:14.5px}.nav-in{flex-wrap:wrap;gap:8px}}

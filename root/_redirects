@@ -15,3 +15,8 @@
 /terms-of-service /terms 301
 /mila.html https://mila.milatech.tech/ 301
 /mila https://mila.milatech.tech/ 301
+
+# Old one-page LeadMiner X page. The real LeadMiner X site is its own
+# subdomain; redirect the stale copy there (2026-12-02).
+/leadminerx https://leadminerx.milatech.tech/ 301
+/leadminerx/ https://leadminerx.milatech.tech/ 301
