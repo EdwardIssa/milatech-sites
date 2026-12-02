@@ -224,7 +224,7 @@ section .sub{color:var(--muted);text-align:center;max-width:640px;margin:0 auto 
 /* footer */
 footer{padding:52px 0 40px;background:var(--bg2)}
 .fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:28px;margin-bottom:36px}
-.fgrid h4{font-size:14px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+.fgrid h3,.fgrid h4{font-size:14px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
 .fgrid a{display:block;font-size:14.5px;color:#3A3468;margin-bottom:8px}
 .fgrid a:hover{color:var(--text)}
 .fbottom{border-top:1px solid var(--line);padding-top:24px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
@@ -328,3 +328,6 @@ button.btn:disabled{opacity:.6;cursor:wait}
 .familynav-links a.current{color:var(--accent-bright);background:#fff;border-color:rgba(122,37,244,.38);font-weight:800;box-shadow:0 2px 8px rgba(30,20,60,.08)}
 .familynav-links a.current:hover{color:var(--accent-bright);background:#fff}
 @media(max-width:640px){.familynav-in{gap:8px 10px}.familynav-links{gap:5px}.familynav-links a{padding:5px 10px;font-size:12.5px}}
+
+/* a11y: links in running text are underlined, not color-only (WCAG 1.4.1) */
+p a:not(.btn):not(.cta){text-decoration:underline;text-underline-offset:3px}
