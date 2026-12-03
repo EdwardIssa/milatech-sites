@@ -131,3 +131,6 @@ footer a{color:#C9C6BF!important}
 /* a11y: links in running text are underlined, not color-only (WCAG 1.4.1); readable green on dark */
 main p a:not(.btn):not([class]),main li a:not(.btn):not([class]),.mx-fine a,.updates-note a,footer p a,footer li a[href^="mailto:"]{text-decoration:underline;text-underline-offset:3px}
 .handoff-strip>strong{color:#4ADE80}
+/* Affiliate link card: the URL inherited --teal (charcoal) on the charcoal card and was unreadable */
+.lc-url{color:var(--gold)!important;font-family:var(--mono)}
+.lc-rows b{color:var(--ink)!important}
