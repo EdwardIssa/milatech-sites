@@ -112,9 +112,9 @@
       <p class="sub">Every request goes to the API base URL and carries your client key as a bearer token. Keys look like <span class="inline-code">mila_live_&hellip;</span> and carry the exclusive <span class="inline-code">sentiment</span> scope: a sentiment key works on the four endpoints below and nothing else, and no other kind of key works on them.</p>
     </div>
     <p><strong>Base URL</strong></p>
-    <div class="codeblock">https://tuedziedafdiwuuzzveo.supabase.co/functions/v1/api-v1</div>
+    <div class="codeblock" tabindex="0">https://tuedziedafdiwuuzzveo.supabase.co/functions/v1/api-v1</div>
     <p style="margin-top:16px"><strong>Authentication header</strong> (on every request)</p>
-    <div class="codeblock">Authorization: Bearer &lt;your-key&gt;</div>
+    <div class="codeblock" tabindex="0">Authorization: Bearer &lt;your-key&gt;</div>
     <div class="grid">
       <article class="card">
         <h3>How to get a key</h3>
@@ -204,11 +204,11 @@
     </div>
 
     <p><strong>Request &mdash; one poll&rsquo;s sentiment</strong></p>
-    <div class="codeblock">curl "https://tuedziedafdiwuuzzveo.supabase.co/functions/v1/api-v1/v1/sentiment/polls/7afca170-1529-4f49-85c1-f3f988e7b976" \
+    <div class="codeblock" tabindex="0">curl "https://tuedziedafdiwuuzzveo.supabase.co/functions/v1/api-v1/v1/sentiment/polls/7afca170-1529-4f49-85c1-f3f988e7b976" \
   -H "Authorization: Bearer &lt;your-key&gt;"</div>
 
     <p style="margin-top:20px"><strong>Response &mdash; a live poll still collecting its first votes</strong> (Detroit&rsquo;s Campus Martius holiday poll, 0 ballots at capture)</p>
-    <div class="codeblock">{
+    <div class="codeblock" tabindex="0">{
   "api_version": "v1",
   "generated_at": "&lt;ISO 8601 timestamp, stamped fresh on every response&gt;",
   "poll": {
@@ -235,7 +235,7 @@
     <p class="example-note">This poll is still open &mdash; its counts will move as votes arrive. See it live: <a href="https://app.milatech.tech/p/7afca170-1529-4f49-85c1-f3f988e7b976">app.milatech.tech/p/7afca170&hellip;</a></p>
 
     <p style="margin-top:24px"><strong>Response &mdash; a closed poll with a small real sample</strong> (&ldquo;Should Congress be banned from trading stocks?&rdquo;, 5 ballots: 4 / 1 / 0 &mdash; counts served, split withheld by the floor)</p>
-    <div class="codeblock">{
+    <div class="codeblock" tabindex="0">{
   "api_version": "v1",
   "generated_at": "&lt;ISO 8601 timestamp, stamped fresh on every response&gt;",
   "poll": {
@@ -262,7 +262,7 @@
 }</div>
 
     <p style="margin-top:24px"><strong>Format example &mdash; illustrative values only.</strong> At 10 or more ballots, <span class="inline-code">sample_state</span> reads <span class="inline-code">"sufficient"</span> and each option gains <span class="inline-code">share_percent</span>. Nothing else about the shape changes:</p>
-    <div class="codeblock">// Format example — illustrative values, not a real response
+    <div class="codeblock" tabindex="0">// Format example — illustrative values, not a real response
 { "id": "…", "label": "Yes", "position": 0, "votes": 25, "share_percent": 62.5 }</div>
   </section>
 

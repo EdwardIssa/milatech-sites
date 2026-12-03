@@ -194,11 +194,11 @@ section .sub{color:var(--muted);text-align:center;max-width:640px;margin:0 auto 
 .plan ul{list-style:none;margin:20px 0 28px;flex:1}
 .plan ul li{padding:8px 0;font-size:14.5px;color:#3A3468;border-bottom:1px solid var(--line)}
 .plan ul li::before{content:"✓ ";color:#00A651;font-weight:800}
-.plan ul li.no{opacity:.5}
+.plan ul li.no{color:var(--mut)}
 .plan ul li.no::before{content:"— ";color:var(--muted)}
 .coins{margin-top:44px;background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:30px}
 .coins h3{text-align:center;margin-bottom:6px;font-size:21px}
-.coins h3 .gold{color:#B97F06}
+.coins h3 .gold{color:#8A5D00}
 .coins p{text-align:center;color:var(--muted);font-size:14.5px;margin-bottom:22px}
 .coinrow{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
 .coin{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 22px;text-align:center;min-width:130px;box-shadow:var(--shadow)}
@@ -234,6 +234,7 @@ footer{padding:52px 0 40px;background:var(--bg2)}
 .legal{max-width:780px;margin:0 auto;padding:64px 22px}
 .legal h1{font-size:33px;margin-bottom:6px}
 .legal .meta{color:var(--muted);font-size:14.5px;margin-bottom:28px}
+.legal .meta a,.legal li a,.legal p a{text-decoration:underline;text-underline-offset:2px}
 .legal h2{font-size:21px;margin:34px 0 10px;text-align:left;color:var(--text)}
 .legal p,.legal li{color:#3A3468;font-size:15.5px}
 .legal ul{margin:10px 0 10px 20px}

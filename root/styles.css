@@ -399,7 +399,7 @@ video.walkthrough{width:100%;max-width:760px;display:block;margin:0 auto;border-
 .form-note{font-size:14.5px;color:var(--muted)}
 .form-error{font-size:15px;font-weight:700;color:#C81E1E}
 .form-success{padding:22px;border-radius:16px;background:rgba(0,213,99,.10);border:1px solid rgba(0,213,99,.4);font-size:16.5px;color:var(--ink)}
-.article-meta{font-size:14px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:#B97F06;margin-bottom:14px}
+.article-meta{font-size:14px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:#8A5D00;margin-bottom:14px}
 .article-body p{max-width:68ch;margin-bottom:18px;font-size:17.5px}
 .article-body h2{font-size:clamp(24px,3.4vw,32px);margin:34px 0 12px;letter-spacing:-.5px}
 .article-body ul{max-width:68ch;margin:0 0 18px 22px}
