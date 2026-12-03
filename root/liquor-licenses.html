@@ -41,7 +41,7 @@
    {"@type":"ListItem","position":3,"name":"Liquor Licenses","item":"https://milatech.tech/liquor-licenses"}]},
   {"@type":"Service","name":"Liquor License Listing and Market Report Services","provider":{"@id":"https://milatech.tech/#org"},"areaServed":"United States",
    "offers":[
-    {"@type":"Offer","name":"License Market Report","price":"50","priceCurrency":"USD","description":"Written report on one county: licenses for sale and in escrow, asking prices where public, comparable values, and an opening offer number."},
+    {"@type":"Offer","name":"License Market Report","price":"50","priceCurrency":"USD","url":"https://buy.stripe.com/00wdR81IFfD35wkbKo3gk0h","description":"Written report on one county: licenses for sale and in escrow, asking prices where public, comparable values, and an opening offer number."},
     {"@type":"Offer","name":"Seller Listing","price":"0","priceCurrency":"USD","description":"Free listing for a liquor license for sale, any state. Seller contact details are never published; inquiries route through Mila Tech."},
     {"@type":"Offer","name":"Michigan Broker Standard Pack of 25","price":"499","priceCurrency":"USD","url":"https://milatech.gumroad.com/l/hcqns","description":"25 priced Michigan liquor license listings across 10 counties. Licensed for the buying brokerage's own use only."},
     {"@type":"Offer","name":"Michigan Broker Premium Pack of 25","price":"999","priceCurrency":"USD","url":"https://milatech.gumroad.com/l/aofuuw","description":"Standard Pack plus 22 St. Clair County licenses in MLCC escrow. Licensed for the buying brokerage's own use only."}]},
@@ -91,7 +91,7 @@
       <h1 id="hero-title">The asking price is <span class="amber">the start</span> of the story.</h1>
       <p class="lead">Licenses trade county by county under state quotas. Most listings carry a broker markup, and some of the best deals sit in escrow at the state, never advertised. We find them, price them against what your county actually pays, and help you work the deal.</p>
       <div class="btnrow">
-        <a class="btn gold" href="#start" data-tab="report">Get the $50 county report <span class="arr" aria-hidden="true">&rarr;</span></a>
+        <a class="btn gold" href="https://buy.stripe.com/00wdR81IFfD35wkbKo3gk0h" rel="noopener">Get the $50 county report <span class="arr" aria-hidden="true">&rarr;</span></a>
         <a class="btn" href="#start" data-tab="sell">List your license free <span class="arr" aria-hidden="true">&rarr;</span></a>
       </div>
       <div class="trust">
@@ -177,7 +177,7 @@
       <h2 id="how-title">Numbers first. Offers second.</h2>
     </div>
     <ol class="steps">
-      <li class="step rv"><span class="n">01 &middot; FREE</span><h3>Free first look</h3><p>Tell us your county and whether you are buying or selling. We tell you straight whether the numbers there can work for you, before you spend a dollar.</p></li>
+      <li class="step rv"><span class="n">01 &middot; FREE</span><h3>Free first look</h3><p>Tell us your county and whether you are buying or selling. We tell you straight whether the numbers there can work for you. Checkout is $50 through Stripe; if we can&rsquo;t cover your county, we refund in full.</p></li>
       <li class="step rv"><span class="n">02 &middot; $50</span><h3>License Market Report</h3><p>Every license for sale or sitting in escrow in your county, the asking price where one is public, what comparable licenses actually move for, and the number to open with. Yours to keep either way.</p></li>
       <li class="step rv"><span class="n">03 &middot; FLAT QUOTE</span><h3>The deal, priced up front</h3><p>If you go ahead, we quote the rest flat. We line up the buyer or seller, map the paperwork path, and work alongside your attorney through the state transfer and escrow.</p></li>
     </ol>
@@ -283,7 +283,7 @@
       </div>
       <div class="side-card"><span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2.5" stroke="currentColor" stroke-width="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="2"/></svg></span><div><b>Private by default</b><p>Stored in our lead system, seen only by Mila Tech, never sold. Seller contact details are never published.</p></div></div>
       <div class="side-card"><span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6h16v12H4zM4 7l8 6 8-6" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><div><b>Prefer email?</b><p>Write to <a href="mailto:edward@milatech.tech">edward@milatech.tech</a>.</p></div></div>
-      <div class="side-card"><span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 4 6v6c0 4.4 3.4 8.4 8 9 4.6-.6 8-4.6 8-9V6l-8-3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><div><b>No pressure</b><p>The first look is free, and the report is yours to keep whether or not you go ahead.</p></div></div>
+      <div class="side-card"><span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 4 6v6c0 4.4 3.4 8.4 8 9 4.6-.6 8-4.6 8-9V6l-8-3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><div><b>No pressure</b><p>Secure checkout by Stripe. If we can&rsquo;t cover your county, we refund in full. The report is yours to keep.</p></div></div>
     </div>
 
     <div class="panel rv">
@@ -297,8 +297,7 @@
         <!-- BUYER REPORT -->
         <div class="pane" id="pane-report" role="tabpanel" aria-labelledby="tab-report">
           <form class="lead" id="report-form" novalidate data-kind="report">
-            <div class="form-head"><h3>Request your county report</h3><p>Start with a free first look. We confirm what we hold in your county before any charge.</p></div>
-            <!-- CONFIRM(Edward): how the $50 is collected (pay link after confirming the county, or a Gumroad product). The copy above only promises "before any charge". -->
+            <div class="form-head"><h3>Request your county report</h3><p>Optional: tell us your county first. Or go straight to checkout.</p></div>
             <div class="form-grid">
               <div class="field"><label for="report-name">Full name <span class="req">*</span></label><input id="report-name" type="text" autocomplete="name" required></div>
               <div class="field"><label for="report-email">Email <span class="req">*</span></label><input id="report-email" type="email" autocomplete="email" inputmode="email" required></div>
@@ -311,11 +310,13 @@
             <div class="hp" aria-hidden="true"><label for="report-website">Website</label><input id="report-website" type="text" tabindex="-1" autocomplete="off"></div>
             <div class="form-actions">
               <p class="form-error" id="report-error" role="alert" hidden></p>
-              <button class="btn gold block" type="submit" id="report-submit">Request my free first look <span class="arr" aria-hidden="true">&rarr;</span></button>
-              <p class="form-note">We reply by email. The $50 report is optional and only starts once you say go.</p>
+              <button class="btn block" type="submit" id="report-submit">Send my county details <span class="arr" aria-hidden="true">&rarr;</span></button>
+              <p class="form-note">This is optional. We&rsquo;ll reply by email with what we hold in your county.</p>
+              <a class="btn gold block" href="https://buy.stripe.com/00wdR81IFfD35wkbKo3gk0h" rel="noopener">Get the $50 county report <span class="arr" aria-hidden="true">&rarr;</span></a>
+              <p class="form-note">Secure checkout by Stripe. If we can&rsquo;t cover your county, we refund in full.</p>
             </div>
           </form>
-          <div class="result" id="report-success" hidden tabindex="-1"><b>Request received.</b><p>We&rsquo;ll reply with what we hold in your county and whether the numbers can work for you.</p></div>
+          <div class="result" id="report-success" hidden tabindex="-1"><b>Request received.</b><p>We&rsquo;ll reply with what we hold in your county. When you&rsquo;re ready, checkout is $50 through Stripe. If we can&rsquo;t cover your county, we refund in full.</p><a class="btn gold" href="https://buy.stripe.com/00wdR81IFfD35wkbKo3gk0h" rel="noopener">Get the $50 county report <span class="arr" aria-hidden="true">&rarr;</span></a></div>
           <div class="result warn" id="report-fallback" hidden tabindex="-1"><b>Our form system didn&rsquo;t respond, but your request isn&rsquo;t lost.</b><p>Send it by email instead. It opens in your mail app with everything you entered filled in.</p><a class="btn primary" id="report-mailto" href="mailto:edward@milatech.tech">Email my request <span class="arr" aria-hidden="true">&rarr;</span></a></div>
         </div>
 
@@ -423,7 +424,7 @@
       <h2 id="cta-title" style="margin-top:16px">See every license in your county, priced.</h2>
       <p>One county, one report, the real numbers, and the figure to open with.</p>
       <div class="btnrow">
-        <a class="btn gold" href="#start" data-tab="report">Get the $50 county report <span class="arr" aria-hidden="true">&rarr;</span></a>
+        <a class="btn gold" href="https://buy.stripe.com/00wdR81IFfD35wkbKo3gk0h" rel="noopener">Get the $50 county report <span class="arr" aria-hidden="true">&rarr;</span></a>
         <a class="btn" href="#start" data-tab="sell">List your license free</a>
       </div>
     </div>
@@ -525,7 +526,7 @@
             "State: " + v("report-state"), "County: " + v("report-county"), "License wanted: " + v("report-type"), "Notes: " + (v("report-notes") || "-")].join("\n") };
       },
       subject: function () { return "License report request \u2014 " + v("report-state") + " " + v("report-county"); },
-      label: "Request my free first look"
+      label: "Send my county details"
     },
     sell: {
       required: ["seller-name", "seller-email", "seller-phone", "seller-state", "seller-county", "seller-license-type", "seller-consent"],
