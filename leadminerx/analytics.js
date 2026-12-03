@@ -64,7 +64,7 @@
       '#mt-cookie-bar a{color:#FFC531;text-decoration:underline}' +
       '#mt-cookie-bar .mt-cookie-btns{display:flex;gap:8px}' +
       '#mt-cookie-bar button{cursor:pointer;border-radius:999px;padding:10px 18px;min-height:44px;min-width:44px;font:600 14px system-ui,-apple-system,"Segoe UI",sans-serif}' +
-      '#mt-cookie-bar .mt-cookie-accept{background:#FF6B1A;border:1px solid #FF6B1A;color:#fff}' +
+      '#mt-cookie-bar .mt-cookie-accept{background:#C2410C;border:1px solid #C2410C;color:#fff}' +
       '#mt-cookie-bar .mt-cookie-decline{background:transparent;border:1px solid #FAF6EF;color:#FAF6EF}';
     document.head.appendChild(style);
 
