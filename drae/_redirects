@@ -1,0 +1,14 @@
+# This folder is not the live drae.milatech.tech worker.
+# If it is ever served, send people to MILA Polls.
+
+/ https://milatech.tech/ 301
+/index.html https://milatech.tech/ 301
+/enterprise https://milatech.tech/ 301
+/enterprise/ https://milatech.tech/ 301
+/enterprise.html https://milatech.tech/ 301
+/contact https://milatech.tech/ 301
+/contact/ https://milatech.tech/ 301
+/contact.html https://milatech.tech/ 301
+/details https://milatech.tech/ 301
+/details/ https://milatech.tech/ 301
+/details.html https://milatech.tech/ 301
