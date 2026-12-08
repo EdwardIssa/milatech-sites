@@ -1,14 +1,9 @@
-# milatech.tech/fix-tracker lives on the MILA subdomain (the tracker is a
-# MILA product page). Added 2026-11-08: the root URL 404'd while links and
-# people kept landing on it. Canonical tracker:
+# milatech.tech/fix-tracker lives on the MILA subdomain.
 /fix-tracker https://mila.milatech.tech/fix-tracker.html 301
 /fix-tracker/ https://mila.milatech.tech/fix-tracker.html 301
 /fix-tracker.html https://mila.milatech.tech/fix-tracker.html 301
 
-# Legacy/ghost URLs surfaced by Google Search Console (2026-11-09): common
-# pre-site-era patterns that 404'd. Targets are the real pages that exist
-# today; both the .html form Google reported and the extensionless form
-# (which the platform 307 lands on) are covered.
+# Legacy aliases.
 /privacy-policy.html /privacy 301
 /privacy-policy /privacy 301
 /terms-of-service.html /terms 301
@@ -16,7 +11,68 @@
 /mila.html https://mila.milatech.tech/ 301
 /mila https://mila.milatech.tech/ 301
 
-# Old one-page LeadMiner X page. The real LeadMiner X site is its own
-# subdomain; redirect the stale copy there (2026-12-02).
-/leadminerx https://leadminerx.milatech.tech/ 301
-/leadminerx/ https://leadminerx.milatech.tech/ 301
+# Retired pages and products (2026-12-08). Privacy, terms, support,
+# /dealhawk/privacy, and /leadminerx/privacy|terms stay put.
+
+/products / 301
+/products/ / 301
+/products.html / 301
+/services / 301
+/services/ / 301
+/services.html / 301
+/about / 301
+/about/ / 301
+/about.html / 301
+/contact / 301
+/contact/ / 301
+/contact.html / 301
+/brands / 301
+/brands/ / 301
+/brands.html / 301
+/brands-api / 301
+/brands-api/ / 301
+/brands-api.html / 301
+/insights / 301
+/insights/ / 301
+/insights.html / 301
+/insights-election-night / 301
+/insights-election-night/ / 301
+/insights-election-night.html / 301
+/insights-guest-voting / 301
+/insights-guest-voting/ / 301
+/insights-guest-voting.html / 301
+/insights-model-drift-governance / 301
+/insights-model-drift-governance/ / 301
+/insights-model-drift-governance.html / 301
+/insights-settlement-money / 301
+/insights-settlement-money/ / 301
+/insights-settlement-money.html / 301
+/drae / 301
+/drae/ / 301
+/drae.html / 301
+/loyal / 301
+/loyal/ / 301
+/loyal.html / 301
+/front-office / 301
+/front-office/ / 301
+/front-office.html / 301
+/liquor-licenses / 301
+/liquor-licenses/ / 301
+/liquor-licenses.html / 301
+/mila-tv / 301
+/mila-tv/ / 301
+/mila-tv.html / 301
+/demos/3g-home-exteriors / 301
+/demos/3g-home-exteriors/ / 301
+/demos/3g-home-exteriors.html / 301
+/demos/man-of-steel-resources / 301
+/demos/man-of-steel-resources/ / 301
+/demos/man-of-steel-resources.html / 301
+/demos/premier-roofing-and-renovations / 301
+/demos/premier-roofing-and-renovations/ / 301
+/demos/premier-roofing-and-renovations.html / 301
+/demos / 301
+/demos/ / 301
+/leadminerx / 301
+/leadminerx/ / 301
+/leadminerx/index.html / 301
