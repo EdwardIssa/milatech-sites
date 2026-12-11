@@ -73,12 +73,6 @@
      "name": "Free",
      "price": "0",
      "priceCurrency": "USD"
-    },
-    {
-     "@type": "Offer",
-     "name": "MILA Premium (monthly)",
-     "price": "2.99",
-     "priceCurrency": "USD"
     }
    ],
    "publisher": {
@@ -119,8 +113,8 @@
   <div class="wrap">
     <div>
       <div class="kicker">Interactive demo</div>
-      <h1>Interactive demo<br><span class="hl">(simulated).</span></h1>
-      <p class="lead">Sixty seconds on the clock. Pick a side and watch the results move as votes roll in — this is exactly how a MILA flash poll feels.</p>
+      <h1>Interactive demo<br><span class="hl">Your tap only.</span></h1>
+      <p class="lead">Sixty seconds on the clock. Pick a side. No fake voters roll in here — in the app, the split you see is real people who tapped a side.</p>
       <div class="btnrow">
         <a class="btn primary" href="#demo">Start the demo</a>
         <a class="btn ghost" href="features.html">How it works</a>
@@ -160,7 +154,7 @@
       </div>
 
       <div class="poll-meta">
-        <span><span class="live-dot">●</span> Simulated — <span id="votersNow">128</span> is an illustrative number, not live voters</span>
+        <span><span class="live-dot">●</span> Just your tap — no simulated voters</span>
         <span><strong id="totalVotes">0</strong> total votes</span>
       </div>
 
@@ -168,7 +162,7 @@
         Poll closed. <button class="btn primary" id="again" style="margin-left:8px">Run it again</button>
       </div>
     </div>
-    <p class="sim-note">Simulated demo — votes are illustrative and aren't counted anywhere. In the real app, every vote is live and every poll is real.</p>
+    <p class="sim-note">Demo only — this tap isn't counted anywhere. In MILA, every number is a real person who tapped a side. No fake counts, no padded totals.</p>
   </div>
 </section>
 
@@ -178,7 +172,7 @@
     <div class="grid">
       <div class="card"><h3>⚡ Real-time results</h3><p>Results move the instant votes land. No refresh, no waiting — the numbers are alive.</p></div>
       <div class="card"><h3>⏱ Flash polls</h3><p>1-minute and 5-minute polls turn any hot take into a sixty-second event.</p></div>
-      <div class="card"><h3>🪙 Stakes &amp; rewards</h3><p>In the app, votes earn coins and leaderboard points — coins have no cash value.</p></div>
+      <div class="card"><h3>✓ Real splits</h3><p>No earnings gimmicks, no payout promises, no invented numbers. Just the question, your tap, and the split.</p></div>
     </div>
   </div>
 </section>
@@ -186,7 +180,7 @@
 <section class="band">
   <div class="wrap">
     <h2>Ready for the real thing?</h2>
-    <p>The beta is live and free to try — vote from any link, no signup.</p>
+    <p>MILA is free on the App Store — vote on public polls as a guest, no account needed.</p>
     <div class="btnrow" style="justify-content:center">
       <a class="btn primary" href="https://apps.apple.com/us/app/mila-polls/id6831794707">Download on the App Store</a>
       <a class="btn ghost" href="pricing.html">See pricing</a>
@@ -209,7 +203,6 @@
 <script>
 (function(){
   var votes={yes:0,neutral:0,no:0}, voted=false, seconds=60, timerId=null, simId=null;
-  var weights={yes:.46,neutral:.14,no:.40};
   function fmt(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');}
   function total(){return votes.yes+votes.neutral+votes.no;}
   function render(){
@@ -218,23 +211,16 @@
     document.getElementById('yesBar').style.width=p.yes+'%';
     document.getElementById('neuBar').style.width=p.neutral+'%';
     document.getElementById('noBar').style.width=p.no+'%';
-    document.getElementById('yesPct').textContent=Math.round(p.yes)+'% · '+votes.yes;
-    document.getElementById('neuPct').textContent=Math.round(p.neutral)+'% · '+votes.neutral;
-    document.getElementById('noPct').textContent=Math.round(p.no)+'% · '+votes.no;
+    document.getElementById('yesPct').textContent=votes.yes+(votes.yes===1?' vote':' votes');
+    document.getElementById('neuPct').textContent=votes.neutral+(votes.neutral===1?' vote':' votes');
+    document.getElementById('noPct').textContent=votes.no+(votes.no===1?' vote':' votes');
     document.getElementById('totalVotes').textContent=total().toLocaleString();
   }
-  function seed(){votes={yes:214,neutral:63,no:188};render();}
+  function seed(){votes={yes:0,neutral:0,no:0};render();}
   function tick(){
     seconds--;
     document.getElementById('timer').textContent='⏱ '+fmt(Math.max(seconds,0));
-    document.getElementById('votersNow').textContent=90+Math.floor(Math.random()*80);
     if(seconds<=0){end();return;}
-  }
-  function simulate(){
-    var r=Math.random(),k=r<weights.yes?'yes':(r<weights.yes+weights.neutral?'neutral':'no');
-    votes[k]+=1+Math.floor(Math.random()*4);
-    if(voted)render();
-    simId=setTimeout(simulate,1200+Math.random()*2600);
   }
   function start(){
     seed();voted=false;seconds=60;
@@ -243,13 +229,12 @@
     document.getElementById('closed').style.display='none';
     document.getElementById('timer').textContent='⏱ 01:00';
     clearInterval(timerId);clearTimeout(simId);
-    timerId=setInterval(tick,1000);simulate();
+    timerId=setInterval(tick,1000);
   }
   function end(){
     clearInterval(timerId);clearTimeout(simId);
     document.getElementById('timer').textContent='⏱ 00:00';
     document.getElementById('closed').style.display='block';
-    document.getElementById('votersNow').textContent='0';
   }
   document.getElementById('voteBtns').addEventListener('click',function(e){
     if(e.target.tagName!=='BUTTON'||voted||seconds<=0)return;

@@ -91,12 +91,6 @@
      "name": "Free",
      "price": "0",
      "priceCurrency": "USD"
-    },
-    {
-     "@type": "Offer",
-     "name": "MILA Premium (monthly)",
-     "price": "2.99",
-     "priceCurrency": "USD"
     }
    ],
    "publisher": {
@@ -137,7 +131,7 @@
     <div>
       <div class="kicker">Free on the App Store</div>
       <h1>Real opinions,<br><span class="hl">in real time.</span></h1>
-      <p class="lead">Vote on live polls in five seconds — no signup, no cost, ever.</p>
+      <p class="lead">Vote on public polls in five seconds — free, and you can start as a guest with no account.</p>
       <div class="btnrow">
         <a class="btn primary" href="https://apps.apple.com/us/app/mila-polls/id6831794707">Download on the App Store</a>
       </div>
@@ -185,7 +179,7 @@
       </div>
 
       <div class="hd-meta">
-        <span><span class="hd-live">●</span> Simulated — <span id="hdVoters">128</span> is an illustrative number, not live voters</span>
+        <span><span class="hd-live">●</span> Just your tap — no simulated voters</span>
         <span><strong id="hdTotal">0</strong> total votes</span>
       </div>
 
@@ -193,7 +187,7 @@
         Poll closed. <button class="btn primary" id="hdAgain" style="margin-left:8px">Run it again</button>
       </div>
     </div>
-    <p class="hd-note">Simulated demo — votes are illustrative and aren't counted anywhere.</p>
+    <p class="hd-note">Demo only — this tap isn't counted anywhere. In MILA, every split is real votes, never padded totals.</p>
   </div>
 </section>
 
@@ -218,7 +212,7 @@
         <div class="phone-shot"><img src="01-auth.png" alt="MILA app sign-in screen" width="390" height="844" loading="lazy"></div>
         <div>
           <h3>Sign in</h3>
-          <p>Free forever tier. Premium when you want more.</p>
+          <p>Free to use. Start as a guest, make an account when you want to post your own polls.</p>
         </div>
       </div>
     </div>
@@ -228,7 +222,7 @@
 
 <section>
   <div class="wrap" style="text-align:center">
-    <p class="price-line">Free <span class="dim">· Premium $2.99/mo</span></p>
+    <p class="price-line">Free <span class="dim">· No in-app purchases</span></p>
     <p style="margin-top:14px"><a class="btn ghost" href="pricing.html">See pricing</a></p>
   </div>
 </section>
@@ -259,7 +253,6 @@
    scrolled into view so the 60 seconds are the visitor's own). */
 (function(){
   var votes={yes:0,neutral:0,no:0}, voted=false, seconds=60, timerId=null, simId=null, started=false;
-  var weights={yes:.46,neutral:.14,no:.40};
   function fmt(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');}
   function total(){return votes.yes+votes.neutral+votes.no;}
   function render(){
@@ -268,23 +261,16 @@
     document.getElementById('hdYesBar').style.width=p.yes+'%';
     document.getElementById('hdNeuBar').style.width=p.neutral+'%';
     document.getElementById('hdNoBar').style.width=p.no+'%';
-    document.getElementById('hdYesPct').textContent=Math.round(p.yes)+'% · '+votes.yes;
-    document.getElementById('hdNeuPct').textContent=Math.round(p.neutral)+'% · '+votes.neutral;
-    document.getElementById('hdNoPct').textContent=Math.round(p.no)+'% · '+votes.no;
+    document.getElementById('hdYesPct').textContent=votes.yes+(votes.yes===1?' vote':' votes');
+    document.getElementById('hdNeuPct').textContent=votes.neutral+(votes.neutral===1?' vote':' votes');
+    document.getElementById('hdNoPct').textContent=votes.no+(votes.no===1?' vote':' votes');
     document.getElementById('hdTotal').textContent=total().toLocaleString();
   }
-  function seed(){votes={yes:214,neutral:63,no:188};render();}
+  function seed(){votes={yes:0,neutral:0,no:0};render();}
   function tick(){
     seconds--;
     document.getElementById('hdTimer').textContent='⏱ '+fmt(Math.max(seconds,0));
-    document.getElementById('hdVoters').textContent=90+Math.floor(Math.random()*80);
     if(seconds<=0){end();return;}
-  }
-  function simulate(){
-    var r=Math.random(),k=r<weights.yes?'yes':(r<weights.yes+weights.neutral?'neutral':'no');
-    votes[k]+=1+Math.floor(Math.random()*4);
-    if(voted)render();
-    simId=setTimeout(simulate,1200+Math.random()*2600);
   }
   function start(){
     started=true;
@@ -294,13 +280,12 @@
     document.getElementById('hdClosed').style.display='none';
     document.getElementById('hdTimer').textContent='⏱ 01:00';
     clearInterval(timerId);clearTimeout(simId);
-    timerId=setInterval(tick,1000);simulate();
+    timerId=setInterval(tick,1000);
   }
   function end(){
     clearInterval(timerId);clearTimeout(simId);
     document.getElementById('hdTimer').textContent='⏱ 00:00';
     document.getElementById('hdClosed').style.display='block';
-    document.getElementById('hdVoters').textContent='0';
   }
   document.getElementById('hdVoteBtns').addEventListener('click',function(e){
     if(e.target.tagName!=='BUTTON'||voted||seconds<=0)return;
