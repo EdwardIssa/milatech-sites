@@ -593,8 +593,8 @@
   if (h === "sell" || h === "seller-intake") { select("sell"); }
   if (h === "broker-intake") { select("broker"); }
 
-  /* ---------- Forms (same endpoint and payload shape as the live page) ---------- */
-  var ENDPOINT = "https://api.owed.milatech.tech/enterprise-leads";
+  /* ---------- Forms: same-origin /api/liquor-leads (D1, see root/worker/index.js) ---------- */
+  var ENDPOINT = "/api/liquor-leads";
   var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   function v(id) { var n = $(id); return n ? n.value.trim() : ""; }
   function mark(ids) {
@@ -660,7 +660,7 @@
       err.hidden = true; fb.hidden = true;
       var bad = mark(c.required);
       if (bad) { err.textContent = c.err; err.hidden = false; bad.focus(); return; }
-      var body = c.build();
+      var body = c.build(); body.kind = kind; body.website = v(p + "-website");
       btn.disabled = true; btn.firstChild.textContent = "Sending\u2026 ";
       fetch(ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
         .then(function (r) { if (!r.ok) throw new Error("bad status"); form.hidden = true; var s = $(p + "-success"); s.hidden = false; s.focus(); })

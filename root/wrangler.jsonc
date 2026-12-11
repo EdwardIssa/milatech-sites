@@ -1,12 +1,25 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "milatech-root",
+  "main": "worker/index.js",
   "compatibility_date": "2026-11-13",
   "observability": {
     "enabled": true
   },
+  // Static site, unchanged. The worker script handles only
+  // POST /api/liquor-leads (liquor-licenses intake, 2026-12-11) and hands
+  // every other request back to these assets. worker/ is in .assetsignore
+  // so the script is never served as a file.
   "assets": {
-    "directory": "."
+    "directory": ".",
+    "binding": "ASSETS"
   },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "milatech-leads",
+      "database_id": "4312724a-def1-42bb-a192-b24cfcd9f6b8"
+    }
+  ],
   "previews": {}
 }
