@@ -1,0 +1,5 @@
+worker.js
+site/
+test/_w.mjs
+test/fixtures/
+test/out_e2e/
