@@ -39,6 +39,13 @@ details{background:#fff;border:1px solid #e6e8ef;border-radius:12px;padding:12px
 .mila b{display:block}.mila span{font-size:14px;color:#555b6e}.mila:hover{color:#1c1f26;border-color:#c7c9f5}
 footer{border-top:1px solid #e6e8ef;background:#fff}footer .bar{flex-wrap:wrap;font-size:14px;color:#777d90}footer a{color:#555b6e;margin-right:14px}
 .coin{width:150px;height:150px}.pick{font-size:30px;font-weight:800;text-align:center;padding:22px;background:#f3f4fd;border-radius:14px;margin-top:16px;min-height:90px}
+.keys{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:14px}.keys button{padding:13px 0;font-size:17px}
+.dice{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;min-height:56px}.die{display:inline-flex;align-items:center;justify-content:center;min-width:52px;height:52px;padding:0 8px;background:#fff;border:2px solid #4f46e5;border-radius:12px;font-weight:800;font-size:22px;color:#3730a3;box-shadow:0 2px 0 #c7c9f5;animation:pop .25s}
+@keyframes pop{from{transform:scale(.6) rotate(-20deg);opacity:0}to{transform:none;opacity:1}}
+.coinwrap{perspective:800px;width:150px;height:150px;margin:6px auto 12px}.coin{position:relative;width:150px;height:150px;transform-style:preserve-3d;transition:transform .95s cubic-bezier(.3,.7,.3,1);cursor:pointer}
+.face{position:absolute;inset:0;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:64px;font-weight:800;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:6px solid #b45309;color:#7c2d12}
+.fh{background:radial-gradient(circle at 35% 30%,#fde68a,#f59e0b)}.ft{background:radial-gradient(circle at 35% 30%,#e5e7eb,#9ca3af);border-color:#6b7280;color:#374151;transform:rotateY(180deg)}
+.cat h2{margin-top:0}
 @media(max-width:520px){nav a.hide{display:none}.tool{padding:16px}}'''
 
 def head(title,desc,path,ld=None):
@@ -53,8 +60,8 @@ def head(title,desc,path,ld=None):
     if ld: s+='<script type="application/ld+json">'+json.dumps(ld,ensure_ascii=False).replace('</','<\\/')+'</script>'
     s+='</head><body><header><div class="bar"><a class="logo" href="/">Mila<span>Tools</span></a><nav><a href="/">All tools</a><a class="hide" href="/about">About</a><a href="'+APP+'" rel="noopener">MILA app</a></nav></div></header><main>'
     return s
-def foot(js=''):
+def foot(js='',extra=''):
     s='<a class="mila" href="'+APP+'" rel="noopener"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#4f46e5"/><path d="M11 27V13h3l6 8 6-8h3v14h-3.5v-8.5L20 25l-5.5-6.5V27z" fill="#fff"/></svg><div><b>Settle debates with MILA</b><span>Ask a question, let people vote, see who is right. Free on iPhone.</span></div></a>'
-    s+='</main><footer><div class="bar"><div><a href="/">All tools</a><a href="/about">About</a><a href="/privacy">Privacy</a><a href="/contact">Contact</a><a href="'+APP+'" rel="noopener">Settle debates with MILA</a></div><div>&copy; 2026 Mila Tech LLC</div></div></footer>'
-    if js: s+='<script src="/app.js"></script><script>'+js+'</script>'
+    s+='</main><footer><div class="bar"><div><a href="/">All tools</a><a href="/about">About</a><a href="/privacy">Privacy</a><a href="/contact">Contact</a><a href="https://invoice.milatech.tech/">Invoice generator</a><a href="'+APP+'" rel="noopener">Settle debates with MILA</a></div><div>&copy; 2026 Mila Tech LLC</div></div></footer>'
+    if js: s+=('<script src="'+extra+'?v='+VER+'"></'+'script>' if extra else '')+'<script src="/app.js?v='+VER+'"></'+'script><script>'+js+'</'+'script>'
     return s+'</body></html>'

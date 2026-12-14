@@ -20,7 +20,7 @@ article='''<h2>Exact conversion factors</h2>
 <p>Height is often given as feet plus inches, such as 5 ft 9 in. To convert it, first turn it into inches (5 &times; 12 + 9 = 69 inches), then convert: 69 inches is 175.26 cm. Going the other way, divide centimeters by 2.54 to get inches, then divide by 12; the whole number is feet and the remainder is inches.</p>
 <h2>Nautical miles</h2>
 <p>A nautical mile is used at sea and in aviation. It was originally based on one minute of latitude, which is why it is longer than a standard mile, and it is now defined as exactly 1,852 meters. Speeds in knots are nautical miles per hour.</p>
-<p>For weights and temperatures, see the <a href="/weight-converter">weight converter</a> and <a href="/temperature-converter">temperature converter</a>.</p>''',
+<h2>Metric prefixes</h2><p>The metric system is built on powers of ten: a kilometer is 1,000 meters, a centimeter is one hundredth of a meter and a millimeter is one thousandth. That makes metric conversions a matter of moving the decimal point, while imperial units need the factors above.</p><p>For weights and temperatures, see the <a href="/weight-converter">weight converter</a> and <a href="/temperature-converter">temperature converter</a>.</p>''',
 faqs=[('How many centimeters are in an inch?','Exactly 2.54 centimeters.'),
 ('How many feet are in a meter?','About 3.28084 feet. One foot is exactly 0.3048 meters.'),
 ('How many kilometers are in a mile?','A mile is exactly 1.609344 kilometers, and a kilometer is about 0.621 miles.'),
@@ -46,7 +46,7 @@ article='''<h2>The exact definitions</h2>
 <p>In the UK and Ireland, body weight is often given in stone and pounds, such as 11 st 4 lb. To convert, multiply the stone by 14 and add the pounds (11 &times; 14 + 4 = 158 lb), then convert to kilograms: about 71.7 kg.</p>
 <h2>Tons and tonnes</h2>
 <p>"Ton" can mean different things. The US short ton is 2,000 pounds, the British long ton is 2,240 pounds, and the metric tonne is 1,000 kilograms (about 2,204.6 pounds). This converter uses the US short ton and the metric tonne. When reading shipping or vehicle specs, check which one is meant.</p>
-<h2>Weight or mass?</h2>
+<h2>Everyday examples</h2><p>A standard paperback weighs roughly 200 to 400 grams, a liter of water weighs one kilogram, and a loaf of bread is typically around 800 grams. Airlines often set checked bags limits in kilograms or pounds, so converting before you pack can save an excess baggage fee.</p><h2>Weight or mass?</h2>
 <p>Strictly speaking, kilograms and pounds measure mass, while weight is the force of gravity on that mass. In everyday use the words are interchangeable, and on Earth a kitchen or bathroom scale shows the same number either way. Fluid ounces are a different unit altogether, measuring volume, so for recipes use the <a href="/cooking-converter">cooking converter</a>.</p>''',
 faqs=[('How many pounds are in a kilogram?','About 2.20462 pounds. One pound is exactly 0.45359237 kilograms.'),
 ('How many grams are in an ounce?','About 28.35 grams.'),

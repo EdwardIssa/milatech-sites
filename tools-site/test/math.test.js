@@ -29,3 +29,28 @@ z=M.zonedToUtc(2026,1,15,9,0,'Asia/Kolkata');a.equal(z.toISOString(),'2026-01-15
 a.equal(M.tzOffset(new Date('2026-03-20T12:00:00Z'),'Europe/London'),0);a.equal(M.tzOffset(new Date('2026-03-20T12:00:00Z'),'America/New_York'),-240);
 a.equal(M.hms(3661),'1:01:01');
 console.log('ALL MATH TESTS PASSED');
+// ---- round 2 additions
+let c=M.compound(10000,5,10,12,0);near(c.balance,16470.09,0.01);c=M.compound(10000,5,10,12,200);near(c.balance,47526.55,0.01);near(c.contributed,34000);a.equal(c.rows.length,10);
+near(M.compound(1000,0,5,12,100).balance,7000);near(M.compound(1000,7,10,1,0).balance,1967.15,0.01);
+let wg=M.wage(25,'hour',40,5,52);near(wg.year,52000);near(wg.month,4333.3333,0.001);near(wg.biweek,2000);near(M.wage(52000,'year',40,5,52).hour,25);near(M.wage(1000,'week',40,5,52).year,52000);near(M.wage(200,'day',40,5,52).hour,25);
+near(M.taxAdd(80,7.5).total,86);near(M.taxRemove(107,7).pre,100);near(M.taxRemove(107,7).tax,7);
+let ds=M.discount(80,25,10,0);near(ds.sale,54);near(ds.effective,32.5);near(M.discount(80,25,0,10).total,66);near(M.discountFrom(120,90),25);
+near(M.fuel(300,30,3.5,false,false).cost,35);near(M.fuel(500,7,1.8,true,false).cost,63);near(M.fuel(100,25,4,false,true).fuel,8);
+near(M.bmr('male',80,180,30),1780);near(M.bmr('female',65,165,30),1370.25);near(M.tdee('female',65,165,30,'light').tdee,1884.09375);
+let dd=M.dueDate({y:2026,m:3,d:1},28,{y:2026,m:6,d:1});a.deepEqual(dd.due,{y:2026,m:12,d:6});a.equal(dd.weeks,13);a.equal(dd.days,1);a.equal(dd.tri,1);a.deepEqual(M.dueDate({y:2026,m:3,d:1},32,{y:2026,m:6,d:1}).due,{y:2026,m:12,d:10});
+a.deepEqual(M.dueFromConception({y:2026,m:3,d:15}),{y:2026,m:12,d:6});a.deepEqual(M.addDays({y:2024,m:2,d:28},2),{y:2024,m:3,d:1});a.equal(M.fmtDate({y:2026,m:12,d:6}),'Sunday, December 6, 2026');
+a.equal(M.dueDate({y:2024,m:2,d:29},28,{y:2024,m:2,d:29}).due.m,12);
+const romans={1:'I',4:'IV',9:'IX',14:'XIV',40:'XL',90:'XC',400:'CD',1994:'MCMXCIV',2026:'MMXXVI',3999:'MMMCMXCIX'};
+for(const k in romans){a.equal(M.toRoman(+k),romans[k]);a.equal(M.fromRoman(romans[k]),+k);}
+for(let i=1;i<=3999;i++)a.equal(M.fromRoman(M.toRoman(i)),i);
+a.equal(M.toRoman(0),null);a.equal(M.toRoman(4000),null);['IIII','VX','IC','MMMM','ABC','','IXI'].forEach(x=>a.equal(M.fromRoman(x),null));a.equal(M.fromRoman('mcmxciv'),1994);
+a.equal(M.baseConvert('255',10,2),'11111111');a.equal(M.baseConvert('ff',16,10),'255');a.equal(M.baseConvert('0xFF',16,2),'11111111');a.equal(M.baseConvert('-255',10,16),'-ff');a.equal(M.baseConvert('0',10,2),'0');a.equal(M.baseConvert('2',2,10),null);a.equal(M.baseConvert('zz',36,10),'1295');a.equal(M.baseConvert('1111 0000',2,16),'f0');
+a.equal(M.baseConvert('18446744073709551616',10,16),'10000000000000000');a.equal(M.baseConvert('777',8,10),'511');
+a.deepEqual(M.parseDice('2d6+3'),{count:2,sides:6,mod:3});a.deepEqual(M.parseDice('d20'),{count:1,sides:20,mod:0});a.deepEqual(M.parseDice('3D8 - 1'),{count:3,sides:8,mod:-1});a.equal(M.parseDice('0d6'),null);a.equal(M.parseDice('abc'),null);a.equal(M.parseDice('1d1'),null);
+for(let i=0;i<500;i++){const r=M.rollDice(3,8,2);a.ok(r.rolls.every(x=>x>=1&&x<=8));a.equal(r.total,r.sum+2);}
+const cnt=new Array(7).fill(0);for(let i=0;i<60000;i++)cnt[M.rollDice(1,6,0).rolls[0]]++;for(let f=1;f<=6;f++)a.ok(Math.abs(cnt[f]-10000)<450,'die bias '+f+' '+cnt[f]);
+const S=M.SHAPES;near(S.rectangle.f(10,5).area,50);near(S.circle.f(5).area,78.5398163,1e-6);near(S.circle.f(5).perimeter,31.4159265,1e-6);near(S.triangle.f(6,4,5,5).area,12);near(S.triangle.f(6,4,5,5).perimeter,16);near(S.trapezoid.f(6,10,4,5,5).area,32);near(S.parallelogram.f(8,5,6).area,40);
+near(S.ellipse.f(5,3).perimeter,25.5270,0.001);near(S.cube.f(3).volume,27);near(S.cube.f(3).surface,54);near(S.box.f(4,3,2).surface,52);near(S.cylinder.f(3,5).volume,141.3717,1e-3);near(S.sphere.f(4).volume,268.0826,1e-3);near(S.sphere.f(4).surface,201.0619,1e-3);near(S.cone.f(3,4).volume,37.6991,1e-3);near(S.cone.f(3,4).surface,75.3982,1e-3);near(S.pyramid.f(4,4,6).volume,32);
+const cl=(e,d)=>M.clean(M.calc(e,d));near(cl('2+3*4'),14);near(cl('(2+3)*4'),20);near(cl('2^3^2'),512);near(cl('-2^2'),-4);near(cl('2^-1'),0.5);near(cl('5!'),120);near(cl('0!'),1);near(cl('50%'),0.5);near(cl('200*15%'),30);near(cl('2(3+4)'),14);near(cl('2pi'),2*Math.PI);near(cl('sin(30)',true),0.5);near(cl('cos(60)',true),0.5);near(cl('tan(45)',true),1);near(cl('sin(pi/2)',false),1);near(cl('asin(1)',true),90);near(cl('sqrt(144)'),12);near(cl('sqrt 16'),4);near(cl('ln(e)'),1);near(cl('log(1000)'),3);near(cl('0.1+0.2'),0.3);near(cl('1e3+1'),1001);near(cl('10/4'),2.5);near(cl('2e'),2*Math.E);near(cl('abs(-5)'),5);near(cl('3 + 4 × 2 ÷ 8'),4);near(cl('  7  -  2 '),5);near(cl('((((1))))'),1);near(cl('2*(3+(4-1))'),12);
+a.equal(M.clean(1/0),Infinity);a.ok(!isFinite(M.calc('1/0')));a.ok(isNaN(M.calc('sqrt(-1)')));['2+','(2','2)','*3','2 $ 3','sin(','','abc','5.5!','--','2^^3'].forEach(x=>a.throws(()=>M.calc(x),undefined,'should throw: '+x));
+console.log('ROUND 2 MATH TESTS PASSED');

@@ -9,3 +9,5 @@ Free, client-side calculators and converters. AdSense-supported, cross-promotes 
 
 Build: python src/build.py, then node test/math.test.js and node test/dom.test.js.
 Deploy: upload worker.js as Worker "mila-tools" (custom domain tools.milatech.tech).
+- src/tools5-7.py: round 2 tools (33 tools total); src/qr.js + qrtables.json: client-side QR encoder (verified against the python qrcode library: test/qrcheck.py, test/qrfuzz.py)
+- Cache note: pages reference /app.js?v=<hash> so updates bust the browser cache.

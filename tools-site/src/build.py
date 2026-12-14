@@ -1,11 +1,16 @@
 import os, re, json, html, shutil
 D=os.path.dirname(os.path.abspath(__file__))
 g={'__file__':os.path.join(D,'gen_head.py')}
-for f in ['gen_head.py','tools1.py','tools2.py','tools3.py','tools4.py']:
+for f in ['gen_head.py','tools1.py','tools2.py','tools3.py','tools4.py','tools5.py','tools6.py','tools7.py','tools_related.py']:
     exec(compile(open(os.path.join(D,f),encoding='utf-8').read(),f,'exec'),g)
+import hashlib
+g['VER']=hashlib.md5(open(os.path.join(D,'app.js'),'rb').read()+open(os.path.join(D,'qr.js'),'rb').read()).hexdigest()[:8]
 T=g['T']; head=g['head']; foot=g['foot']; SITE=g['SITE']; APP=g['APP']
 OUT=os.path.join(D,'..','site'); shutil.rmtree(OUT,ignore_errors=True); os.makedirs(OUT)
 BY={t['slug']:t for t in T}
+for t in T:
+    for r in t['related']: assert r in BY,(t['slug'],r)
+INV_CARD='<a class="card" href="https://invoice.milatech.tech/"><b>Free Invoice Generator</b><span>Make and download a PDF invoice, estimate or receipt</span></a>'
 files={}
 def strip(h): return re.sub(r'\s+',' ',re.sub(r'<[^>]+>',' ',html.unescape(h))).strip()
 report=[]
@@ -22,17 +27,19 @@ for t in T:
     s+='<h2>Related tools</h2><div class="related">'
     for r in t['related']:
         R=BY[r]; s+='<a class="card" href="/'+r+'"><b>'+html.escape(R['name'])+'</b><span>'+html.escape(R['short'])+'</span></a>'
-    s+='</div></div>'+foot(t['js'])
+    if t['cat']=='Money': s+=INV_CARD
+    s+='</div></div>'+foot(t['js'],t.get('extra',''))
     files[path]=s
     report.append((t['slug'],len(strip(t['article']+' '.join(q+' '+a for q,a in t['faqs'])).split()),len(s)))
-CATS=['Money','Math','Dates & Time','Converters','Text','Random','Security','Health']
+CATS=['Money','Math','Dates & Time','Converters','Health','Text','Random','Utilities','Security']
 def page(path,title,desc,body,ld=None):
     files[path]=head(title,desc,path,ld)+body+foot()
 body='<h1>Free online tools that just work</h1><p class="lead">Fast, private calculators and converters for everyday questions. No sign-up, no downloads, and everything runs right in your browser.</p>'
+body+='<a class="mila" href="https://invoice.milatech.tech/" style="margin:0 0 6px"><svg width="40" height="40" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#4f46e5"/><path d="M10 7h9l4 4v14H10z" fill="#fff"/><path d="M13 15h7M13 18h7M13 21h4" stroke="#4f46e5" stroke-width="1.6"/></svg><div><b>New: Free Invoice Generator</b><span>Create a professional invoice, estimate or receipt and download it as a PDF. No sign-up.</span></div></a>'
 for c in CATS:
     ts=[t for t in T if t['cat']==c]
     if not ts: continue
-    body+='<section class="cat"><h2>'+html.escape(c)+'</h2><div class="related">'+''.join('<a class="card" href="/'+t['slug']+'"><b>'+html.escape(t['name'])+'</b><span>'+html.escape(t['short'])+'</span></a>' for t in ts)+'</div></section>'
+    body+='<section class="cat"><h2>'+html.escape(c)+'</h2><div class="related">'+''.join('<a class="card" href="/'+t['slug']+'"><b>'+html.escape(t['name'])+'</b><span>'+html.escape(t['short'])+'</span></a>' for t in ts)+(INV_CARD if c=='Money' else '')+'</div></section>'
 body+='<div class="content"><h2>Why Mila Tools?</h2><p>Every tool here is built to answer one question quickly and accurately. Pages load fast on any phone, the math happens on your own device so your numbers stay private, and each tool explains how it works, so you can check the result yourself. Mila Tools is made by Mila Tech LLC, the team behind the MILA polling app.</p></div>'
 page('/','Mila Tools: Free Online Calculators & Converters','Free, fast and private online tools: tip and split-bill calculators, percentage, age and date calculators, unit converters, word counter, password generator and more.',body,
  {'@context':'https://schema.org','@type':'WebSite','name':'Mila Tools','url':SITE+'/','publisher':{'@type':'Organization','name':'Mila Tech LLC','url':'https://milatech.tech'}})
@@ -50,10 +57,13 @@ sm='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.o
 robots='User-agent: *\nAllow: /\n\nSitemap: '+SITE+'/sitemap.xml\n'
 ads='google.com, pub-3173775162505932, DIRECT, f08c47fec0942fa0\n'
 appjs=open(os.path.join(D,'app.js'),encoding='utf-8').read()
-for fn,c in [('sitemap.xml',sm),('robots.txt',robots),('ads.txt',ads),('app.js',appjs)]: open(os.path.join(OUT,fn),'w',encoding='utf-8').write(c)
+qrjs=open(os.path.join(D,'qr.js'),encoding='utf-8').read().replace('__TABLES__',open(os.path.join(D,'qrtables.json'),encoding='utf-8').read().strip())
+for fn,c in [('sitemap.xml',sm),('robots.txt',robots),('ads.txt',ads),('app.js',appjs),('qr.js',qrjs)]: open(os.path.join(OUT,fn),'w',encoding='utf-8').write(c)
 F={p:{'t':'text/html; charset=utf-8','b':s} for p,s in files.items()}
-F['/sitemap.xml']={'t':'application/xml; charset=utf-8','b':sm}; F['/robots.txt']={'t':'text/plain; charset=utf-8','b':robots}; F['/ads.txt']={'t':'text/plain; charset=utf-8','b':ads}; F['/app.js']={'t':'application/javascript; charset=utf-8','b':appjs}
+F['/sitemap.xml']={'t':'application/xml; charset=utf-8','b':sm}; F['/robots.txt']={'t':'text/plain; charset=utf-8','b':robots}; F['/ads.txt']={'t':'text/plain; charset=utf-8','b':ads}; F['/app.js']={'t':'application/javascript; charset=utf-8','b':appjs}; F['/qr.js']={'t':'application/javascript; charset=utf-8','b':qrjs}
 w=open(os.path.join(D,'worker_tpl.js'),encoding='utf-8').read().replace('__FILES__',json.dumps(F,ensure_ascii=False))
 open(os.path.join(D,'..','worker.js'),'w',encoding='utf-8').write(w)
-for r in report: print(r)
+for r in report:
+    if r[1]<340 or r[1]>520: print('WORDS',r)
+print('tools',len(T),'min/max words',min(r[1] for r in report),max(r[1] for r in report))
 print('pages',len(files),'worker bytes',len(w.encode()))
