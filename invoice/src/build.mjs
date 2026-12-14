@@ -29,7 +29,7 @@ function head(title, desc, p, o = {}) {
 }
 function foot(js) {
   let s = '</main><footer><div class="bar"><div class="fl"><a href="/">Invoice generator</a><a href="/receipt-generator">Receipt generator</a><a href="/estimate-generator">Estimate generator</a><a href="/pro">Pro</a><a href="/activate">Activate key</a></div>';
-  s += '<div class="fl"><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/refund-policy">Refunds</a><a href="/contact">Contact</a><a href="https://resume.milatech.tech/">Resume builder</a><a href="https://paystub.milatech.tech/">Pay stub generator</a><a href="https://pdf.milatech.tech/">PDF tools</a><a href="' + TOOLS + '">Mila Tools</a><a href="' + APP + '" rel="noopener">MILA app</a></div><div class="copy">&copy; 2026 Mila Tech LLC</div></div></footer>';
+  s += '<div class="fl"><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/refund-policy">Refunds</a><a href="/contact">Contact</a><a href="https://resume.milatech.tech/">Resume builder</a><a href="https://paystub.milatech.tech/">Pay stub generator</a><a href="https://pdf.milatech.tech/">PDF tools</a><a href="https://cite.milatech.tech/">Citation generator</a><a href="' + TOOLS + '">Mila Tools</a><a href="' + APP + '" rel="noopener">MILA app</a></div><div class="copy">&copy; 2026 Mila Tech LLC</div></div></footer>';
   if (js) s += js;
   return s + '</body></html>';
 }

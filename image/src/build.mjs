@@ -2,7 +2,7 @@
 import fs from 'node:fs'; import path from 'node:path'; import crypto from 'node:crypto'; import { fileURLToPath } from 'node:url';
 import { HEIC, CMP } from './pages.mjs';
 const D = path.dirname(fileURLToPath(import.meta.url)), R = path.join(D, '..');
-const SITE = 'https://images.milatech.tech', APPSTORE = 'https://apps.apple.com/us/app/id6831794707', TOOLS = 'https://tools.milatech.tech', INVOICE = 'https://invoice.milatech.tech', RESUME = 'https://resume.milatech.tech', PASSPORT = 'https://passport.milatech.tech'; const PDFT = 'https://pdf.milatech.tech';
+const SITE = 'https://images.milatech.tech', APPSTORE = 'https://apps.apple.com/us/app/id6831794707', TOOLS = 'https://tools.milatech.tech', INVOICE = 'https://invoice.milatech.tech', RESUME = 'https://resume.milatech.tech', PASSPORT = 'https://passport.milatech.tech', CITE = 'https://cite.milatech.tech'; const PDFT = 'https://pdf.milatech.tech';
 const PUB = 'ca-pub-3173775162505932', PRICE = '$9', CONTACT = 'edward@milatech.tech';
 const HEIC_URL = 'https://cdn.jsdelivr.net/npm/heic-to@1.6.7/dist/iife/heic-to.js';
 let HEIC_SRI = process.env.HEIC_SRI;
@@ -34,7 +34,7 @@ function foot(js) {
   let s = '</main><footer><div class="bar"><div class="fl"><a href="/">HEIC to JPG</a><a href="/heic-to-png">HEIC to PNG</a><a href="/heic-to-pdf">HEIC to PDF</a><a href="/convert-heic-to-jpg-free">Free HEIC converter</a></div>';
   s += '<div class="fl"><a href="/compress-image">Compress image</a>' + CMP.filter(p => /kb|1mb/.test(p.path)).map(p => '<a href="' + p.path + '">' + esc(p.h1.replace('Compress Image to ', 'To ')) + '</a>').join('') + '<a href="/reduce-image-size">Reduce image size</a><a href="/compress-jpeg-to-target-size">JPEG to target size</a></div>';
   s += '<div class="fl"><a href="/pro">Pro</a><a href="/activate">Activate key</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/refund-policy">Refunds</a><a href="/contact">Contact</a></div>';
-  s += '<div class="fl"><a href="' + TOOLS + '">Mila Tools</a><a href="' + INVOICE + '">Mila Invoice</a><a href="' + RESUME + '">Mila Resume</a><a href="' + PASSPORT + '">Passport Photo Maker</a><a href="' + PDFT + '">Mila PDF</a><a href="' + APPSTORE + '" rel="noopener">MILA app</a></div><div class="copy">&copy; 2026 Mila Tech LLC</div></div></footer>';
+  s += '<div class="fl"><a href="' + TOOLS + '">Mila Tools</a><a href="' + INVOICE + '">Mila Invoice</a><a href="' + RESUME + '">Mila Resume</a><a href="' + PASSPORT + '">Passport Photo Maker</a><a href="' + PDFT + '">Mila PDF</a><a href="' + CITE + '">Citation Generator</a><a href="' + APPSTORE + '" rel="noopener">MILA app</a></div><div class="copy">&copy; 2026 Mila Tech LLC</div></div></footer>';
   return s + (js || '') + '</body></html>';
 }
 function page(p, o, body, js) { F[p] = { t: 'text/html; charset=utf-8', b: head({ ...o, path: p }) + body + foot(js) }; if (!o.noindex) SM.push(p); }

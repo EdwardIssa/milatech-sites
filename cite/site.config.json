@@ -1,0 +1,15 @@
+{
+ "name": "Mila Cite",
+ "slug": "mila-cite",
+ "host": "cite.milatech.tech",
+ "tagline": "Free APA, MLA and Chicago citation generator",
+ "accent": "#0f766e",
+ "price": "$9",
+ "lsPrefix": "mc",
+ "workerName": "mila-cite",
+ "adsense": "ca-pub-3173775162505932",
+ "app": "https://apps.apple.com/us/app/id6831794707",
+ "tools": "https://tools.milatech.tech",
+ "contact": "edward@milatech.tech",
+ "pro": true
+}
