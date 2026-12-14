@@ -1,0 +1,14 @@
+worker.js
+site/
+models/
+research/*.html
+test/out_*/
+test/faces/*.jpg
+test/faces/*.png
+test/_testkey.txt
+test/_t.*
+test/dbg*.py
+test/proto_out.json
+test/*.log
+hello.txt
+_t.py

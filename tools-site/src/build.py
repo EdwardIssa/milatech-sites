@@ -13,6 +13,7 @@ for t in T:
 INV_CARD='<a class="card" href="https://invoice.milatech.tech/"><b>Free Invoice Generator</b><span>Make and download a PDF invoice, estimate or receipt</span></a>'
 RES_CARD='<a class="card" href="https://resume.milatech.tech/"><b>Free Resume Builder</b><span>Build an ATS-friendly resume and cover letter, download as PDF</span></a>'
 IMG_CARD='<a class="card" href="https://images.milatech.tech/"><b>HEIC to JPG Converter</b><span>Convert iPhone photos to JPG, PNG or PDF, or compress an image to a KB limit</span></a>'
+PASS_CARD='<a class="card" href="https://passport.milatech.tech/"><b>Passport Photo Maker</b><span>Crop a passport or visa photo to the official size and print it at home</span></a>'
 files={}
 def strip(h): return re.sub(r'\s+',' ',re.sub(r'<[^>]+>',' ',html.unescape(h))).strip()
 report=[]
@@ -31,7 +32,7 @@ for t in T:
         R=BY[r]; s+='<a class="card" href="/'+r+'"><b>'+html.escape(R['name'])+'</b><span>'+html.escape(R['short'])+'</span></a>'
     if t['cat']=='Money': s+=INV_CARD
     if t['cat'] in ('Money','Text'): s+=RES_CARD
-    if t['cat']=='Converters': s+=IMG_CARD
+    if t['cat']=='Converters': s+=IMG_CARD+PASS_CARD
     s+='</div></div>'+foot(t['js'],t.get('extra',''))
     files[path]=s
     report.append((t['slug'],len(strip(t['article']+' '.join(q+' '+a for q,a in t['faqs'])).split()),len(s)))
@@ -42,10 +43,11 @@ body='<h1>Free online tools that just work</h1><p class="lead">Fast, private cal
 body+='<a class="mila" href="https://invoice.milatech.tech/" style="margin:0 0 6px"><svg width="40" height="40" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#4f46e5"/><path d="M10 7h9l4 4v14H10z" fill="#fff"/><path d="M13 15h7M13 18h7M13 21h4" stroke="#4f46e5" stroke-width="1.6"/></svg><div><b>New: Free Invoice Generator</b><span>Create a professional invoice, estimate or receipt and download it as a PDF. No sign-up.</span></div></a>'
 body+='<a class="mila" href="https://resume.milatech.tech/" style="margin:0 0 6px"><svg width="40" height="40" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0f766e"/><circle cx="16" cy="12" r="4" fill="#fff"/><path d="M9 24c1-4 4-6 7-6s6 2 7 6z" fill="#fff"/></svg><div><b>New: Free Resume Builder</b><span>Write an ATS-friendly resume and cover letter with a live preview and download a clean PDF. No sign-up.</span></div></a>'
 body+='<a class="mila" href="https://images.milatech.tech/" style="margin:0 0 6px"><svg width="40" height="40" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#7c3aed"/><path d="M7 23l6-7 4 4.5 3-3.5 5 6z" fill="#fff"/><circle cx="21.5" cy="10.5" r="2.6" fill="#fff"/></svg><div><b>New: HEIC to JPG Converter + Image Compressor</b><span>Convert iPhone HEIC photos to JPG, PNG or PDF, or compress any image under a KB limit. Nothing is uploaded.</span></div></a>'
+body+='<a class="mila" href="https://passport.milatech.tech/" style="margin:0 0 6px"><svg width="40" height="40" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0e7490"/><circle cx="16" cy="12.5" r="4.2" fill="#fff"/><path d="M8 25c1-4.5 4.4-6.5 8-6.5s7 2 8 6.5z" fill="#fff"/></svg><div><b>New: Passport Photo Maker</b><span>Crop a passport or visa photo to the official size and print it at home. Nothing is uploaded.</span></div></a>'
 for c in CATS:
     ts=[t for t in T if t['cat']==c]
     if not ts: continue
-    body+='<section class="cat"><h2>'+html.escape(c)+'</h2><div class="related">'+''.join('<a class="card" href="/'+t['slug']+'"><b>'+html.escape(t['name'])+'</b><span>'+html.escape(t['short'])+'</span></a>' for t in ts)+(INV_CARD if c=='Money' else '')+(RES_CARD if c in ('Money','Text') else '')+(IMG_CARD if c=='Converters' else '')+'</div></section>'
+    body+='<section class="cat"><h2>'+html.escape(c)+'</h2><div class="related">'+''.join('<a class="card" href="/'+t['slug']+'"><b>'+html.escape(t['name'])+'</b><span>'+html.escape(t['short'])+'</span></a>' for t in ts)+(INV_CARD if c=='Money' else '')+(RES_CARD if c in ('Money','Text') else '')+((IMG_CARD+PASS_CARD) if c=='Converters' else '')+'</div></section>'
 body+='<div class="content"><h2>Why Mila Tools?</h2><p>Every tool here is built to answer one question quickly and accurately. Pages load fast on any phone, the math happens on your own device so your numbers stay private, and each tool explains how it works, so you can check the result yourself. Mila Tools is made by Mila Tech LLC, the team behind the MILA polling app.</p></div>'
 page('/','Mila Tools: Free Online Calculators & Converters','Free, fast and private online tools: tip and split-bill calculators, percentage, age and date calculators, unit converters, word counter, password generator and more.',body,
  {'@context':'https://schema.org','@type':'WebSite','name':'Mila Tools','url':SITE+'/','publisher':{'@type':'Organization','name':'Mila Tech LLC','url':'https://milatech.tech'}})
