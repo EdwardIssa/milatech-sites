@@ -1,0 +1,3 @@
+name = "mila-blog"
+main = "worker.mjs"
+compatibility_date = "2025-01-01"
