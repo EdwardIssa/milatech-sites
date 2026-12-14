@@ -34,7 +34,6 @@ for t in T:
     if t['cat']=='Money': s+=INV_CARD
     if t['cat'] in ('Money','Text'): s+=RES_CARD
     if t['cat']=='Converters': s+=IMG_CARD+PASS_CARD
-    if t['cat']=='Converters': s+=IMG_CARD
     if t['cat']=='Money': s+=PAY_CARD
     s+='</div></div>'+foot(t['js'],t.get('extra',''))
     files[path]=s
