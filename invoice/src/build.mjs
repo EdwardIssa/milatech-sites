@@ -29,7 +29,7 @@ function head(title, desc, p, o = {}) {
 }
 function foot(js) {
   let s = '</main><footer><div class="bar"><div class="fl"><a href="/">Invoice generator</a><a href="/receipt-generator">Receipt generator</a><a href="/estimate-generator">Estimate generator</a><a href="/pro">Pro</a><a href="/activate">Activate key</a></div>';
-  s += '<div class="fl"><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/refund-policy">Refunds</a><a href="/contact">Contact</a><a href="' + TOOLS + '">Mila Tools</a><a href="' + APP + '" rel="noopener">MILA app</a></div><div class="copy">&copy; 2026 Mila Tech LLC</div></div></footer>';
+  s += '<div class="fl"><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/refund-policy">Refunds</a><a href="/contact">Contact</a><a href="https://resume.milatech.tech/">Resume builder</a><a href="' + TOOLS + '">Mila Tools</a><a href="' + APP + '" rel="noopener">MILA app</a></div><div class="copy">&copy; 2026 Mila Tech LLC</div></div></footer>';
   if (js) s += js;
   return s + '</body></html>';
 }
@@ -112,7 +112,7 @@ function appPage(p, type, h1, title, desc) {
     {'@type': 'FAQPage', mainEntity: f.map(([q, a]) => ({'@type': 'Question', name: q, acceptedAnswer: {'@type': 'Answer', text: a}}))}]};
   let b = '<div class="hero"><h1>' + h1 + '</h1><p class="lead">' + LEAD[p] + '</p></div>' + appHTML(type) + '<div class="content">' + proCta() + articles[p] + '<h2>Frequently asked questions</h2>' + f.map(([q, a]) => '<details><summary>' + esc(q) + '</summary><p>' + esc(a) + '</p></details>').join('');
   b += '<h2>More free tools</h2><div class="related">' + [['/', 'Invoice generator', 'Bill clients and get paid'], ['/receipt-generator', 'Receipt generator', 'Confirm a payment'], ['/estimate-generator', 'Estimate & quote generator', 'Price a job before you start']].filter(x => x[0] !== p).map(x => '<a class="card" href="' + x[0] + '"><b>' + x[1] + '</b><span>' + x[2] + '</span></a>').join('') +
-    '<a class="card" href="' + TOOLS + '/loan-calculator"><b>Loan calculator</b><span>Monthly payment and interest</span></a><a class="card" href="' + TOOLS + '/percentage-calculator"><b>Percentage calculator</b><span>Markups, discounts and change</span></a></div></div>';
+    '<a class="card" href="https://resume.milatech.tech/"><b>Free resume builder</b><span>ATS-friendly resume and cover letter PDF</span></a><a class="card" href="' + TOOLS + '/loan-calculator"><b>Loan calculator</b><span>Monthly payment and interest</span></a><a class="card" href="' + TOOLS + '/percentage-calculator"><b>Percentage calculator</b><span>Markups, discounts and change</span></a></div></div>';
   page(p, title, desc, b, {ld, ads: true, wide: true, js: '<script src="/app.js?v=' + APPV + '"><\/script>'});
 }
 appPage('/', 'Invoice', 'Free Invoice Generator', 'Free Invoice Generator: Make a PDF Invoice Online | Mila Invoice', 'Create a professional invoice online and download it as a PDF in seconds. Free, no sign-up, works on your phone, and your data stays in your browser.');
