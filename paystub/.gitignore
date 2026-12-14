@@ -1,0 +1,9 @@
+worker.js
+site/
+vendor/
+test/_w.mjs
+test/out/
+test/serve.*
+test/_serve_w.mjs
+research/*.pdf
+node_modules/
