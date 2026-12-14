@@ -1,0 +1,9 @@
+worker.js
+site/
+test/out_*/
+test/samples/
+test/_t.*
+test/*.log
+test/*.err
+test/_server.pid
+test/dbg*.py
