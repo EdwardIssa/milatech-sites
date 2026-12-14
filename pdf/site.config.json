@@ -1,0 +1,15 @@
+{
+ "name": "Mila PDF",
+ "slug": "mila-pdf",
+ "host": "pdf.milatech.tech",
+ "tagline": "Merge, split, rotate and organize PDFs without uploading them",
+ "accent": "#4f46e5",
+ "price": "$9",
+ "lsPrefix": "mp",
+ "workerName": "mila-pdf",
+ "adsense": "ca-pub-3173775162505932",
+ "app": "https://apps.apple.com/us/app/id6831794707",
+ "tools": "https://tools.milatech.tech",
+ "contact": "edward@milatech.tech",
+ "pro": true
+}
