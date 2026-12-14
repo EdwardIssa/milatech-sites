@@ -1496,4 +1496,439 @@ export const articles = [
 <p>Save the long discussions for decisions that deserve them. For the everyday either/or calls, the ones that stall dinner, delay departures, and fill chats with maybe, just put it to a vote. Write the choice in one sentence, give it two honest options and a short deadline, share the link, and do what the split says. The smallest decisions do not need more talking. They need a count.</p>
 `,
   },
+  {
+    slug: 'is-it-rude-to-recline-your-seat-on-a-plane',
+    title: 'Is It Rude to Recline Your Seat on a Plane? Both Sides, Fairly',
+    description:
+      'Reclining is allowed, and it can still bother the person behind you. Here is the fair case for each side, a few ways to recline politely, and a quick way to see where everyone else lands.',
+    date: '2026-12-14',
+    updated: '2026-12-14',
+    tags: ['everyday debates', 'travel', 'etiquette'],
+    ctaUrl: 'https://app.milatech.tech/',
+    ctaLabel: 'Open MILA and vote',
+    bodyHtml: `
+<p>Few small travel questions start arguments like this one. The seat in front of you leans back, your laptop or your knees lose a few inches, and suddenly a stranger has made a decision about your space. Is it rude to recline your seat on a plane? The honest answer is that reasonable people disagree, and both sides have a real point.</p>
+
+<h2>The case for reclining</h2>
+<p>The recline button is part of the seat. The airline built it in, you paid for the ticket, and on a long flight, being able to lean back is a real comfort. For an overnight flight it can be the difference between sleeping and not sleeping. People who recline usually feel they are using a feature that came with the seat, nothing more, and that the airline is the one who decided how much room to give everyone.</p>
+<p>There is also a fairness argument. If reclining is normal and expected, then the person behind you can recline too. The whole row of seats ends up a little closer to horizontal, and nobody has taken anything that was not on offer.</p>
+
+<h2>The case against reclining</h2>
+<p>The person behind you did not choose the recline either, and they pay for it in space. When the seat in front drops back, a tray table can become unusable, a laptop screen can get pinned, and tall passengers can lose the room they were counting on. They usually cannot respond, because the person in front often cannot see how much room was taken.</p>
+<p>The critics also point out that the cost and the benefit are not evenly shared. The person reclining gets a few degrees of comfort, while the person behind gets a few inches of cramp. On a short flight, where reclining barely helps anyone sleep, that trade can look like a bad one.</p>
+
+<h2>Where the two sides actually agree</h2>
+<p>Most of the heat in this debate goes away once you separate the right from the manner. Reclining is generally within the rules. The rudeness, when people feel it, comes from how it is done. Nobody is upset by a seat that moves back slowly after a quick glance behind. People are upset by the sudden full lean into a laptop with no warning.</p>
+
+<h2>How to recline without being the villain</h2>
+<ul>
+<li><strong>Look behind you first.</strong> If the person is working on a laptop or eating, wait.</li>
+<li><strong>Recline slowly.</strong> A gradual lean gives the other person time to move a drink or a screen.</li>
+<li><strong>Skip it at mealtimes.</strong> The tray table is in use, and a sudden lean can mean a spilled drink.</li>
+<li><strong>Ask if you are unsure.</strong> A short "mind if I recline a little?" costs nothing and usually gets a yes.</li>
+<li><strong>Do not recline all the way unless you need to.</strong> A partial lean is often enough to be comfortable.</li>
+</ul>
+
+<h2>If you are the one behind</h2>
+<p>If the seat in front of you comes back into your space, a polite request usually works better than a tap or a complaint. Something like "I'm a bit cramped back here, could you ease it up a little?" gives the other person a chance to adjust. Most people will. Flight attendants can sometimes help too, but a friendly word to the person in front tends to settle it faster.</p>
+
+<h2>Why this is such a good this-or-that question</h2>
+<p>Notice what makes this debate stick around: both positions are easy to understand, nobody is clearly wrong, and everyone has been on both sides of the seat. That is the profile of a question that a quick vote handles well. A comment thread rewards the loudest voice. A count shows how a whole group actually feels, and it is often closer than people expect.</p>
+<p>It is worth keeping the question honest, though. A vote on whether it is rude to recline tells you what the people voting think. It does not change the airline's rules or decide who is right, and a split result is a perfectly good answer: it means the courtesy matters more than the rule. For more on putting a question like this to a group, see <a href="/settle-it-with-a-vote">Settle It With a Vote</a> and <a href="/make-group-decisions">How to Make Group Decisions</a>.</p>
+
+<h2>Does the length of the flight change the answer?</h2>
+<p>For many people it does. On a short hop, reclining barely helps anyone sleep, while the cost to the person behind is just as real, so a lot of travelers skip it. On an overnight or long-haul flight, the same seat tilt can be the difference between resting and staying awake all night, and more passengers accept it as fair. Seat design matters too. Some newer seats slide forward instead of tilting back, which moves the space question to the person doing the sliding and not the person behind them. And many airlines now fit seats with limited recline, which has quietly reduced the number of arguments on shorter routes. If you are not sure what is normal on your route, a quick look at how other passengers in your cabin behave in the first few minutes usually tells you.</p>
+
+<h2>Put it to a vote</h2>
+<p>Next time this comes up on a trip, in a group chat, or at the dinner table, skip the argument and ask the question as it is: <em>Is it rude to recline your seat on a plane?</em> Two options, one tap each, and the split tells you where the group stands. You can also set it up as a poll in MILA and share the link so everyone can answer in a few seconds. Vote on it in MILA and see which side wins.</p>
+`,
+  },
+  {
+    slug: 'tipping-15-or-20-percent',
+    title: 'Tipping 15% or 20%: What Is a Fair Tip in the US Today?',
+    description:
+      'Fifteen percent used to be the default, and twenty is now common for good service. Here is how to think about the tip, when to go higher or lower, and how to settle the debate with friends.',
+    date: '2026-12-14',
+    updated: '2026-12-14',
+    tags: ['everyday debates', 'money', 'etiquette'],
+    ctaUrl: 'https://app.milatech.tech/',
+    ctaLabel: 'Open MILA and vote',
+    bodyHtml: `
+<p>You finish a good dinner, the check arrives, and the tip line is waiting. Fifteen percent or twenty? For many people in the United States this is a real question, and it comes up at every table split among friends. There is no law behind it, only habit, so it is worth thinking through what a fair tip actually means.</p>
+
+<h2>Why tipping works the way it does</h2>
+<p>In the US, restaurant servers are commonly paid a low base wage with the expectation that tips make up the difference. That arrangement is why tipping is treated as part of the price of a meal rather than a bonus. The rules on base pay for tipped workers differ by state, so how much a tip matters to a server's income depends partly on where you are eating. If you are curious about your own state, the US Department of Labor publishes a state-by-state table of minimum wage rules for tipped employees.</p>
+<p>The practical takeaway is simple: in a sit-down restaurant, leaving no tip is not neutral. It takes money out of the pocket of the person who served you.</p>
+
+<h2>The case for 15 percent</h2>
+<p>Fifteen percent was the long-time rule of thumb, and some people still treat it as a fair baseline for ordinary service. Its supporters argue that menu prices have risen, so a flat percentage already grows with the check. They also point out that a tip is a reaction to service, and that automatic increases in the expected percentage can feel like a pressure rather than a thank-you.</p>
+
+<h2>The case for 20 percent</h2>
+<p>Twenty percent has become the number many people reach for, partly because it is easy to calculate and partly because payment screens often suggest it. Supporters say it reflects what servers actually do: handling many tables, carrying food, fixing mistakes, and staying pleasant through a long shift. They also say that if you can afford to eat out, you can afford the extra few percent.</p>
+
+<h2>When to go higher or lower</h2>
+<p>A single number does not fit every meal. A few things people commonly weigh:</p>
+<ul>
+<li><strong>Great service:</strong> going above twenty is a clear way to say thanks.</li>
+<li><strong>A big group or a complicated order:</strong> more work for the server, and often a higher tip.</li>
+<li><strong>Mistakes that were not the server's fault:</strong> a slow kitchen is not usually the person who brought the plate.</li>
+<li><strong>Poor service:</strong> leaving a lower tip is a choice some people make, but it is worth considering whether the problem was really the server.</li>
+<li><strong>Takeout and counter service:</strong> expectations are lower and vary a lot. Many people tip a little or round up, and some do not tip at all.</li>
+<li><strong>Check for added charges:</strong> some restaurants add a service charge for large parties, and in that case a second full tip is not needed.</li>
+</ul>
+
+<h2>A fair way to decide</h2>
+<p>If you want a rule you can use without stress, here is one: tip around twenty percent for normal good service at a sit-down meal, go up for service that went out of the way, and adjust if the place already added a service charge. That is not the only fair answer. It is one that most servers would recognise as respectful, and it does not require much math.</p>
+<p>Notice that this is a question about what a group of people considers fair, not about a fact. That is where a quick count is useful. Asking friends or family what they usually leave tells you more than any single rule of thumb, and it can end the debate before the check arrives. For splitting the bill itself, see <a href="/split-the-bill-evenly-or-pay-for-what-you-ordered">Split the Bill Evenly or Pay for What You Ordered</a>.</p>
+
+<h2>A few situations people ask about</h2>
+<p><strong>Tipping on the pre-discount total.</strong> Many people calculate the tip on the full price before a coupon or comped item, since the server did the same work either way. <strong>Tipping on tax.</strong> Some people tip on the pre-tax amount and others on the full check, and the difference is small, so either is fine. <strong>Delivery and rideshare.</strong> These follow similar logic, with a tip that reflects distance, weather, and effort. <strong>Hair, beauty, and other services.</strong> Customs vary by service, and a quick question to a friend who goes to the same place can be more useful than a general rule. <strong>When the tip screen pressures you.</strong> Digital tablets that put a tip prompt on a simple counter order are a newer habit, and many people feel free to choose a smaller amount or none for a quick pickup. None of these has a fixed answer, which is why it helps to know what your own circle considers reasonable before you are standing at the register.</p>
+
+<h2>Settle it with a vote</h2>
+<p>When the table cannot agree, make the question short and fair: <em>For good service at a sit-down restaurant, what is the right tip: 15 percent or 20 percent?</em> Share it with your group and let everyone tap an answer. The split will not make a rule, but it shows what people near you really think is fair. Vote on it in MILA and see where your group lands.</p>
+`,
+  },
+  {
+    slug: 'split-the-bill-evenly-or-pay-for-what-you-ordered',
+    title: 'Split the Bill Evenly or Pay for What You Ordered?',
+    description:
+      'Even splits are simple and itemized checks are exact. Neither is always right. Here is when each one works, how to bring it up without awkwardness, and a quick way to ask the group.',
+    date: '2026-12-14',
+    updated: '2026-12-14',
+    tags: ['everyday debates', 'money', 'group decisions'],
+    ctaUrl: 'https://app.milatech.tech/',
+    ctaLabel: 'Open MILA and vote',
+    bodyHtml: `
+<p>The check lands in the middle of the table. One person ordered a salad and water. Another had two cocktails and the steak. Now someone says "let's just split it evenly," and the table goes quiet. Few moments are as awkward as the bill, and few are as easy to fix with a small agreement made before anyone orders.</p>
+
+<h2>The case for splitting evenly</h2>
+<p>An even split is fast. Nobody has to read the receipt line by line, nobody has to do math, and nobody has to feel petty. When a group goes out regularly, the differences tend to balance out over time: you pay a bit extra tonight, someone else pays extra next month. For friends who care more about the evening than the exact cost, that is a good deal.</p>
+<p>It also works well when the meal is shared, like appetizers in the middle of the table and everyone eating from every plate. Trying to assign each shared dish to a person is more effort than it is worth.</p>
+
+<h2>The case for paying for what you ordered</h2>
+<p>An itemized check is fair in the plainest sense: you pay for what you ate and drank. It matters most when the gaps are large. If one person had no alcohol and another had several rounds, an even split quietly asks the lighter spender to subsidise the other. Over time that can build into resentment even among close friends, especially for people on tighter budgets who picked a cheaper meal on purpose.</p>
+<p>Many restaurants and payment apps now make it easy to split by item, so the extra effort is smaller than it used to be.</p>
+
+<h2>A few rules of thumb that keep it friendly</h2>
+<ul>
+<li><strong>Decide before you order, not after the check arrives.</strong> A quick "separate checks or split?" at the start removes the awkwardness later.</li>
+<li><strong>Even split for similar orders, itemized for large gaps.</strong> If everyone had about the same, split evenly. If it is clearly uneven, itemize.</li>
+<li><strong>Handle shared items fairly.</strong> Split shared appetizers and bottles evenly, and itemize the individual plates.</li>
+<li><strong>Do not make the lighter spender ask.</strong> If you ordered more, offer to cover the difference.</li>
+<li><strong>Agree on the tip together.</strong> It should be calculated on the whole check. See <a href="/tipping-15-or-20-percent">Tipping 15% or 20%</a>.</li>
+<li><strong>Be kind about money.</strong> Some people avoid saying "I cannot afford that" even when it is true, so an easy option to itemize keeps everyone comfortable.</li>
+</ul>
+
+<h2>Why a group should decide it once</h2>
+<p>The most useful thing a group can do is settle the question for good, rather than renegotiating at every dinner. A group of friends that always splits evenly never has to think about it. A group that always itemizes has the same relief. The tension comes from not knowing which rule applies tonight.</p>
+<p>That is a classic job for a quick vote. It is a question about what a specific group prefers, with two clear sides and no right answer, and the result is more useful than any single person's opinion. For more on getting a group to a decision without a long debate, see <a href="/reach-consensus-in-groups">How to Reach Consensus in Groups</a> and <a href="/family-group-chat-decisions">Family Group Chat Decisions</a>.</p>
+
+<h2>How to handle the tricky cases</h2>
+<p><strong>One person did not drink.</strong> A common fix is to split the food evenly and have the drinkers cover the drinks. <strong>A birthday dinner.</strong> The guest of honor is often covered by the rest of the group, with their share divided among everyone else. <strong>Someone ordered a lot more.</strong> It is kinder for that person to speak up than to wait for someone else to raise it. <strong>Large groups.</strong> Separate checks, or a payment app that splits by item, save time. <strong>Mixed budgets.</strong> If friends are in different financial positions, choosing a restaurant with a range of prices helps everyone. And if you are the one who always pays a little less, offering to pick up the next round or the tip is a simple way to keep things even. The goal is not exact math, it is a table where nobody leaves feeling taken advantage of.</p>
+
+<h2>Ask the group</h2>
+<p>Put the question plainly: <em>When our group goes out, should we split the bill evenly or pay for what we ordered?</em> Share the poll in the group chat, let everyone vote with one tap, and agree to follow the result. You can ask it once and use the answer for every dinner after. Vote on it in MILA and settle the check before it arrives.</p>
+`,
+  },
+  {
+    slug: 'shoes-off-in-the-house-polite-or-too-much',
+    title: 'Shoes Off in the House: Polite Rule or Too Much to Ask?',
+    description:
+      'Some hosts expect shoes at the door and some guests feel awkward about it. Here is the case for each, how to ask kindly, how to be a good guest, and how to settle it for your own home.',
+    date: '2026-12-14',
+    updated: '2026-12-14',
+    tags: ['everyday debates', 'home', 'etiquette'],
+    ctaUrl: 'https://app.milatech.tech/',
+    ctaLabel: 'Open MILA and vote',
+    bodyHtml: `
+<p>You arrive at a friend's house, and there is a row of shoes by the door. Do you add yours, or keep walking? For some households, taking shoes off is simply how a home works. For others it feels like an unexpected rule, especially with guests who did not plan for it. So is it polite to ask people to take their shoes off, or is it too much to ask?</p>
+
+<h2>The case for shoes off</h2>
+<p>The main argument is about cleanliness. Shoes pick up dirt, mud, salt, and whatever else is on the ground outside, and a pair worn all day brings that into the house. A shoes-off rule keeps floors and carpets cleaner and means less vacuuming and mopping. For households with babies who crawl, pets that roll on the floor, or light-colored carpets, that is a real benefit and not a quirk.</p>
+<p>There is also a cultural side. In many countries, taking shoes off at the door is simply the norm, and guests there would find it strange to be asked to leave them on. Even in places where it is not the default, plenty of families have long had the habit and see it as a sign of respect for the home.</p>
+
+<h2>The case against making it a rule</h2>
+<p>The objections are mostly about guests. Not everyone is comfortable in socks. Some people have foot pain, need support from their shoes, or would rather not walk barefoot on a cold floor. A guest in a nice outfit may feel the shoes were part of it. Others are simply self-conscious about holes in their socks, or about the smell of a long day. For them, being told to remove their shoes is a small but real embarrassment.</p>
+<p>A strict rule can also feel unwelcoming when a guest arrives with no warning. A host who wants to be hospitable may feel that asking a guest to adjust makes them feel less at ease.</p>
+
+<h2>How to ask kindly if you are the host</h2>
+<ul>
+<li><strong>Say it before they arrive.</strong> A quick line like "we're a shoes-off house, just so you know" lets guests plan their socks.</li>
+<li><strong>Make it easy.</strong> A bench, a basket, and a clear spot for shoes make it feel natural, not like a test.</li>
+<li><strong>Offer slippers or clean socks.</strong> It is a friendly gesture and it removes the awkwardness for people who would rather not be in bare feet.</li>
+<li><strong>Allow exceptions.</strong> If a guest has a medical reason or just needs their shoes, let it go without comment.</li>
+<li><strong>Do not turn it into a lecture.</strong> A brief, relaxed request goes further than a long explanation.</li>
+</ul>
+
+<h2>How to be a good guest</h2>
+<p>If you see shoes at the door, follow the pattern without asking. If you are unsure, a short "do you want shoes off?" is perfectly polite, and most hosts appreciate it. If you know you will be visiting a household that does this, wearing socks without holes is a small courtesy. If you cannot take your shoes off for a real reason, a quick explanation is all that is needed.</p>
+
+<h2>Where the real disagreement is</h2>
+<p>Notice that almost nobody argues that shoes make a house cleaner. The disagreement is about whose comfort wins: the host's preference for the home, or the guest's comfort in how they arrive. Both are reasonable, which is why this is a good candidate for a count rather than an argument. It is also a question where the answer tends to depend on culture and habit, so the split among your own group may be different from the split somewhere else. For how a group can settle small questions like this without a long debate, see <a href="/settle-it-with-a-vote">Settle It With a Vote</a>.</p>
+
+<h2>What about parties, repairs, and special cases?</h2>
+<p>A big party is where a shoes-off rule gets tested. With thirty guests, a pile of shoes at the door can become a trip hazard, and some hosts relax the rule for the evening and clean afterward. Repair people and delivery workers are another case: many households ask them to wear shoe covers, or simply let them keep their shoes on, since they are working. Guests with medical devices, braces, or foot conditions deserve an easy exception without questions. And in homes with mixed preferences, such as one person who cares and one who does not, a small compromise like a mat just inside the door can keep the peace. A good rule is one that protects the floors without making a guest feel like a suspect.</p>
+
+<h2>Take the question to your group</h2>
+<p>If you want to see where your friends or family stand, ask it plainly: <em>Should guests take their shoes off in your home?</em> Share it as a poll and let each person tap an answer. A visible split is often more useful than a debate, especially if you are the host deciding what to ask visitors to do. Vote on it in MILA and see how everyone else answers.</p>
+`,
+  },
+  {
+    slug: 'is-an-irish-goodbye-rude',
+    title: 'Is an Irish Goodbye Rude? Leaving a Party Without Saying Goodbye',
+    description:
+      'Slipping out of a party without announcing it is common and sometimes thoughtful, and sometimes it hurts feelings. Here is when it is fine, when to say goodbye, and how to ask your friends.',
+    date: '2026-12-14',
+    updated: '2026-12-14',
+    tags: ['everyday debates', 'social life', 'etiquette'],
+    ctaUrl: 'https://app.milatech.tech/',
+    ctaLabel: 'Open MILA and vote',
+    bodyHtml: `
+<p>You have had a good time, the evening is winding down, and you are ready to go. You can walk around the room saying goodbye to everyone, or you can slip out quietly. That quiet exit is often called an Irish goodbye, and whether it is rude depends on who you ask and what kind of party it is. Here is a fair look at both sides, and a few ways to decide.</p>
+
+<h2>The case for slipping out</h2>
+<p>Supporters say an Irish goodbye is considerate. At a lively party, announcing your exit can pull a group out of conversation, start a chain of "oh, are you leaving?" and prompt several others to leave too. In a big crowd, walking around to find everyone takes a long time and can turn a short exit into a half-hour. If you are tired, not feeling well, or have an early morning, a quiet departure spares both you and the host the fuss.</p>
+<p>It can also be a kindness to the party itself. When someone leaves loudly, it can signal that the evening is over. A quiet exit lets everyone else keep going.</p>
+
+<h2>The case against it</h2>
+<p>Critics say the host deserves a goodbye. Someone invited you, prepared food, cleaned the house, and spent their evening looking after guests, and a quick thank-you is a small courtesy in return. For a small gathering, being absent without a word can feel abrupt, and a host may spend the evening wondering where you went or whether something was wrong. Friends can feel dismissed if they were just talking to you and then find you gone.</p>
+<p>It can also be a worry: if you are the one who vanished, people may not know if you got home safely, especially late at night.</p>
+
+<h2>Context makes the call</h2>
+<p>Most of the disagreement goes away once you consider the setting. A few guidelines that many people follow:</p>
+<ul>
+<li><strong>Small dinner or intimate gathering:</strong> say goodbye. The host will notice, and it is part of the evening.</li>
+<li><strong>Large party, wedding reception, or crowded event:</strong> a quiet exit is usually fine, especially if you have already spoken to the host.</li>
+<li><strong>The host is a close friend:</strong> a quick private goodbye, even just a hug at the door, goes a long way.</li>
+<li><strong>You were the guest of honor or part of the program:</strong> do not slip away without a word.</li>
+<li><strong>You are leaving because something is wrong:</strong> a text later is fine, and a short explanation helps.</li>
+</ul>
+
+<h2>The middle option that works for most people</h2>
+<p>A simple compromise is the soft goodbye: say goodbye and thank-you to the host, then leave without touring the room. It takes less than a minute, it respects the person who invited you, and it avoids a long chain of farewells. If you cannot find the host, a quick text on the way home, such as "had a great time, thank you for having me," covers the gap.</p>
+
+<h2>Why a vote helps here</h2>
+<p>This is one of those questions where the answer depends on the people. A group of close friends may find a quiet exit completely normal. A family gathering may expect a proper goodbye. Instead of guessing, you can ask the people you actually spend time with. A quick count tells you whether the exit is a non-issue or a quiet complaint. For the idea behind asking a group one clear question and acting on the result, see <a href="/make-group-decisions">How to Make Group Decisions</a>.</p>
+
+<h2>The name and the habit</h2>
+<p>The phrase "Irish goodbye" is commonly used for leaving without announcing it, though its origins are debated and some people find the label unfair to the Irish. Other cultures have their own names for the same habit, which suggests the practice is widespread, not tied to one place. Meanwhile, the opposite habit, the long goodbye that takes twenty minutes at the door, is a recognizable thing in many families. If you are a person who finds long farewells draining, you are not alone, and if you are a person who finds a quiet exit cold, you are not alone either. The most useful thing is to know your own default and, when it matters, to adjust for the host in front of you.</p>
+
+<h2>Ask your friends</h2>
+<p>Keep the question simple: <em>Is it rude to leave a party without saying goodbye?</em> Two options, one tap each. Share the poll with your group and see where people stand. If the split is close, you have learned something useful: the polite answer depends on the party. Vote on it in MILA and see how your friends feel about the quiet exit.</p>
+`,
+  },
+  {
+    slug: 'is-a-hot-dog-a-sandwich',
+    title: 'Is a Hot Dog a Sandwich? The Debate That Never Ends, Fairly Argued',
+    description:
+      'It is a meat in bread, and it is also its own thing. Here is the case for each side, what a Massachusetts court said about burritos, and why this debate is a perfect one to settle with a vote.',
+    date: '2026-12-14',
+    updated: '2026-12-14',
+    tags: ['everyday debates', 'food', 'this or that'],
+    ctaUrl: 'https://app.milatech.tech/',
+    ctaLabel: 'Open MILA and vote',
+    bodyHtml: `
+<p>Few arguments are as pointless and as hard to put down as this one: is a hot dog a sandwich? It is meat inside bread, so it seems like it should be. And yet, ask a table of people and you will get a loud split. The fun of the question is that both sides are right in their own way.</p>
+
+<h2>The case that it is a sandwich</h2>
+<p>The argument is about structure. A sandwich, in the plainest sense, is a filling placed between or inside bread. A hot dog has a sausage inside a split bun, and that fits. Supporters point out that we call a sub, a hoagie, and a po'boy sandwiches even though they use a long roll, and a hot dog is built the same way. If a sausage on a roll counts, the logic goes, a hot dog does too.</p>
+<p>Some fans of the definition also say the whole thing is a matter of consistency. If you accept that the bread can be shaped differently and the filling can be hot, then it is hard to draw a line that does not also exclude other foods people readily call sandwiches.</p>
+
+<h2>The case that it is not</h2>
+<p>The other side argues from how people actually use the word. When you order a sandwich, you expect two separate pieces of bread or a roll that opens like one, and when you order a hot dog, you expect the specific thing a hot dog is. Language follows habit. Most people think of a hot dog as its own category, with its own condiments, its own stands, and its own place at the ballpark. A hot dog does not feel like a sandwich, even if the structure is close.</p>
+<p>The bun itself is part of the argument: a hot dog bun is usually connected along one edge, unlike two separate slices, and that makes it feel like a different kind of food.</p>
+
+<h2>Courts have weighed in on similar questions</h2>
+<p>This debate is not only a dinner-table one. In 2006, a Massachusetts judge ruled in a lease dispute, <em>White City Shopping Center v. PR Restaurants</em>, that a burrito is not a sandwich. The case came from a shopping center lease that gave one tenant the exclusive right to sell sandwiches, and the court looked at what people ordinarily mean by the word. It is a real example of how a question about words can end up with legal weight, and it is often brought up in the hot dog argument. It does not settle the hot dog question, but it shows that the answer depends on what a word means to most people.</p>
+
+<h2>What the argument is really about</h2>
+<p>Neither side is making a factual error, because there is no official definition that everyone follows. The two camps are using different tests: one looks at what the food is made of, the other at what it is called. The debate lasts because both tests are reasonable. That is also why it never gets old: you cannot lose, and you cannot fully win.</p>
+<p>Questions like this are a good example of why a visible split is more useful than an argument. A comment thread rewards whoever argues longest. A vote shows how many people sit on each side, and for a question like this, the split is the whole point. For more on turning an everyday argument into a quick count, see <a href="/settle-it-with-a-vote">Settle It With a Vote</a> and <a href="/poll-results-worth-sharing">Poll Results Worth Sharing</a>.</p>
+
+<h2>How to run a good hot dog debate</h2>
+<p>If you are going to argue about it, a few ground rules make it more fun. Agree on a definition before you start: is a sandwich anything with bread and a filling, or something specific? Decide whether the bun counts as one piece or two. Compare it with other foods in the gray area, such as a gyro, a wrap, a sub, or a taco, and see if your answer stays consistent. Many people find that a firm rule for one food breaks when applied to another, which is the real fun of the exercise. And finish with a vote instead of a winner, because the aim is a laugh and a count, not a ruling. If your group loves this kind of argument, build a short list of similar questions and rotate through them over a few weeks.</p>
+
+<h2>Cast your vote</h2>
+<p>Ask the question plainly: <em>Is a hot dog a sandwich?</em> Yes or no, one tap each. Share the poll at the cookout, in the group chat, or at the next game, and watch the split come in. Be ready for a close result, because that is usually how this one ends. Vote on it in MILA and see which side your friends pick.</p>
+`,
+  },
+  {
+    slug: 'does-pineapple-belong-on-pizza',
+    title: 'Does Pineapple Belong on Pizza? The Fair Case for Both Sides',
+    description:
+      'Hawaiian pizza started in Ontario, not Hawaii, and people still fight about it. Here is the honest case for and against pineapple, how to run the taste test, and a quick way to settle it.',
+    date: '2026-12-14',
+    updated: '2026-12-14',
+    tags: ['everyday debates', 'food', 'this or that'],
+    ctaUrl: 'https://app.milatech.tech/',
+    ctaLabel: 'Open MILA and vote',
+    bodyHtml: `
+<p>Few food opinions are held as firmly as this one. Put pineapple on a pizza and some people will happily order a second slice while others push the box away. It is a perfect this-or-that question: easy to understand, easy to have a side, and impossible to prove either way. Here is a fair look at both camps.</p>
+
+<h2>Where it came from</h2>
+<p>Despite the name, Hawaiian pizza did not start in Hawaii. It is generally credited to Sam Panopoulos, a Greek-born restaurateur who ran the Satellite Restaurant in Chatham, Ontario, in Canada. He is said to have first put pineapple and ham on a pizza in 1962 as an experiment, mixing sweet and salty flavors in a way he had seen in other dishes. The name came from the brand of canned pineapple he used. So the pineapple pizza has a real origin story, and it is not a modern internet invention.</p>
+
+<h2>The case for pineapple</h2>
+<p>Fans say it is a matter of balance. Pizza is usually salty, savory, and rich, with cheese, cured meat, and sauce. Pineapple adds sweetness and acidity, which cut through the fat and make each bite lighter. It works for the same reason people enjoy honey on a cheese plate, or a squeeze of lemon on fried fish. Sweet and salty is a combination people have enjoyed for a very long time, from ham with glaze to bacon with maple.</p>
+<p>Supporters also point out that pineapple on pizza is not forced on anyone: it is an option, and a pizza with half pineapple and half plain makes everyone happy.</p>
+
+<h2>The case against pineapple</h2>
+<p>Critics say the issue is texture and moisture. Fruit is juicy, and on a hot pizza it can release liquid, making the crust soft and the cheese slippery. Some people also feel that fruit simply belongs in a different part of the meal, and that sweetness does not belong in a dish built around tomato and cheese. For them, it is not an issue of flavor balance but of what pizza is for.</p>
+<p>There is also a purity argument. If pizza is a food with a tradition behind it, the thinking goes, toppings should respect that tradition. Pineapple, to this crowd, is a departure that does not need to exist.</p>
+
+<h2>A fair way to test it</h2>
+<p>The best way to settle your own opinion is a real taste test. A few tips that make it fairer:</p>
+<ul>
+<li><strong>Use a good pizza.</strong> A soggy, bland base makes any topping look bad.</li>
+<li><strong>Try it with a salty topping.</strong> Ham, bacon, or even jalapeño tends to pair best with the sweetness.</li>
+<li><strong>Drain or use fresh pineapple.</strong> Canned fruit can be wetter, which is where many complaints come from.</li>
+<li><strong>Do not decide before you taste.</strong> Many strong opinions come from a single bad slice years ago.</li>
+</ul>
+
+<h2>A debate that has fun with itself</h2>
+<p>This argument has been public for years, and it has become a running joke. In 2017, the president of Iceland jokingly said that if he could, he would ban pineapple on pizza, and then clarified that he did not have the power and would not do so. It is a good example of how people use a low-stakes food argument to enjoy a laugh, not to win.</p>
+<p>That spirit is also why this question suits a quick vote. It is not about who is right, but about seeing how many people at the table are on each side. For a similar local question, see <a href="/best-detroit-style-pizza">Best Detroit-Style Pizza</a>, and for more on food arguments that split a crowd, <a href="/detroit-food-debates-that-split-the-city">Detroit Food Debates That Split the City</a>.</p>
+
+<h2>Other toppings that start the same fight</h2>
+<p>Pineapple is not the only topping that divides a table. Anchovies, olives, mushrooms, and even ranch drizzle have their own committed fans and critics, and each one follows the same pattern: a strong taste that some love and others cannot stand. The easiest way to handle a mixed group is to order half and half, which turns a standoff into a menu. For a big group, ordering two pizzas, one safe and one adventurous, avoids the whole argument. If you are planning for a party or a team night, asking the group about toppings ahead of time saves a lot of last-minute negotiation, and a quick count of preferences tells you which pizzas to order and how many of each.</p>
+
+<h2>Ask the table</h2>
+<p>Skip the debate and ask directly: <em>Does pineapple belong on pizza?</em> Yes or no, one tap. Share the poll with your friends before you order and you may find that the loudest critic is outnumbered, or that the quiet fan is not alone. Vote on it in MILA and see where your group stands before the pizza arrives.</p>
+`,
+  },
+  {
+    slug: 'window-seat-or-aisle-seat',
+    title: 'Window Seat or Aisle Seat? How to Choose and Why People Feel Strongly',
+    description:
+      'Window seats give you the view and a place to lean, and aisle seats give you freedom to move. Here is the honest trade-off, who each seat suits, and a quick way to ask your travel group.',
+    date: '2026-12-14',
+    updated: '2026-12-14',
+    tags: ['everyday debates', 'travel', 'this or that'],
+    ctaUrl: 'https://app.milatech.tech/',
+    ctaLabel: 'Open MILA and vote',
+    bodyHtml: `
+<p>When you check in for a flight, the seat map asks a question that sounds small and is not: window or aisle? Ask a group of frequent travelers and you will get strong feelings in both directions. The answer depends on what you value, and understanding the trade-offs can help you choose better, and sometimes settle an argument with the person sitting next to you.</p>
+
+<h2>The case for the window</h2>
+<p>The window seat gives you two things the others do not: a view and a wall. The view is a real pleasure on a clear day, especially on takeoff and landing, and for people who love watching the ground below, it is half the point of flying. The wall is a place to lean your head and sleep, and you control the shade. Nobody has to climb over you, and your seatmates do not bump you as they pass.</p>
+<p>It is also the seat for people who prefer to stay put. Once you are settled, you can stay settled, and nobody will brush your shoulder on the way to the lavatory.</p>
+
+<h2>The case for the aisle</h2>
+<p>The aisle gives you freedom. You can get up when you want without asking anyone to move, which matters on a long flight, for people who drink a lot of water, or for anyone who simply likes to stretch their legs. You can also stretch a leg into the aisle for a moment, and you are first off the plane when it lands, which helps if you have a tight connection.</p>
+<p>The trade-off is that you are exposed to the flow of the cabin: elbows, bags, and the cart. A sleeping aisle passenger can get a bump, and you will often be the one who has to stand up to let the window passenger out.</p>
+
+<h2>What about the middle?</h2>
+<p>Almost nobody picks the middle on purpose, which is part of why this debate is really a two-way one. The middle seat is a compromise, and its main benefit is that it is often the cheapest or the last one left. If you end up there, a polite arrangement with your neighbors helps, and many people agree that the middle passenger gets both armrests as a small consolation. That is a custom, not a rule, but it is a common one.</p>
+
+<h2>How to choose for yourself</h2>
+<ul>
+<li><strong>Short flight, want a view or a nap:</strong> window.</li>
+<li><strong>Long flight, need to move around:</strong> aisle.</li>
+<li><strong>Traveling with a child:</strong> many families prefer an aisle for quick access, or a window to keep a child contained and entertained.</li>
+<li><strong>Tight connection:</strong> aisle, near the front if you can.</li>
+<li><strong>Nervous flyer:</strong> some people prefer the aisle for the sense of space, others the window for a view of where they are going.</li>
+</ul>
+
+<h2>Be a good seatmate in either seat</h2>
+<p>Whichever seat you take, a few courtesies help. If you are in the window and need to get up, ask politely and do it before you are desperate. If you are in the aisle, be willing to stand to let someone out without a sigh. Keep your belongings from spreading into other seats, and keep the shade and the overhead light in mind when others are trying to sleep. These small things make the difference between a calm row and a tense one. For another small travel etiquette question, see <a href="/is-it-rude-to-recline-your-seat-on-a-plane">Is It Rude to Recline Your Seat on a Plane</a>.</p>
+
+<h2>Tricks that help whichever seat you get</h2>
+<p>If you end up in a seat you did not want, a few habits make it better. In a window seat, take a bathroom break and stretch before the cart comes down the aisle and before you settle in for a nap. In an aisle seat, keep your bag under the seat in front rather than in the walkway, and keep your feet tucked in during service. If you are in a row with a friend, agree on a plan before you board, such as who gets up first and who gets the armrest. Some travelers also pay attention to seat maps and avoid seats near the lavatory or the galley, where traffic and noise are highest. A few minutes of planning at booking is often worth more than a perfect choice between window and aisle.</p>
+
+<h2>Settle the argument with your group</h2>
+<p>If you are traveling with friends or family and cannot agree on who sits where, a quick vote tells you whether the group is mostly window people, aisle people, or evenly split. The question is easy to ask: <em>Window seat or aisle seat?</em> One tap each, and the group sees the split. It is a good small question for <a href="/settle-it-with-a-vote">settling a debate with a count</a>. Vote on it in MILA and see which seat your group picks.</p>
+`,
+  },
+  {
+    slug: 'is-leaving-someone-on-read-rude',
+    title: 'Is Leaving Someone on Read Rude? Read Receipts and Reply Etiquette',
+    description:
+      'Seeing a message and not replying can feel like a message of its own. Here is the fair case for and against, when silence is fine, how to reply well, and how to ask your friends where they stand.',
+    date: '2026-12-14',
+    updated: '2026-12-14',
+    tags: ['everyday debates', 'texting', 'etiquette'],
+    ctaUrl: 'https://app.milatech.tech/',
+    ctaLabel: 'Open MILA and vote',
+    bodyHtml: `
+<p>A message arrives, you read it, and you cannot reply right now. Maybe you are busy, tired, or unsure what to say. Hours go by. On the other side of the screen, the person can see that you read it. Is leaving someone on read rude? The honest answer is that it depends, and understanding why can save a few awkward moments.</p>
+
+<h2>Why read receipts make it feel personal</h2>
+<p>Many messaging apps show when a message has been seen. That small notice turns what used to be a private choice into a visible one. Without it, the other person might assume you had not seen the message yet. With it, silence can feel like a decision, and some people read it as a snub, even when nothing was meant by it.</p>
+<p>It is worth remembering that a notice shows only that a message was opened. It does not show whether you were interrupted, whether you needed time, or whether you meant to answer later.</p>
+
+<h2>The case that it is rude</h2>
+<p>People who find it rude say it is about basic courtesy. Someone took the time to write to you, and a quick reply, even a short one, acknowledges that. Leaving a message hanging, especially one that asks a question or involves plans, can leave the other person unsure what to do. They may wait for an answer before they decide anything, and the delay costs them something.</p>
+<p>They also point out that a pattern matters. One missed message is easy to forgive, but a habit of reading and ignoring can make a friend feel unimportant.</p>
+
+<h2>The case that it is fine</h2>
+<p>The other side says nobody owes an instant answer. People are in meetings, driving, caring for kids, or simply tired of screens. A reply written in a rush can be worse than a thoughtful one an hour later, and many people see a message as something to answer when they can do it well. They also note that expecting immediate replies puts pressure on everyone, and that the better habit is to let people respond on their own time.</p>
+<p>For these people, a read notice is only information, not a promise. Some turn read receipts off entirely so the pressure does not exist.</p>
+
+<h2>When silence is not a problem</h2>
+<ul>
+<li><strong>The message does not need an answer.</strong> A photo, a "thinking of you", or an "ok" can often stand on its own.</li>
+<li><strong>You are in the middle of something.</strong> A reply a little later is normal.</li>
+<li><strong>The relationship is relaxed.</strong> Close friends often have an easy rhythm and do not take it personally.</li>
+</ul>
+
+<h2>When a quick reply helps</h2>
+<ul>
+<li><strong>There is a question or a plan attached.</strong> A short "can't talk now, will reply tonight" avoids leaving someone waiting.</li>
+<li><strong>The message is emotional or urgent.</strong> A quick acknowledgment matters more than a perfect answer.</li>
+<li><strong>You do not know what to say.</strong> A simple "got this, let me think" is better than silence.</li>
+</ul>
+
+<h2>A simple habit that solves most of it</h2>
+<p>If you want to avoid the problem, the easiest approach is a short holding reply: "saw this, will get back to you." It takes a few seconds and it tells the other person that the silence is not a snub. And if you are the one waiting, it helps to give friends the same patience you would want. Most delays are about life, not about you.</p>
+
+<h2>Different apps, different expectations</h2>
+<p>The same silence means different things in different places. In a quick back-and-forth text thread, a long gap feels noticeable. In a group chat, people often expect that not everyone will reply to everything, and silence is normal. In a work chat, response expectations depend on the team, and many workplaces say it plainly. Some apps do not show read receipts at all, or let you turn them off, so the question may not even arise. Age and habit matter too, since some people treat messages as live conversation and others treat them as mail. If you are not sure what a friend expects, you can simply ask, and you may find that a conversation about replying habits clears up more than any rule of etiquette.</p>
+
+<h2>Check where your friends stand</h2>
+<p>Different groups have different norms, and one friend's rudeness is another's normal. That is why it can help to ask. A simple question like <em>Is leaving someone on read rude?</em> shows how your own circle feels, and it can open an easy conversation about replying habits. For more on asking a group a single clear question, see <a href="/ask-your-audience-anything">Ask Your Audience Anything</a> and <a href="/family-group-chat-decisions">Family Group Chat Decisions</a>. Vote on it in MILA and see how everyone else answers.</p>
+`,
+  },
+  {
+    slug: 'toilet-paper-over-or-under',
+    title: 'Toilet Paper Over or Under? The Roll Debate, Settled by Vote',
+    description:
+      'Over or under is one of the oldest household arguments. Here is what each side says, what an 1891 patent drawing shows, how to avoid the fight at home, and how to find out where your friends stand.',
+    date: '2026-12-14',
+    updated: '2026-12-14',
+    tags: ['everyday debates', 'home', 'this or that'],
+    ctaUrl: 'https://app.milatech.tech/',
+    ctaLabel: 'Open MILA and vote',
+    bodyHtml: `
+<p>It is a small thing, and it has started many household arguments. Should the toilet paper hang over the front of the roll, or under it, against the wall? Almost everyone has a firm preference, most people assume everyone else agrees, and many are surprised to learn that they do not. It is a perfect this-or-that question: harmless, universal, and impossible to prove.</p>
+
+<h2>The case for over</h2>
+<p>People who prefer over say it is simply easier. The loose end hangs toward you, so it is easy to see and grab, and you can pull off one sheet at a time without fumbling behind the roll. It also tends to keep the sheet tidy, because it hangs away from the wall rather than bunching against it. For guests or children who use a bathroom for the first time, an easy-to-find sheet is a clear benefit.</p>
+<p>There is some history here. Seth Wheeler, whose company helped popularize perforated paper rolls in the late 1800s, drew the roll with the paper hanging over the front in an 1891 patent. Over-fans like to point to it as the original intent, although a drawing in a patent is not a rule for how everyone should hang a roll.</p>
+
+<h2>The case for under</h2>
+<p>Fans of under say it is cleaner and more practical. With the paper hanging against the wall, the loose end is tucked away, which keeps it from brushing against clothes or being batted around. It can also be a better choice for households with a cat or a toddler, because the roll is harder to unravel when the end is not dangling toward them. In a public restroom, some people prefer it because the sheet is less exposed.</p>
+<p>It is also a matter of habit. People who grew up with under often find over strange, and the reverse is just as true.</p>
+
+<h2>Why the debate lasts</h2>
+<p>Nobody is wrong, because the roll works either way. The preference is mostly a habit learned in childhood, and habits are stubborn. That is why this question never really ends: each side has a reason, but neither has a rule. Households that fight about it are rarely fighting about the paper. They are trying to settle whose way is the default.</p>
+
+<h2>How to keep the peace at home</h2>
+<ul>
+<li><strong>Decide once.</strong> Agree on a default for the shared bathroom, and the argument ends.</li>
+<li><strong>Allow exceptions.</strong> If you have a guest bathroom, the host's choice is the rule.</li>
+<li><strong>Use the holder as a tiebreaker.</strong> Some holders suit one direction better, and that can end the matter.</li>
+<li><strong>Do not rehang someone else's roll as a statement.</strong> It is a small habit, and fixing it silently can look petty.</li>
+<li><strong>Laugh about it.</strong> The question is lighter when you treat it as one.</li>
+</ul>
+
+<h2>The right way to settle it</h2>
+<p>The fairest answer for a household is the one the people who live there prefer, and the quickest way to find that out is to count. A show of hands works at a dinner table. A poll works for a group chat or a larger crowd, and it makes a good icebreaker because everyone has an opinion and nobody has anything at stake. For more on small questions that a count can finish, see <a href="/settle-it-with-a-vote">Settle It With a Vote</a> and <a href="/the-daily-one-ritual">The Daily One Ritual</a>.</p>
+
+<h2>Other tiny household debates</h2>
+<p>The toilet paper roll is just one of many small household disagreements. Whether to squeeze toothpaste from the middle or the end, whether to load the dishwasher a certain way, whether the thermostat should be 68 or 72, and whether to fold or crumple the towel all have passionate supporters. They have something in common: they are harmless, easy to answer, and a source of friendly teasing among people who live together. Treating them as a game, with a vote and a result, turns annoyance into a shared joke. A short list of five or six of these questions can make a fun group chat or a lively family dinner, and the results tend to reveal who has been quietly sacrificing their preference for years.</p>
+
+<h2>Cast your vote</h2>
+<p>Here is the question in its plainest form: <em>Should the toilet paper hang over or under?</em> Share it with your friends or family, let everyone tap an answer, and see how many people are on each side. You may find that your side is the majority, or the surprising minority. Vote on it in MILA and see where the world lands.</p>
+`,
+  },
 ];
