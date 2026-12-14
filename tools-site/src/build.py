@@ -11,6 +11,7 @@ BY={t['slug']:t for t in T}
 for t in T:
     for r in t['related']: assert r in BY,(t['slug'],r)
 INV_CARD='<a class="card" href="https://invoice.milatech.tech/"><b>Free Invoice Generator</b><span>Make and download a PDF invoice, estimate or receipt</span></a>'
+RES_CARD='<a class="card" href="https://resume.milatech.tech/"><b>Free Resume Builder</b><span>Build an ATS-friendly resume and cover letter, download as PDF</span></a>'
 files={}
 def strip(h): return re.sub(r'\s+',' ',re.sub(r'<[^>]+>',' ',html.unescape(h))).strip()
 report=[]
@@ -28,6 +29,7 @@ for t in T:
     for r in t['related']:
         R=BY[r]; s+='<a class="card" href="/'+r+'"><b>'+html.escape(R['name'])+'</b><span>'+html.escape(R['short'])+'</span></a>'
     if t['cat']=='Money': s+=INV_CARD
+    if t['cat'] in ('Money','Text'): s+=RES_CARD
     s+='</div></div>'+foot(t['js'],t.get('extra',''))
     files[path]=s
     report.append((t['slug'],len(strip(t['article']+' '.join(q+' '+a for q,a in t['faqs'])).split()),len(s)))
@@ -36,10 +38,11 @@ def page(path,title,desc,body,ld=None):
     files[path]=head(title,desc,path,ld)+body+foot()
 body='<h1>Free online tools that just work</h1><p class="lead">Fast, private calculators and converters for everyday questions. No sign-up, no downloads, and everything runs right in your browser.</p>'
 body+='<a class="mila" href="https://invoice.milatech.tech/" style="margin:0 0 6px"><svg width="40" height="40" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#4f46e5"/><path d="M10 7h9l4 4v14H10z" fill="#fff"/><path d="M13 15h7M13 18h7M13 21h4" stroke="#4f46e5" stroke-width="1.6"/></svg><div><b>New: Free Invoice Generator</b><span>Create a professional invoice, estimate or receipt and download it as a PDF. No sign-up.</span></div></a>'
+body+='<a class="mila" href="https://resume.milatech.tech/" style="margin:0 0 6px"><svg width="40" height="40" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0f766e"/><circle cx="16" cy="12" r="4" fill="#fff"/><path d="M9 24c1-4 4-6 7-6s6 2 7 6z" fill="#fff"/></svg><div><b>New: Free Resume Builder</b><span>Write an ATS-friendly resume and cover letter with a live preview and download a clean PDF. No sign-up.</span></div></a>'
 for c in CATS:
     ts=[t for t in T if t['cat']==c]
     if not ts: continue
-    body+='<section class="cat"><h2>'+html.escape(c)+'</h2><div class="related">'+''.join('<a class="card" href="/'+t['slug']+'"><b>'+html.escape(t['name'])+'</b><span>'+html.escape(t['short'])+'</span></a>' for t in ts)+(INV_CARD if c=='Money' else '')+'</div></section>'
+    body+='<section class="cat"><h2>'+html.escape(c)+'</h2><div class="related">'+''.join('<a class="card" href="/'+t['slug']+'"><b>'+html.escape(t['name'])+'</b><span>'+html.escape(t['short'])+'</span></a>' for t in ts)+(INV_CARD if c=='Money' else '')+(RES_CARD if c in ('Money','Text') else '')+'</div></section>'
 body+='<div class="content"><h2>Why Mila Tools?</h2><p>Every tool here is built to answer one question quickly and accurately. Pages load fast on any phone, the math happens on your own device so your numbers stay private, and each tool explains how it works, so you can check the result yourself. Mila Tools is made by Mila Tech LLC, the team behind the MILA polling app.</p></div>'
 page('/','Mila Tools: Free Online Calculators & Converters','Free, fast and private online tools: tip and split-bill calculators, percentage, age and date calculators, unit converters, word counter, password generator and more.',body,
  {'@context':'https://schema.org','@type':'WebSite','name':'Mila Tools','url':SITE+'/','publisher':{'@type':'Organization','name':'Mila Tech LLC','url':'https://milatech.tech'}})
