@@ -1,0 +1,17 @@
+import fs from 'node:fs'; import { createRequire } from 'node:module';
+const require = createRequire(import.meta.url);
+const CSL = require('citeproc'); const E = require('../src/engine.js');
+const loc = fs.readFileSync(new URL('../styles/locales-en-US.xml', import.meta.url), 'utf8');
+const sty = n => fs.readFileSync(new URL('../styles/' + n + '.csl', import.meta.url), 'utf8');
+const it = { id:'a', type:'article-journal', title:'Emotions in storybooks: A comparison of storybooks that represent ethnic and racial groups in the United States', author:[{family:'Grady',given:'J. S.'},{family:'Her',given:'M.'},{family:'Moreno',given:'G.'},{family:'Perez',given:'C.'},{family:'Yelinek',given:'J.'}], issued:{'date-parts':[[2019]]}, 'container-title':'Psychology of Popular Media Culture', volume:'8', issue:'3', page:'207-217', DOI:'10.1037/ppm0000185' };
+const strip = s => s.replace(/<[^>]+>/g,'').replace(/&#38;/g,'&').replace(/\s+/g,' ').trim();
+const apa = strip(E.bibliography(CSL, sty('apa'), loc, [it]).entries[0]);
+if (!apa.startsWith('Grady, J. S., Her, M., Moreno, G., Perez, C., & Yelinek, J. (2019).')) throw new Error('APA mismatch: ' + apa);
+if (!apa.includes('https://doi.org/10.1037/ppm0000185')) throw new Error('APA DOI missing');
+const mla = strip(E.bibliography(CSL, sty('modern-language-association'), loc, [it]).entries[0]);
+if (!mla.startsWith('Grady, J. S., et al.')) throw new Error('MLA mismatch: ' + mla);
+const nb = strip(E.bibliography(CSL, sty('chicago-notes-bibliography'), loc, [it]).entries[0]);
+if (!nb.includes('(2019): 207')) throw new Error('Chicago NB mismatch: ' + nb);
+const ad = strip(E.bibliography(CSL, sty('chicago-author-date'), loc, [it]).entries[0]);
+if (!ad.includes('2019.')) throw new Error('Chicago AD mismatch: ' + ad);
+console.log('core OK');
