@@ -87,3 +87,11 @@ Branding is MILA's dark theme (bg `#0A0614`, surfaces `#171029` /
 `#221845`, violet `#7A25F4` → cyan `#22D3EE` gradient), inline CSS only,
 system font stack. The only external asset is the MILA logo, referenced
 from `https://app.milatech.tech/icons/icon-512.png`.
+
+
+## Status / deploy notes (added 2026-12-13)
+
+This folder is the source of the live `mila-blog` Cloudflare Worker (blog.app.milatech.tech). It was previously only on a local PC folder. No GitHub Action deploys it; deploys are manual (wrangler, or a multipart PUT to the Workers API with `worker.mjs` + `articles.mjs` as modules, compatibility_date 2025-01-01, no bindings).
+
+The live Worker additionally serves, on every HTML page: Apple Smart App Banner (app-id 6831794707), the Google AdSense account meta + Auto ads script (not on the 404 page), an App Store link in the header and an App Store block at the end of each article, and `/ads.txt`. The CSP is loosened only as far as AdSense needs.
+

@@ -38,13 +38,20 @@ const PERMISSIONS_POLICY_VALUE =
 // milatech.tech properties are navigations, not loads, so they need
 // no CSP entry. If a future article embeds an external image or
 // frame, img-src / frame-src must be extended first.
+// 2026-12-13: CSP loosened only as far as Google AdSense Auto ads need (script/
+// frame/child/connect/img). Everything else is unchanged.
+const APP_STORE_URL = 'https://apps.apple.com/us/app/id6831794707';
+const ADSENSE_CLIENT = 'ca-pub-3173775162505932';
+const ADS_TXT = 'google.com, pub-3173775162505932, DIRECT, f08c47fec0942fa0\n';
 const BLOG_CSP = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline'",
+  "script-src 'self' 'unsafe-inline' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://*.adtrafficquality.google https://fundingchoicesmessages.google.com",
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: https://app.milatech.tech",
+  "img-src 'self' data: https: https://app.milatech.tech",
   "font-src 'self' data:",
-  "connect-src 'self' https://visits.milatech.tech",
+  "connect-src 'self' https://visits.milatech.tech https://*.google.com https://*.googlesyndication.com https://*.doubleclick.net https://*.adtrafficquality.google",
+  "frame-src https://*.doubleclick.net https://*.googlesyndication.com https://www.google.com https://*.adtrafficquality.google",
+  "child-src https://*.doubleclick.net https://*.googlesyndication.com https://www.google.com https://*.adtrafficquality.google",
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",
@@ -247,7 +254,7 @@ footer.site a:hover{color:var(--text)}
 // Layout
 // ---------------------------------------------------------------------------
 
-function layout({ title, description, canonical, jsonLd, bodyHtml }) {
+function layout({ title, description, canonical, jsonLd, bodyHtml, noAds = false }) {
   const ld = jsonLd
     ? `\n  <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>`
     : '';
@@ -270,6 +277,9 @@ function layout({ title, description, canonical, jsonLd, bodyHtml }) {
   <meta name="twitter:title" content="${esc(title)}">
   <meta name="twitter:description" content="${esc(description)}">
   <meta name="twitter:image" content="${LOGO_URL}">${ld}
+  <meta name="apple-itunes-app" content="app-id=6831794707">
+  <meta name="google-adsense-account" content="${ADSENSE_CLIENT}">${noAds ? '' : `
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}" crossorigin="anonymous"></script>`}
   <style>${CSS}</style>
 </head>
 <body>
@@ -296,6 +306,7 @@ function layout({ title, description, canonical, jsonLd, bodyHtml }) {
         <a href="https://app.milatech.tech/">App</a>
         <a href="https://app.milatech.tech/topics">Topics</a>
         <a href="https://mila.milatech.tech/">Product</a>
+        <a href="${APP_STORE_URL}">Get the iPhone app</a>
       </nav>
     </div>
   </header>
@@ -481,6 +492,11 @@ function renderArticle(article) {
     <div class="article-cover" style="background:${coverGradient(article)}"></div>
     <article class="post">${article.bodyHtml}
     </article>
+    <section class="cta appstore">
+      <h2>Get MILA on the App Store</h2>
+      <p>MILA is a free iPhone app: ask a question, vote with one tap, and see how the answers split.</p>
+      <a class="btn" href="${APP_STORE_URL}">Get MILA on the App Store</a>
+    </section>
     <section class="cta">
       <h2>Vote on live polls — free, no signup</h2>
       <p>Every MILA poll lives at a link. Open one and you can vote in about five seconds — no account, no wall. Start with the Daily One, or jump into a live question now.</p>
@@ -509,6 +525,7 @@ function render404() {
     description: 'That page does not exist on the MILA blog.',
     canonical: `${ORIGIN}/`,
     bodyHtml,
+    noAds: true, // no ads on the not-found page (AdSense policy: no ads on pages without content)
   });
 }
 
@@ -590,6 +607,9 @@ export default {
     }
     if (path === '/sitemap.xml') {
       return textResponse(renderSitemap(), 'application/xml; charset=utf-8');
+    }
+    if (path === '/ads.txt') {
+      return textResponse(ADS_TXT, 'text/plain; charset=utf-8');
     }
     if (path === '/robots.txt') {
       return textResponse(renderRobots(), 'text/plain; charset=utf-8');
