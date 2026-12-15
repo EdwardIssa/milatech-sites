@@ -1,0 +1,15 @@
+{
+ "name": "Mila Word Search",
+ "slug": "mila-wordsearch",
+ "host": "wordsearch.milatech.tech",
+ "tagline": "Free printable word search puzzle generator",
+ "accent": "#4f46e5",
+ "price": "$9",
+ "lsPrefix": "mws",
+ "workerName": "mila-wordsearch",
+ "adsense": "ca-pub-3173775162505932",
+ "app": "https://apps.apple.com/us/app/id6831794707",
+ "tools": "https://tools.milatech.tech",
+ "contact": "edward@milatech.tech",
+ "pro": true
+}
