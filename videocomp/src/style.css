@@ -1,0 +1,39 @@
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#1c1f26;background:#f6f7fb}a{color:var(--ac)}
+.top{display:flex;justify-content:space-between;align-items:center;padding:12px 18px;background:#fff;border-bottom:1px solid #e6e8ef;position:sticky;top:0;z-index:5}.logo{font-weight:800;text-decoration:none;color:#1c1f26}
+main{max-width:1100px;margin:0 auto;padding:18px}.hero h1{font-size:clamp(28px,5vw,40px);line-height:1.15;margin:8px 0}.lead{color:#555b6e;font-size:18px;max-width:720px}
+.btn{display:inline-block;border:0;border-radius:10px;padding:11px 18px;font:600 15px system-ui;cursor:pointer;text-decoration:none;background:#eef0f7;color:#1c1f26}.btn.primary{background:var(--ac);color:#fff}.btn.sm{padding:7px 14px;background:var(--ac);color:#fff;border-radius:999px}.btn:disabled{opacity:.55;cursor:wait}
+.content{background:#fff;border:1px solid #e6e8ef;border-radius:14px;padding:22px;margin:18px 0;max-width:820px}.muted,.small{color:#6b7184}.small{font-size:13px}.price b{font-size:28px}
+.ticks{padding-left:0;list-style:none}.ticks li{padding-left:26px;position:relative;margin:6px 0}.ticks li:before{content:"\2713";position:absolute;left:0;color:var(--ac);font-weight:800}
+input{font:16px system-ui;padding:10px 12px;border:1px solid #d6d9e3;border-radius:10px;max-width:100%}
+footer{max-width:1100px;margin:30px auto;padding:18px;font-size:14px;color:#6b7184}.fl a{margin-right:16px;display:inline-block;margin-bottom:6px;color:#555b6e}.copy{margin-top:8px}
+
+/* ---- video compressor tool ---- */
+.tool{background:#fff;border:1px solid #e6e8ef;border-radius:14px;padding:18px;margin:18px 0}
+.tool .row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0;align-items:center}
+.tool label{font-size:14px}
+.err{background:#fdf0f0;border:1px solid #e5b4b4;color:#8a1f1f;border-radius:10px;padding:10px 12px;margin:10px 0;white-space:pre-wrap}
+.ok{background:#eefaf0;border:1px solid #b4e0bb;color:#14532d;border-radius:10px;padding:10px 12px;margin:10px 0}
+select{font:15px system-ui;padding:9px;border:1px solid #d6d9e3;border-radius:10px;background:#fff}
+.vc-layout{display:grid;grid-template-columns:340px 1fr;gap:14px;align-items:start}
+.vc-layout>*{min-width:0}
+.panel{border:1px solid #e6e8ef;border-radius:12px;padding:14px;background:#fbfbfe}
+.panel h3{margin:12px 0 6px;font-size:15px}.panel h3:first-child{margin-top:0}
+.panel .row>*{min-width:0}
+.tool input[type=text],.tool input[type=number]{min-width:0}
+.drop{border:2px dashed #c3c9da;border-radius:12px;padding:26px 16px;text-align:center;cursor:pointer;background:#fbfbfe}
+.drop.over{border-color:var(--ac);background:#fdf2f5}
+.drop b{font-size:17px}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.seg button{border:1px solid #d6d9e3;background:#fff;border-radius:999px;padding:8px 14px;font:600 14px system-ui;cursor:pointer}
+.seg button.on{background:var(--ac);border-color:var(--ac);color:#fff}
+.qrow{display:flex;gap:10px;align-items:center;justify-content:space-between;border:1px solid #e6e8ef;border-radius:10px;padding:9px 12px;margin:8px 0;background:#fff}
+.qmain{min-width:0;overflow-wrap:anywhere}
+.qrow .btn.sm{background:#eef0f7;color:#1c1f26;flex:none}
+.progwrap{margin:12px 0}
+.progtrack{height:12px;border-radius:999px;background:#e8eaf3;overflow:hidden}
+.progbar{height:100%;width:0;background:var(--ac);transition:width .2s}
+.pvw video{width:100%;max-height:420px;border-radius:12px;background:#000;display:block}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin:18px 0}
+.card{background:#fff;border:1px solid #e6e8ef;border-radius:14px;padding:16px;text-decoration:none;color:#1c1f26}
+.card b{display:block;margin-bottom:6px}
+@media(max-width:820px){.vc-layout{grid-template-columns:1fr}}

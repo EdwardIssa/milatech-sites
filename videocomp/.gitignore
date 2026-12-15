@@ -1,0 +1,7 @@
+worker.js
+site/
+test/_w.mjs
+
+test/_clip.*
+test/_out*.mp4
+test/_shot*.png

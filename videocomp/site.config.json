@@ -1,0 +1,15 @@
+{
+ "name": "Mila Video Compressor",
+ "slug": "mila-videocomp",
+ "host": "video.milatech.tech",
+ "tagline": "Free video compressor: shrink MP4, MOV and WebM files right in your browser",
+ "accent": "#e11d48",
+ "price": "$9",
+ "lsPrefix": "mvc",
+ "workerName": "mila-videocomp",
+ "adsense": "ca-pub-3173775162505932",
+ "app": "https://apps.apple.com/us/app/id6831794707",
+ "tools": "https://tools.milatech.tech",
+ "contact": "edward@milatech.tech",
+ "pro": true
+}
