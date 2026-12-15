@@ -1,0 +1,15 @@
+{
+ "name": "Mila Chart",
+ "slug": "mila-chart",
+ "host": "chart.milatech.tech",
+ "tagline": "Free chart maker: bar, line, pie and doughnut charts from your data",
+ "accent": "#4f46e5",
+ "price": "$9",
+ "lsPrefix": "mch",
+ "workerName": "mila-chart",
+ "adsense": "ca-pub-3173775162505932",
+ "app": "https://apps.apple.com/us/app/id6831794707",
+ "tools": "https://tools.milatech.tech",
+ "contact": "edward@milatech.tech",
+ "pro": true
+}
