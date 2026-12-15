@@ -1,0 +1,15 @@
+{
+ "name": "Mila Favicon",
+ "slug": "mila-favicon",
+ "host": "favicon.milatech.tech",
+ "tagline": "Free favicon and app icon pack generator",
+ "accent": "#4f46e5",
+ "price": "$9",
+ "lsPrefix": "mfv",
+ "workerName": "mila-favicon",
+ "adsense": "ca-pub-3173775162505932",
+ "app": "https://apps.apple.com/us/app/id6831794707",
+ "tools": "https://tools.milatech.tech",
+ "contact": "edward@milatech.tech",
+ "pro": true
+}
