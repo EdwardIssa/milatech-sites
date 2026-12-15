@@ -1,0 +1,15 @@
+{
+ "name": "Mila Format",
+ "slug": "mila-format",
+ "host": "format.milatech.tech",
+ "tagline": "Free JSON, XML, SQL and YAML formatter",
+ "accent": "#4f46e5",
+ "price": "$9",
+ "lsPrefix": "mf",
+ "workerName": "mila-format",
+ "adsense": "ca-pub-3173775162505932",
+ "app": "https://apps.apple.com/us/app/id6831794707",
+ "tools": "https://tools.milatech.tech",
+ "contact": "edward@milatech.tech",
+ "pro": true
+}
