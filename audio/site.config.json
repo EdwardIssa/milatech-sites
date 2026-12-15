@@ -1,0 +1,15 @@
+{
+ "name": "Mila Audio",
+ "slug": "mila-audio",
+ "host": "audio.milatech.tech",
+ "tagline": "Free audio cutter and MP3 trimmer",
+ "accent": "#4f46e5",
+ "price": "$9",
+ "lsPrefix": "ma",
+ "workerName": "mila-audio",
+ "adsense": "ca-pub-3173775162505932",
+ "app": "https://apps.apple.com/us/app/id6831794707",
+ "tools": "https://tools.milatech.tech",
+ "contact": "edward@milatech.tech",
+ "pro": true
+}
