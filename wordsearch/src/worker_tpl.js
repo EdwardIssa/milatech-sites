@@ -24,7 +24,7 @@ export function newKey() {
 }
 const KEY_RE = /^MILA-[A-HJ-NP-Z2-9]{4}-[A-HJ-NP-Z2-9]{4}-[A-HJ-NP-Z2-9]{4}-[A-HJ-NP-Z2-9]{4}$/;
 const SESSION_RE = /^cs_(live|test)_[A-Za-z0-9]{10,200}$/;
-export const SCHEMA = 'CREATE TABLE IF NOT EXISTS licenses (key TEXT PRIMARY KEY, session TEXT UNIQUE NOT NULL, payment_intent TEXT, email TEXT, amount INTEGER, currency TEXT, livemode INTEGER, event TEXT, created TEXT NOT NULL, revoked INTEGER NOT NULL DEFAULT 0)';
+export const SCHEMA = 'CREATE TABLE IF NOT EXISTS licenses_wordsearch (key TEXT PRIMARY KEY, session TEXT UNIQUE NOT NULL, payment_intent TEXT, email TEXT, amount INTEGER, currency TEXT, livemode INTEGER, event TEXT, created TEXT NOT NULL, revoked INTEGER NOT NULL DEFAULT 0)';
 export async function handleWebhook(req, env) {
   const body = await req.text();
   const ok = await verifyStripeSig(body, req.headers.get('stripe-signature'), env.STRIPE_WEBHOOK_SECRET);
@@ -32,14 +32,14 @@ export async function handleWebhook(req, env) {
   let ev; try { ev = JSON.parse(body); } catch { return json({ error: 'invalid json' }, 400); }
   const o = (ev.data && ev.data.object) || {};
   if (ev.type === 'charge.refunded') {
-    if (o.refunded === true && o.payment_intent) await env.DB.prepare('UPDATE licenses SET revoked = 1 WHERE payment_intent = ?').bind(o.payment_intent).run();
+    if (o.refunded === true && o.payment_intent) await env.DB.prepare('UPDATE licenses_wordsearch SET revoked = 1 WHERE payment_intent = ?').bind(o.payment_intent).run();
     return json({ received: true });
   }
   if (ev.type !== 'checkout.session.completed' && ev.type !== 'checkout.session.async_payment_succeeded') return json({ received: true, ignored: 'event type' });
   if (!o.id || o.payment_link !== env.PAYMENT_LINK_ID) return json({ received: true, ignored: 'other product' });
   if (o.payment_status !== 'paid' && o.payment_status !== 'no_payment_required') return json({ received: true, pending: true });
   const email = (o.customer_details && o.customer_details.email) || o.customer_email || null;
-  await env.DB.prepare('INSERT INTO licenses (key, session, payment_intent, email, amount, currency, livemode, event, created) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT(session) DO NOTHING')
+  await env.DB.prepare('INSERT INTO licenses_wordsearch (key, session, payment_intent, email, amount, currency, livemode, event, created) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT(session) DO NOTHING')
     .bind(newKey(), o.id, o.payment_intent || null, email, o.amount_total ?? null, o.currency || null, ev.livemode ? 1 : 0, ev.id || null, new Date().toISOString()).run();
   return json({ received: true });
 }
@@ -51,13 +51,13 @@ export default {
     if (p === '/api/verify') {
       const id = url.searchParams.get('session_id') || '';
       if (!SESSION_RE.test(id)) return json({ error: 'invalid session' }, 400);
-      const row = await env.DB.prepare('SELECT key FROM licenses WHERE session = ? AND revoked = 0').bind(id).first();
+      const row = await env.DB.prepare('SELECT key FROM licenses_wordsearch WHERE session = ? AND revoked = 0').bind(id).first();
       return row ? json({ paid: true, key: row.key }) : json({ paid: false }, 202);
     }
     if (p === '/api/license') {
       const key = (url.searchParams.get('key') || '').trim().toUpperCase();
       if (!KEY_RE.test(key)) return json({ valid: false });
-      const row = await env.DB.prepare('SELECT 1 AS ok FROM licenses WHERE key = ? AND revoked = 0').bind(key).first();
+      const row = await env.DB.prepare('SELECT 1 AS ok FROM licenses_wordsearch WHERE key = ? AND revoked = 0').bind(key).first();
       return json({ valid: !!row });
     }
     if (p === '/buy') { if (!env.PAYMENT_LINK_URL) return Response.redirect(url.origin + '/pro', 302); return new Response(null, { status: 303, headers: { location: env.PAYMENT_LINK_URL, 'cache-control': 'no-store' } }); }
