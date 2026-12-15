@@ -1,0 +1,15 @@
+{
+ "name": "Mila QR",
+ "slug": "mila-qr",
+ "host": "qr.milatech.tech",
+ "tagline": "Free QR code generator",
+ "accent": "#0f766e",
+ "price": "$9",
+ "lsPrefix": "mqr",
+ "workerName": "mila-qr",
+ "adsense": "ca-pub-3173775162505932",
+ "app": "https://apps.apple.com/us/app/id6831794707",
+ "tools": "https://tools.milatech.tech",
+ "contact": "edward@milatech.tech",
+ "pro": true
+}
