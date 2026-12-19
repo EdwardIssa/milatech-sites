@@ -95,6 +95,10 @@ F['/robots.txt'] = { t: 'text/plain; charset=utf-8', b: 'User-agent: *\nAllow: /
 F['/ads.txt'] = { t: 'text/plain; charset=utf-8', b: 'google.com, pub-3173775162505932, DIRECT, f08c47fec0942fa0\n' };
 const today = new Date().toISOString().slice(0, 10);
 F['/sitemap.xml'] = { t: 'application/xml; charset=utf-8', b: '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + SM.map(p => '<url><loc>' + SITE + p + '</loc><lastmod>' + today + '</lastmod></url>').join('') + '</urlset>\n' };
+// Live snapshot (2026-12-18): the pages, app.js and assets exactly as deployed on production, including
+// the buyer-source / funnel tracking, the /recover key page, the MILA poll block and this site's fixes.
+// Remove src/live_files.json only after porting those changes into this build.
+{ const LIVE = JSON.parse(fs.readFileSync(path.join(D, 'live_files.json'), 'utf8')); for (const k of Object.keys(F)) delete F[k]; Object.assign(F, LIVE); }
 const out = path.join(R, 'site'); fs.mkdirSync(out, { recursive: true }); for (const e of fs.readdirSync(out)) if (e !== '_samples') fs.rmSync(path.join(out, e), { recursive: true, force: true });
 for (const [p, f] of Object.entries(F)) { const fp = path.join(out, p === '/' ? 'index.html' : (f.t.startsWith('text/html') ? p + '.html' : p)); fs.mkdirSync(path.dirname(fp), { recursive: true }); fs.writeFileSync(fp, f.b); }
 const REDIR = { '/heic-to-jpg': '/', '/heic-to-jpeg': '/', '/compress': '/compress-image' };

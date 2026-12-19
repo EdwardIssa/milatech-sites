@@ -17,8 +17,64 @@
   function upsell(why) { if (!up) return; $('#up-why').textContent = why; up.hidden = false; var b = $('#up-buy'); if (b) b.focus(); }
   if (up) { up.addEventListener('click', function (e) { if (e.target === up || e.target.closest('.mx')) up.hidden = true; }); document.addEventListener('keydown', function (e) { if (e.key === 'Escape') up.hidden = true; }); }
 
+
+  // ---------- funnel tracking + completion panel ----------
+  // Buyer-source capture (2026-12-18): first-touch referrer HOST only + utm_* from the
+  // landing URL, persisted in sessionStorage (mt_ref/mt_utm) with a random session id
+  // (mt_sid). No full URL, no IP, no fingerprint, no cookie.
+  var _mtSrc = (function () {
+    var out = { referrer_host: null, utm_source: null, utm_medium: null, utm_campaign: null, session_id: null };
+    try {
+      var ref = null, utm = {}, sid = null;
+      try { ref = sessionStorage.getItem('mt_ref'); } catch (_) {}
+      try { var u = sessionStorage.getItem('mt_utm'); if (u) utm = JSON.parse(u) || {}; } catch (_) {}
+      try { sid = sessionStorage.getItem('mt_sid'); } catch (_) {}
+      if (!ref && document.referrer) {
+        try { var rh = new URL(document.referrer).hostname; if (rh && rh !== location.hostname) { ref = rh; try { sessionStorage.setItem('mt_ref', ref); } catch (_) {} } } catch (_) {}
+      }
+      var qs = new URLSearchParams(location.search), got = {};
+      ['utm_source', 'utm_medium', 'utm_campaign'].forEach(function (k) { var v = qs.get(k); if (v) got[k] = v.slice(0, 120); });
+      if (Object.keys(got).length && !Object.keys(utm).length) { utm = got; try { sessionStorage.setItem('mt_utm', JSON.stringify(utm)); } catch (_) {} }
+      if (!sid || !/^img_[A-Za-z0-9_-]{24,}$/.test(sid)) {
+        var cs = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_-', rb = new Uint8Array(24);
+        if (window.crypto && crypto.getRandomValues) crypto.getRandomValues(rb); else for (var i = 0; i < 24; i++) rb[i] = Math.floor(Math.random() * 256);
+        sid = 'img_' + Array.prototype.map.call(rb, function (b) { return cs[b % 64]; }).join('');
+        try { sessionStorage.setItem('mt_sid', sid); } catch (_) {}
+      }
+      out.referrer_host = ref || null;
+      out.utm_source = utm.utm_source || null;
+      out.utm_medium = utm.utm_medium || null;
+      out.utm_campaign = utm.utm_campaign || null;
+      out.session_id = sid;
+    } catch (_) {}
+    return out;
+  })();
+  function mtrack(e){ try { var b = JSON.stringify({ e: e, p: location.pathname, referrer_host: _mtSrc.referrer_host, utm_source: _mtSrc.utm_source, utm_medium: _mtSrc.utm_medium, utm_campaign: _mtSrc.utm_campaign, session_id: _mtSrc.session_id }); if (navigator.sendBeacon) { navigator.sendBeacon('/api/event', new Blob([b], { type: 'text/plain' })); } else { fetch('/api/event', { method: 'POST', body: b, headers: { 'content-type': 'text/plain' }, keepalive: true }).catch(function(){}); } } catch (_) {} }
+  var _started = false, _completedShown = false, _proViewedPage = false;
+  function mtrackStarted(){ if (_started) return; _started = true; mtrack('tool_started'); }
+  document.addEventListener('click', function (e) { try { var a = e.target && e.target.closest ? e.target.closest('a[href="/buy"],a[href^="/buy?"]') : null; if (a) { if (_mtSrc.session_id) a.href = '/buy?client_reference_id=' + encodeURIComponent(_mtSrc.session_id); mtrack('pro_clicked'); } } catch (_) {} });
+  function fireProViewed(){ if (_proViewedPage) return; _proViewedPage = true; mtrack('pro_viewed'); }
+  var _fnlPanel = null;
+  function buildFunnelPanel(){
+    if (_fnlPanel || pro) return _fnlPanel;
+    var res = document.querySelector('#results'); if (!res) return null;
+    var d = document.createElement('div'); d.className = 'fnl-panel'; d.hidden = true;
+    d.innerHTML = '<button type="button" class="fnl-x" aria-label="Close">&times;</button><p class="fnl-h"></p><p class="fnl-sub">Pro unlocks:</p><ul class="ticks fnl-list"><li><b>HEIC:</b> unlimited photos per batch (free: 5)</li><li><b>HEIC:</b> convert whole folders, including subfolders</li><li><b>HEIC:</b> one ZIP that keeps your folder structure and file dates</li><li><b>HEIC:</b> WebP output and fit-under-size (for example every photo under 500 KB)</li><li><b>Compress:</b> batch 100+ images at once (free: one at a time)</li><li><b>Compress:</b> mixed targets, for example photos at 200 KB and signatures at 20 KB</li><li><b>Compress:</b> custom rename patterns and a ZIP with a pass/fail report (CSV)</li><li>No ads on any page</li></ul><p class="fnl-price">Pro is a one-time $9.</p><div class="fnl-btns"><a class="btn" href="/buy">Get Pro</a><button type="button" class="ghost fnl-again">Convert another</button></div>';
+    res.parentNode.insertBefore(d, res.nextSibling);
+    d.querySelector('.fnl-x').onclick = function(){ d.hidden = true; };
+    d.querySelector('.fnl-again').onclick = function(){ d.hidden = true; var c = document.querySelector('#clear'); if (c) c.click(); _completedShown = false; var dr = document.querySelector('#drop'); if (dr) { dr.scrollIntoView({ behavior: 'smooth', block: 'center' }); } var fi = document.querySelector('#file'); if (fi) { try { fi.focus({ preventScroll: true }); } catch(_){} } };
+    _fnlPanel = d; return d;
+  }
+  function funnelComplete(line){
+    if (_completedShown || pro) return; _completedShown = true;
+    mtrack('tool_completed');
+    var d = buildFunnelPanel(); if (!d) return;
+    d.querySelector('.fnl-h').textContent = line; d.hidden = false; fireProViewed();
+  }
+  (function(){ var pc = document.querySelector('.procta'); if (!pc || !('IntersectionObserver' in window)) return; var io = new IntersectionObserver(function(es){ es.forEach(function(en){ if (en.isIntersecting) { fireProViewed(); io.disconnect(); } }); }, { threshold: 0.4 }); io.observe(pc); })();
+
   var app = $('#app'); if (!app) return;
-  var tool = app.dataset.tool;
+  var tool = app.dataset.tool; if (app) app.addEventListener('change', mtrackStarted);
 
   // ---------- decode / encode ----------
   var MAX_PIXELS = 16000000; // iPhone Safari canvas limit is ~16.7 MP
@@ -98,6 +154,7 @@
   var TARGETS = [20000, 50000, 100000, 200000, 500000, 1000000, 2000000];
 
   function intake(onFiles) {
+    var _origOnFiles = onFiles; onFiles = function (f) { mtrackStarted(); _completedShown = false; _origOnFiles(f); };
     var drop = $('#drop'), input = $('#file'), folder = $('#folder');
     $('#pick').onclick = function (e) { e.stopPropagation(); input.click(); };
     drop.addEventListener('click', function (e) { if (e.target === drop || e.target.closest('.dz')) input.click(); });
@@ -152,7 +209,7 @@
     }
     async function queue() {
       if (st.busy) return; st.busy = true;
-      try { for (var i = 0; i < st.items.length; i++) { var it = st.items[i]; if (it.res || it.err) continue; paint(it); await work(it); paint(it); summary(); } }
+      try { for (var i = 0; i < st.items.length; i++) { var it = st.items[i]; if (it.res || it.err) continue; paint(it); await work(it); paint(it); summary(); if (it.res) funnelComplete('Your image is compressed.'); } }
       finally { st.busy = false; }
       if (st.items.some(function (x) { return !x.res && !x.err; })) queue();
     }
@@ -228,7 +285,7 @@
     }
     async function queue() {
       if (hs.busy) return; hs.busy = true;
-      try { for (var i = 0; i < hs.items.length; i++) { var it = hs.items[i]; if (it.res || it.err) continue; status(); paint(it); await work(it); paint(it); } }
+      try { for (var i = 0; i < hs.items.length; i++) { var it = hs.items[i]; if (it.res || it.err) continue; status(); paint(it); await work(it); paint(it); if (it.res) funnelComplete(isPdf() ? 'Your PDF is ready.' : ('Your ' + (outType() === 'image/png' ? 'PNG' : (outType() === 'image/webp' ? 'WebP' : 'JPG')) + ' is ready.')); } }
       finally { hs.busy = false; status(); }
       if (hs.items.some(function (x) { return !x.res && !x.err; })) queue();
     }

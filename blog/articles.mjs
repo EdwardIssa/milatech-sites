@@ -1931,4 +1931,149 @@ export const articles = [
 <p>Here is the question in its plainest form: <em>Should the toilet paper hang over or under?</em> Share it with your friends or family, let everyone tap an answer, and see how many people are on each side. You may find that your side is the majority, or the surprising minority. Vote on it in MILA and see where the world lands.</p>
 `,
   },
+  {
+    slug: "real-or-fake-christmas-tree",
+    title: "Real or Fake Christmas Tree? The Honest Case for Each",
+    description:
+      "Real trees bring the smell and the ritual. Fake trees bring convenience and years of reuse. Here is a fair look at both sides, what actually matters for your home, and a quick way to settle it with your family.",
+    date: '2026-12-14',
+    updated: '2026-12-14',
+    tags: ["everyday debates","holidays","home"],
+    ctaUrl: 'https://app.milatech.tech/',
+    ctaLabel: 'Open MILA and vote',
+    bodyHtml: `
+<p>Every December, a lot of households have the same conversation. One person wants to drive out, pick a tree, tie it to the roof, and fill the living room with the smell of pine. Another person points to the box in the basement and asks why anyone would pay for something that dies in a month. Real or fake Christmas tree? It is one of the most dependable holiday debates there is, and both sides have good reasons.</p>
+
+<h2>The case for a real tree</h2>
+<p>For many people, the real tree is the tradition. Picking one out is an outing: walking the rows at a tree farm or a lot, arguing over which one is straight enough, and bringing it home is part of the season, not just a chore before it. People who grew up with real trees often say the holiday does not feel quite right without one.</p>
+<p>Then there is the smell. No candle or spray fully matches a fresh-cut fir or pine, and for real-tree fans that scent is half the point. Each tree is also a little different. The slightly crooked top, the gap you turn toward the wall, the branch that holds one ornament perfectly: that imperfection is part of the charm.</p>
+<p>Real-tree supporters also make an environmental argument. Most Christmas trees sold in the United States are grown on farms as a crop, planted and replanted for the purpose, rather than cut from wild forests. A real tree is also biodegradable, and many towns collect them after the holidays for mulch or compost. To a real-tree household, that looks like a cleaner cycle than a plastic product.</p>
+
+<h2>The case for a fake tree</h2>
+<p>The strongest argument for an artificial tree is convenience. You buy it once, set it up in minutes, and put it away in a box. No watering, no needles in the carpet in February, no worrying about a tree drying out before Christmas Day. Many come pre-lit, which removes one of the most tedious jobs of the season entirely.</p>
+<p>Cost is the next point. An artificial tree costs more up front than a single real tree, but it is reused year after year. Over enough seasons, many households find they spend less in total, and they skip the yearly trip to buy one.</p>
+<p>Allergies matter too. Some people react to pollen, mold, or sap on fresh trees, and an artificial tree removes that problem. Others simply have no practical way to get a large tree home, or live in a building where a dry live tree is a concern. And fake trees can be perfectly shaped, which matters to people who want the tree to look the same in every photo.</p>
+<p>Fake-tree fans also have an environmental reply: an artificial tree kept for many years means no yearly cutting, driving, and disposal. The honest version of this debate is that the environmental winner depends heavily on how long you keep an artificial tree and how a real one is grown, transported, and disposed of. If you buy a fake tree and use it for a long time, it looks better; if you replace it after a couple of seasons, it looks worse.</p>
+
+<h2>What the debate is really about</h2>
+<p>Strip away the arguments and this question is usually about what each person wants the holiday to feel like. Real-tree people tend to value the ritual, the scent, and the sense of something alive in the house. Fake-tree people tend to value calm, predictability, and less mess during an already busy month. Neither is wrong. They are optimizing for different things.</p>
+<p>That is why the argument can get oddly personal. Telling someone their real tree is wasteful can sound like criticizing a family memory. Telling someone their fake tree is joyless can sound like criticizing how they handle a stressful season. A little generosity in both directions goes a long way.</p>
+
+<h2>Questions that usually decide it</h2>
+<p>If your household is split, these questions tend to settle things faster than arguing about pine scent:</p>
+<ul>
+<li><strong>How much time do you have?</strong> A real tree needs a trip, setup, daily watering, and removal. A fake one needs storage space for eleven months.</li>
+<li><strong>Does anyone have allergies?</strong> If so, an artificial tree is often the simple answer.</li>
+<li><strong>Do you have pets or small kids?</strong> Some households worry about a tree's water, dropped needles, or a heavy tree getting knocked over. Either kind should be secured well.</li>
+<li><strong>How long would you keep a fake tree?</strong> If the honest answer is many years, it makes more sense. If you like to change things often, a real tree each year may suit you better.</li>
+<li><strong>Is the outing the point?</strong> If picking the tree is a favorite family memory, that alone can decide it.</li>
+</ul>
+
+<h2>Compromises people actually use</h2>
+<p>Plenty of families find middle ground. Some keep an artificial tree as the main one and add fresh greenery, like a wreath or garland, for the scent. Some alternate years. Some buy a small live tree in a pot and plant it or keep it outside afterward, where the climate allows. And some just put it to a vote and agree to live with the result, which is often the quickest way to end a debate that comes back every year.</p>
+
+<h2>Why it makes a great this-or-that question</h2>
+<p>Real or fake is a nearly perfect two-option question. Everyone understands both choices, almost everyone has an opinion, and the answer says something fun about how people approach the holidays. It works especially well in a family group chat, where the same people have been having this argument for years. For more ideas on deciding things as a family, see <a href="/family-group-chat-decisions">Family Group Chat Decisions</a> and <a href="/settle-thanksgiving-dinner-debate">How to Settle the Thanksgiving Dinner Debate</a>. If the tree question has turned into a shopping question, <a href="/holiday-shopping-picks-poll">this guide to polling holiday shopping picks</a> may help too.</p>
+
+<h2>Put it to a vote</h2>
+<p>Next time it comes up, ask it straight: <em>Real or fake Christmas tree?</em> Two options, one tap each, and the split shows who is really on which side, including the relatives who stayed quiet. Set it up as a poll in MILA, share the link with the family, and let the count decide this year's tree. Vote on it in MILA and see which side wins.</p>
+`,
+  },
+  {
+    slug: "open-presents-christmas-eve-or-christmas-morning",
+    title: "Open Presents on Christmas Eve or Christmas Morning? Both Sides",
+    description:
+      "Some families open gifts on Christmas Eve, others wait for Christmas morning, and many do a bit of both. Here is the fair case for each tradition, the common compromises, and a quick way to settle it.",
+    date: '2026-12-14',
+    updated: '2026-12-14',
+    tags: ["everyday debates","holidays","family"],
+    ctaUrl: 'https://app.milatech.tech/',
+    ctaLabel: 'Open MILA and vote',
+    bodyHtml: `
+<p>Ask a room full of people when presents should be opened and you will quickly learn that families have strong, very different traditions. Some open everything on Christmas Eve. Some would never touch a gift before Christmas morning. Many open one present the night before and save the rest. When two families merge, or a couple spends their first holiday together, this small question can become a surprisingly big one.</p>
+
+<h2>The case for Christmas Eve</h2>
+<p>For many families, Christmas Eve is the main event. In a number of countries and cultures, gifts are traditionally exchanged on the evening of the 24th, often after a big family dinner or a church service. People who grew up this way see the evening as the natural moment: everyone is already together, dressed up, and in a celebratory mood.</p>
+<p>There are practical advantages too. Opening presents in the evening means Christmas Day is free to enjoy them, play the new game, wear the new sweater, or travel to see other relatives without rushing. Families who split the holiday between two households often find Christmas Eve gifts make the schedule much easier.</p>
+<p>Supporters also like the pace. An evening exchange can feel relaxed and adult, with time to talk, rather than a pre-dawn scramble with everyone half awake.</p>
+
+<h2>The case for Christmas morning</h2>
+<p>For a lot of people, especially in the United States, Christmas morning is the tradition. The anticipation of going to bed on Christmas Eve and waking up to presents under the tree is one of the defining memories of childhood. For families with a Santa tradition, the morning is essential: the gifts arrive overnight, and the reveal happens at sunrise.</p>
+<p>Morning fans also argue that waiting makes it better. The build-up of Christmas Eve, with its dinner, movies, or church service, leads into the payoff of the next morning. Pajamas, coffee, and a slow breakfast after the gifts are opened become part of the ritual.</p>
+<p>And for many families, it is simply how it has always been done. Changing it can feel like losing something that matters.</p>
+
+<h2>The popular compromise: one gift on Christmas Eve</h2>
+<p>A very common middle ground is opening a single present on Christmas Eve and the rest on Christmas morning. Some families make the Eve gift the same thing every year, like new pajamas or a book, so it is part of the ritual rather than a spoiler. It gives everyone a little of the excitement early while keeping the morning reveal intact.</p>
+<p>Other families split it by who the gifts are from: presents between family members on Christmas Eve, and gifts from Santa on Christmas morning. That keeps the magic for kids and lets adults exchange gifts at a calmer moment.</p>
+
+<h2>When the real issue is two traditions colliding</h2>
+<p>Most arguments about this question are not really about timing. They come up when two people with different family traditions start celebrating together. One partner grew up with a Christmas Eve exchange, the other with a Christmas morning reveal, and both assume their way is just normal.</p>
+<p>A few approaches tend to work:</p>
+<ul>
+<li><strong>Talk about it early.</strong> Deciding in November is far easier than deciding at 9 p.m. on December 24.</li>
+<li><strong>Ask what each person actually loves.</strong> Is it the evening gathering, the morning surprise, or the meal afterward? Often the important part can be kept either way.</li>
+<li><strong>Alternate or combine.</strong> Some couples switch each year; others build a new hybrid tradition that belongs to them.</li>
+<li><strong>Think about the kids.</strong> If there is a Santa tradition, the morning reveal usually needs protecting.</li>
+<li><strong>Consider travel.</strong> If you see different relatives on different days, the schedule may choose for you.</li>
+</ul>
+
+<h2>Is there a right answer?</h2>
+<p>No. Both are long-standing traditions, both are completely normal, and plenty of families have happily done each for generations. The only wrong answer is the one nobody agreed to. If everyone knows the plan, the holiday goes smoothly either way.</p>
+<p>That is also why it is a fun question to ask other people. Many assume their own family's habit is what everyone does, and they are often surprised to see how split the answers are.</p>
+
+<h2>Why it makes a great this-or-that question</h2>
+<p>Christmas Eve or Christmas morning is easy to answer, personal without being heavy, and guaranteed to start a friendly argument. It works well in a family group chat when you are planning the holiday, and it is a good way to learn something about friends' families. For more on settling questions like this, see <a href="/settle-it-with-a-vote">Settle It With a Vote</a> and <a href="/family-group-chat-decisions">Family Group Chat Decisions</a>. And if your family is also arguing about the tree itself, try <a href="/real-or-fake-christmas-tree">Real or Fake Christmas Tree?</a></p>
+
+<h2>Put it to a vote</h2>
+<p>Ask it the simple way: <em>Open presents on Christmas Eve or Christmas morning?</em> Two options, one tap each, and the split shows where your family or friends really stand. Set it up as a poll in MILA, share the link, and let everyone answer in a few seconds. Vote on it in MILA and see which side wins.</p>
+`,
+  },
+  {
+    slug: "shower-in-the-morning-or-at-night",
+    title: "Shower in the Morning or at Night? The Fair Case for Each",
+    description:
+      "Morning showers wake you up; night showers wind you down and keep the day off your sheets. Here is an honest look at both sides, what actually depends on your routine, and a quick way to see where everyone lands.",
+    date: '2026-12-14',
+    updated: '2026-12-14',
+    tags: ["everyday debates","habits","daily life"],
+    ctaUrl: 'https://app.milatech.tech/',
+    ctaLabel: 'Open MILA and vote',
+    bodyHtml: `
+<p>Some people cannot start the day without a shower. Others could not imagine getting into bed without one. Morning or night is one of those everyday habits that most people never think about until they meet someone who does it the other way, and then both sides wonder how the other one lives. Here is the fair case for each.</p>
+
+<h2>The case for a morning shower</h2>
+<p>The biggest argument for the morning is that it wakes you up. For many people, a shower is the line between still being half asleep and being ready to face the day. It is a predictable, quiet few minutes to think before work, school, or the commute starts.</p>
+<p>Morning showers also fix what the night did. Bed hair, sleep creases, and feeling a little stale after a warm night all disappear. People who style their hair often prefer the morning so it looks fresh for the day instead of flattened by a pillow.</p>
+<p>There is a practical point about exercise too. People who work out in the morning are going to shower afterward anyway, so the morning shower becomes part of that routine. And for anyone who has a job or commute where looking and feeling fresh at the start of the day matters, the timing makes sense.</p>
+
+<h2>The case for a night shower</h2>
+<p>Night-shower fans start with a simple point: why take the whole day to bed with you? After hours of commuting, working, cooking, or being outside, a shower before sleep washes off sweat, dirt, sunscreen, and whatever else the day left behind. To them, getting into clean sheets without showering first feels odd.</p>
+<p>Many also find a warm shower relaxing. It becomes part of a wind-down routine, a signal that the day is over. People who struggle to switch off at night often say the evening shower helps them feel ready for bed.</p>
+<p>Then there is time. Mornings are often the most rushed part of the day, and moving the shower to the evening can mean a few extra minutes of sleep or a calmer start. For households sharing one bathroom, it can also ease the morning queue.</p>
+
+<h2>What usually decides it</h2>
+<p>For most people, the right answer comes down to routine rather than any universal rule. A few things tend to tip the balance:</p>
+<ul>
+<li><strong>When you exercise.</strong> If you work out in the evening, a night shower is the natural fit; if you run in the morning, it is the morning.</li>
+<li><strong>Your job.</strong> People whose work leaves them dirty or sweaty, or who are around a lot of other people all day, often prefer washing it off before bed.</li>
+<li><strong>Your hair.</strong> Some hair types look best fresh from the shower; others are easier to manage after a night of drying.</li>
+<li><strong>How you sleep.</strong> If a warm shower helps you relax, the evening may suit you. If you feel groggy without one, the morning may.</li>
+<li><strong>Your schedule.</strong> Whatever time is calmer usually wins, because a rushed shower is nobody's favorite.</li>
+</ul>
+
+<h2>The both camp</h2>
+<p>Some people do both: a full shower at night and a quick rinse in the morning, or the other way around. Others switch depending on the day, showering at night after a workout and in the morning before an important meeting. That flexibility is perfectly reasonable. Daily habits do not need to be a lifelong identity.</p>
+<p>It is also worth saying what this debate is not. It is not really about who is cleaner. Both groups are showering; they are just choosing different times based on what they care about. If you have a skin condition or specific health advice from a doctor, follow that over any general preference.</p>
+
+<h2>Morning or night in winter</h2>
+<p>The season can change the answer for some people. On cold, dark mornings, a hot shower is one of the few things that makes getting out of bed bearable, and plenty of night-shower people quietly switch in January. In summer, the pull goes the other way: after a hot, sticky day, rinsing off before bed feels almost necessary. If you find yourself on different sides of the debate at different times of year, you are not alone.</p>
+
+<h2>Why the argument is so much fun</h2>
+<p>This question has the same appeal as <a href="/toilet-paper-over-or-under">toilet paper over or under</a> or <a href="/is-a-hot-dog-a-sandwich">whether a hot dog is a sandwich</a>. It is about something everyone does, both answers are reasonable, and nearly everyone is quietly confident that their way is obviously right. That combination makes for a great group chat argument and a surprisingly even split when people actually vote.</p>
+<p>It is also a useful reminder of how differently people run their days. Asking it often leads to conversations about routines, sleep, and what makes mornings easier, which is more interesting than most small talk.</p>
+
+<h2>Put it to a vote</h2>
+<p>Ask it plainly: <em>Shower in the morning or at night?</em> Two options, one tap each, and you will quickly see whether your friends are early-day or end-of-day people. Set it up as a poll in MILA, share the link, and let everyone answer in a few seconds. For more on settling small debates the easy way, see <a href="/settle-it-with-a-vote">Settle It With a Vote</a>. Vote on it in MILA and see which side wins.</p>
+`,
+  },
 ];

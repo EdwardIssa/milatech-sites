@@ -7,7 +7,48 @@ var proKey = LS.get('mr_pro_key', null), pro = !!proKey;
 if (!pro && window.MR_ADS) { var a = document.createElement('script'); a.async = true; a.crossOrigin = 'anonymous'; a.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3173775162505932'; document.head.appendChild(a); }
 if (proKey) fetch('/api/license?key=' + encodeURIComponent(proKey)).then(function(r){ return r.json(); }).then(function(j){ if (j && j.valid === false) { LS.del('mr_pro_key'); location.reload(); } }).catch(function(){});
 $$('[data-pro-state]').forEach(function(el){ if (pro) el.textContent = 'Pro is active on this browser'; });
+/* ---------- funnel tracking (2026-12-17) ---------- */
+var mtSrc = (function(){ try {
+  var ss = window.sessionStorage;
+  var sid = ss.getItem('mt_sid');
+  if (!sid || !/^res_[A-Za-z0-9_-]{24,}$/.test(sid)) { var a = new Uint8Array(18); crypto.getRandomValues(a); sid = 'res_' + Array.prototype.map.call(a, function(x){ return ('0' + x.toString(16)).slice(-2); }).join(''); ss.setItem('mt_sid', sid); }
+  var ref = ss.getItem('mt_ref');
+  if (ref == null) { ref = ''; try { if (document.referrer) { var h = new URL(document.referrer).hostname; if (h && h !== location.hostname) ref = h; } } catch (_) {} ss.setItem('mt_ref', ref); }
+  var utm = null; try { utm = JSON.parse(ss.getItem('mt_utm') || 'null'); } catch (_) {}
+  if (!utm) { var q = new URLSearchParams(location.search); utm = { utm_source: q.get('utm_source') || '', utm_medium: q.get('utm_medium') || '', utm_campaign: q.get('utm_campaign') || '' }; ss.setItem('mt_utm', JSON.stringify(utm)); }
+  return { referrer_host: ref || null, utm_source: utm.utm_source || null, utm_medium: utm.utm_medium || null, utm_campaign: utm.utm_campaign || null, session_id: sid };
+} catch (_) { return { referrer_host: null, utm_source: null, utm_medium: null, utm_campaign: null, session_id: null }; } })();
+function mtrack(e){ try { var b = JSON.stringify({ e: e, p: location.pathname, referrer_host: mtSrc.referrer_host, utm_source: mtSrc.utm_source, utm_medium: mtSrc.utm_medium, utm_campaign: mtSrc.utm_campaign, session_id: mtSrc.session_id }); if (navigator.sendBeacon) { navigator.sendBeacon('/api/event', new Blob([b], { type: 'text/plain' })); } else { fetch('/api/event', { method: 'POST', body: b, headers: { 'content-type': 'text/plain' }, keepalive: true }).catch(function(){}); } } catch (_) {} }
+document.addEventListener('click', function(e){ var a = e.target && e.target.closest ? e.target.closest('a') : null; if (!a) return; var u; try { u = new URL(a.href); } catch (_) { return; } if (u.origin === location.origin && u.pathname === '/buy') { if (mtSrc.session_id) a.href = '/buy?client_reference_id=' + encodeURIComponent(mtSrc.session_id); mtrack('pro_clicked'); } });
+var fnlCtaSeen = false;
+(function(){ var cta = document.querySelector('.procta'); if (!cta || !('IntersectionObserver' in window)) return; var io = new IntersectionObserver(function(es){ es.forEach(function(en){ if (en.isIntersecting && !fnlCtaSeen) { fnlCtaSeen = true; mtrack('pro_viewed'); io.disconnect(); } }); }, { threshold: 0.25 }); io.observe(cta); })();
 var root = $('#app'); if (!root) return;
+
+/* ---------- funnel: started signal + completion panel ---------- */
+var fnlStarted = false;
+function fnlStart(){ if (fnlStarted) return; fnlStarted = true; mtrack('tool_started'); }
+root.addEventListener('input', fnlStart);
+root.addEventListener('change', fnlStart);
+var fnlPanel = document.createElement('div');
+fnlPanel.className = 'fnl-panel'; fnlPanel.id = 'fnl-panel'; fnlPanel.hidden = true;
+fnlPanel.innerHTML = '<button type="button" class="fnl-x" aria-label="Dismiss">&times;</button>' +
+  '<p class="fnl-ready"></p>' +
+  '<p class="fnl-sub">Pro unlocks:</p>' +
+  '<ul class="ticks fnl-ticks"><li>Modern, Executive and Compact templates</li><li>Your choice of accent color</li><li>No &quot;Made with Mila Resume&quot; footer on your PDFs</li><li>Save multiple resumes, one per job you apply to</li><li>5 cover letter starter templates</li><li>No ads</li></ul>' +
+  '<p class="fnl-price">Pro is a one-time $9.</p>' +
+  '<div class="fnl-row"><a class="btn primary" href="/buy">Get Pro</a><button type="button" class="ghost fnl-again">Make another</button></div>';
+var fnlAnchor = $('.actions', root) || root;
+fnlAnchor.parentNode.insertBefore(fnlPanel, fnlAnchor.nextSibling);
+$('.fnl-x', fnlPanel).onclick = function(){ fnlPanel.hidden = true; };
+$('.fnl-again', fnlPanel).onclick = function(){ fnlPanel.hidden = true; window.scrollTo({ top: 0, behavior: 'smooth' }); var f = $('#p-name'); if (f) f.focus(); };
+function fnlCompleted(kind){
+  mtrack('tool_completed');
+  if (pro) return;
+  $('.fnl-ready', fnlPanel).textContent = kind === 'letter' ? 'Your cover letter PDF is ready.' : 'Your resume PDF is ready.';
+  fnlPanel.hidden = false;
+  mtrack('pro_viewed');
+  try { fnlPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) {}
+}
 function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
 function uid(){ return Math.random().toString(36).slice(2, 9); }
 var FREE_TPL = {classic: 1, clean: 1};
@@ -217,8 +258,8 @@ function buildPDF(kind){
 function ensurePDF(cb){ if (window.jspdf) return cb(); var b = $('#dl-btn'), label = b.textContent; b.disabled = true; b.textContent = 'Preparing PDF...'; var s = document.createElement('script'); s.src = window.MR_JSPDF; s.integrity = window.MR_JSPDF_SRI; s.crossOrigin = 'anonymous';
   s.onload = function(){ b.disabled = false; b.textContent = label; cb(); }; s.onerror = function(){ b.disabled = false; b.textContent = label; alert('Could not load the PDF engine. Check your connection and try again, or use Print and choose Save as PDF.'); }; document.head.appendChild(s); }
 function pageCount(){ if (!window.jspdf) return; try { var n = buildPDF(tab).getNumberOfPages(); var el = $('#pages'); el.textContent = n + (n === 1 ? ' page' : ' pages'); el.className = 'pages' + (tab === 'resume' && n > 2 ? ' warn' : ''); } catch(e){} }
-$('#dl-btn').onclick = function(){ ensurePDF(function(){ try { buildPDF(tab).save(MR.fileName(R.p.name, tab)); LS.set('mr_doc', R); persistPro(); pageCount(); } catch(e){ alert('Sorry, the PDF could not be created: ' + e.message); } }); };
-$('#print-btn').onclick = function(){ window.print(); };
+$('#dl-btn').onclick = function(){ ensurePDF(function(){ try { buildPDF(tab).save(MR.fileName(R.p.name, tab)); LS.set('mr_doc', R); persistPro(); pageCount(); fnlCompleted(tab); } catch(e){ alert('Sorry, the PDF could not be created: ' + e.message); } }); };
+$('#print-btn').onclick = function(){ window.print(); fnlCompleted(tab); };
 setTimeout(function(){ ensurePDF(pageCount); }, 1800);
 bindAll(); setTab(tab);
 window.__MR = {R: function(){ return R; }, buildPDF: buildPDF, setTab: setTab};

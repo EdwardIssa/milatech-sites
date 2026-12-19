@@ -12,12 +12,86 @@
   if (proKey) fetch('/api/license?key=' + encodeURIComponent(proKey)).then(function (r) { return r.json(); }).then(function (j) { if (j && j.valid === false) { LS.del('pp_pro_key'); location.reload(); } }).catch(function () {});
   document.documentElement.classList.toggle('is-pro', pro);
   $$('[data-pro-state]').forEach(function (e) { e.textContent = pro ? 'Pro is active in this browser' : ''; });
+/* Buyer-source capture (2026-12-18): first-touch referrer HOST + utm_* from the landing
+   URL, plus a random per-session id, kept in sessionStorage only (no cookie, no IP,
+   no full referrer URL, no photo, file, name or content of any kind). session_id rides to Stripe as client_reference_id via /buy. */
+var mtSrc = (function(){
+  var out = { referrer_host: null, utm_source: null, utm_medium: null, utm_campaign: null, session_id: null };
+  try {
+    var ss = window.sessionStorage;
+    var sid = null;
+    try { sid = ss.getItem('mt_sid'); } catch (_) {}
+    if (!sid || !/^[A-Za-z0-9_-]{8,80}$/.test(sid) || sid.indexOf('pp_') !== 0) {
+      var hex = '';
+      if (window.crypto && crypto.getRandomValues) { var b = new Uint8Array(16); crypto.getRandomValues(b); for (var i = 0; i < b.length; i++) hex += ('0' + b[i].toString(16)).slice(-2); }
+      else { for (var j = 0; j < 32; j++) hex += '0123456789abcdef'[Math.floor(Math.random() * 16)]; }
+      sid = 'pp_' + hex;
+      try { ss.setItem('mt_sid', sid); } catch (_) {}
+    }
+    out.session_id = sid;
+    var stored = null;
+    try { stored = JSON.parse(ss.getItem('mt_src') || 'null'); } catch (_) {}
+    if (stored && typeof stored === 'object') {
+      out.referrer_host = stored.referrer_host || null;
+      out.utm_source = stored.utm_source || null;
+      out.utm_medium = stored.utm_medium || null;
+      out.utm_campaign = stored.utm_campaign || null;
+    } else {
+      try { if (document.referrer) { var rh = new URL(document.referrer).hostname; if (rh && rh !== location.hostname) out.referrer_host = rh; } } catch (_) {}
+      try {
+        var q = new URLSearchParams(location.search);
+        out.utm_source = q.get('utm_source') || null;
+        out.utm_medium = q.get('utm_medium') || null;
+        out.utm_campaign = q.get('utm_campaign') || null;
+      } catch (_) {}
+      try { ss.setItem('mt_src', JSON.stringify({ referrer_host: out.referrer_host, utm_source: out.utm_source, utm_medium: out.utm_medium, utm_campaign: out.utm_campaign })); } catch (_) {}
+      try { if (out.referrer_host) ss.setItem('mt_ref', out.referrer_host); } catch (_) {}
+      try { if (out.utm_source || out.utm_medium || out.utm_campaign) ss.setItem('mt_utm', JSON.stringify({ utm_source: out.utm_source, utm_medium: out.utm_medium, utm_campaign: out.utm_campaign })); } catch (_) {}
+    }
+  } catch (_) {}
+  return out;
+})();
+function mtrack(e){ try { var b = JSON.stringify({ e: e, p: location.pathname, referrer_host: mtSrc.referrer_host, utm_source: mtSrc.utm_source, utm_medium: mtSrc.utm_medium, utm_campaign: mtSrc.utm_campaign, session_id: mtSrc.session_id }); if (navigator.sendBeacon) { navigator.sendBeacon('/api/event', new Blob([b], { type: 'text/plain' })); } else { fetch('/api/event', { method: 'POST', body: b, headers: { 'content-type': 'text/plain' }, keepalive: true }).catch(function(){}); } } catch (_) {} }
+document.addEventListener('click', function(e){ var el = e.target; while (el && el !== document) { if (el.tagName === 'A') { var h = el.getAttribute('href') || ''; var isBuy = false; try { isBuy = el.pathname === '/buy'; } catch (_) {} if (!isBuy) isBuy = (h === '/buy' || h.slice(-4) === '/buy'); if (isBuy) { mtrack('pro_clicked'); if (mtSrc.session_id) { try { el.setAttribute('href', '/buy?client_reference_id=' + encodeURIComponent(mtSrc.session_id)); } catch (_) {} } } break; } el = el.parentNode; } });
+var fnlObsViewed = false;
 
   var up = $('#upsell');
   function upsell(why) { if (!up) return; $('#up-why').textContent = why; up.hidden = false; var b = $('#up-buy'); if (b) b.focus(); }
   if (up) { up.addEventListener('click', function (e) { if (e.target === up || e.target.closest('.mx')) up.hidden = true; }); document.addEventListener('keydown', function (e) { if (e.key === 'Escape') up.hidden = true; }); }
 
   var app = $('#app'); if (!app) return;
+/* ---------- funnel: tool_started + completion panel ---------- */
+var fnlStarted = false;
+function fnlStart(){ if (fnlStarted) return; fnlStarted = true; mtrack('tool_started'); }
+app.addEventListener('input', fnlStart);
+app.addEventListener('change', fnlStart);
+['#pick', '#take'].forEach(function(sel){ var b = $(sel); if (b) b.addEventListener('click', fnlStart); });
+var fnlDrop = $('#drop'); if (fnlDrop) fnlDrop.addEventListener('drop', fnlStart);
+var fnlPanel = document.createElement('div');
+fnlPanel.className = 'fnl-panel'; fnlPanel.hidden = true; fnlPanel.setAttribute('role', 'status');
+fnlPanel.innerHTML = '<button type="button" class="fnl-x" aria-label="Close">&times;</button>' +
+  '<p class="fnl-title">Your passport photo is ready.</p>' +
+  '<p class="fnl-sub">Mila Passport Pro adds:</p>' +
+  '<ul class="ticks fnl-list"><li><b>Sheets:</b> 5 x 7 in, 6 x 8 in, 8 x 10 in, A4 and US Letter (free: 4 x 6 in and 10 x 15 cm)</li><li><b>Print quality:</b> 600 dpi photos and sheets for labs that ask for it</li><li><b>Family sheets:</b> several people on one sheet, each with their own crop and number of copies</li><li><b>Background:</b> replace the background on any photo with the color your document asks for</li><li>No ads on any page</li></ul>' +
+  '<p class="fnl-price">Pro is a one-time $9.</p>' +
+  '<div class="fnl-row"><a class="btn fnl-buy" href="/buy">Get Pro</a><button type="button" class="ghost fnl-again">Make another photo</button></div>';
+var fnlMsg = $('#msg');
+if (fnlMsg && fnlMsg.parentNode) fnlMsg.parentNode.insertBefore(fnlPanel, fnlMsg.nextSibling); else app.appendChild(fnlPanel);
+$('.fnl-x', fnlPanel).addEventListener('click', function(){ fnlPanel.hidden = true; });
+$('.fnl-again', fnlPanel).addEventListener('click', function(){ fnlPanel.hidden = true; window.scrollTo({ top: app.offsetTop - 70, behavior: 'smooth' }); var pk = $('#pick'); if (pk) pk.focus(); });
+function fnlComplete(title){
+  mtrack('tool_completed');
+  if (pro) return;
+  if (title) $('.fnl-title', fnlPanel).textContent = title;
+  fnlPanel.hidden = false;
+  mtrack('pro_viewed');
+  try { fnlPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) {}
+}
+var fnlUpsellEl = document.querySelector('.procta');
+if (fnlUpsellEl && 'IntersectionObserver' in window) {
+  var fnlObs = new IntersectionObserver(function(es){ es.forEach(function(en){ if (en.isIntersecting && !fnlObsViewed) { fnlObsViewed = true; mtrack('pro_viewed'); fnlObs.disconnect(); } }); }, { threshold: 0.35 });
+  fnlObs.observe(fnlUpsellEl);
+}
   var PP = window.PP, S = { spec: PP.spec(app.dataset.spec) || PP.SPECS[0], people: [], cur: 0, bg: 'keep', sheet: '4x6', guides: true, busy: false };
   var MAXSRC = 4096, PW = 360; // working-image limit; preview canvas shows the true output size
   var cv = $('#cv'), ov = $('#ov'), cx2 = cv.getContext('2d'), ox = ov.getContext('2d');
@@ -273,16 +347,16 @@
 
   $('#dl').addEventListener('click', async function () {
     if (!person()) return; busy('Preparing your photo...');
-    try { var d = await digital(false); save(d.enc.blob, d.name); msg('Saved ' + d.name + ' (' + d.w + ' x ' + d.h + ' px, ' + Math.round(d.enc.bytes / 1000) + ' KB, ' + d.dpi + ' dpi). ' + d.enc.note + (d.note ? ' ' + d.note : ''), !d.enc.fits); }
+    try { var d = await digital(false); save(d.enc.blob, d.name); fnlComplete('Your passport photo is ready.'); msg('Saved ' + d.name + ' (' + d.w + ' x ' + d.h + ' px, ' + Math.round(d.enc.bytes / 1000) + ' KB, ' + d.dpi + ' dpi). ' + d.enc.note + (d.note ? ' ' + d.note : ''), !d.enc.fits); }
     catch (e) { msg('Could not create the photo: ' + (e.message || e), true); } busy('');
   });
   $('#dlhi').addEventListener('click', async function () {
     if (!pro) { upsell('Print-quality 600 dpi photos are a Pro feature.'); return; } if (!person()) return; busy('Preparing your 600 dpi photo...');
-    try { var d = await digital(true); save(d.enc.blob, d.name); msg('Saved ' + d.name + ' (' + d.w + ' x ' + d.h + ' px, 600 dpi).'); } catch (e) { msg('Could not create the photo: ' + (e.message || e), true); } busy('');
+    try { var d = await digital(true); save(d.enc.blob, d.name); fnlComplete('Your passport photo is ready.'); msg('Saved ' + d.name + ' (' + d.w + ' x ' + d.h + ' px, 600 dpi).'); } catch (e) { msg('Could not create the photo: ' + (e.message || e), true); } busy('');
   });
   $('#dlsheet').addEventListener('click', async function () {
     if (!person()) return; var dpi = pro && $('#dpi').value === '600' ? 600 : 300; busy('Building your sheet...');
-    try { var r = await makeSheet(dpi, false); if (!r) { msg('This photo does not fit on that paper.', true); busy(''); return; } var e = await encodeJpeg(r.canvas, S.spec, dpi, true); save(e.blob, r.name); msg('Saved ' + r.name + ': ' + r.placed + ' photos on ' + r.sheet.name + ' at ' + dpi + ' dpi. Print at 100% scale (no fit to page).'); }
+    try { var r = await makeSheet(dpi, false); if (!r) { msg('This photo does not fit on that paper.', true); busy(''); return; } var e = await encodeJpeg(r.canvas, S.spec, dpi, true); save(e.blob, r.name); fnlComplete('Your printable sheet is ready.'); msg('Saved ' + r.name + ': ' + r.placed + ' photos on ' + r.sheet.name + ' at ' + dpi + ' dpi. Print at 100% scale (no fit to page).'); }
     catch (e) { msg('Could not create the sheet: ' + (e.message || e), true); } busy('');
   });
   $('#dpi').addEventListener('change', function (e) { if (e.target.value === '600' && !pro) { upsell('600 dpi print files are a Pro feature.'); e.target.value = '300'; } });

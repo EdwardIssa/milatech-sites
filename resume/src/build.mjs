@@ -148,6 +148,10 @@ const ads = 'google.com, pub-3173775162505932, DIRECT, f08c47fec0942fa0\n';
 const F = {};
 for (const [p, s] of Object.entries(files)) F[p] = {t: 'text/html; charset=utf-8', b: s};
 F['/sitemap.xml'] = {t: 'application/xml; charset=utf-8', b: sm}; F['/robots.txt'] = {t: 'text/plain; charset=utf-8', b: robots}; F['/ads.txt'] = {t: 'text/plain; charset=utf-8', b: ads}; F['/app.js'] = {t: 'application/javascript; charset=utf-8', b: appjs};
+// Live snapshot (2026-12-18): the pages, app.js and assets exactly as deployed on production, including
+// the buyer-source / funnel tracking, the /recover key page, the MILA poll block and this site's fixes.
+// Remove src/live_files.json only after porting those changes into this build.
+{ const LIVE = JSON.parse(fs.readFileSync(path.join(D, 'live_files.json'), 'utf8')); for (const k of Object.keys(F)) delete F[k]; Object.assign(F, LIVE); }
 const w = fs.readFileSync(path.join(D, 'worker_tpl.js'), 'utf8').replace('__FILES__', () => JSON.stringify(F));
 fs.writeFileSync(path.join(ROOT, 'worker.js'), w);
 fs.mkdirSync(path.join(ROOT, 'site', 'guides'), {recursive: true});
