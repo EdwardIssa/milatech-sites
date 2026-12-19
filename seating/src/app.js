@@ -8,10 +8,80 @@
   function $(id) { return document.getElementById(id); }
   var err = $('err'), msg = $('msg'), board = $('board'), pool = $('pool'), counts = $('counts');
   var selected = null; // guest id selected for click-to-place
+/* Buyer-source capture (2026-12-18): first-touch referrer HOST + utm_* from the landing
+   URL, plus a random per-session id, kept in sessionStorage only (no cookie, no IP,
+   no full referrer URL). session_id rides to Stripe as client_reference_id via /buy. */
+var mtSrc = (function(){
+  var out = { referrer_host: null, utm_source: null, utm_medium: null, utm_campaign: null, session_id: null };
+  try {
+    var ss = window.sessionStorage;
+    var sid = null;
+    try { sid = ss.getItem('mt_sid'); } catch (_) {}
+    if (!sid || !/^[A-Za-z0-9_-]{8,80}$/.test(sid)) {
+      var hex = '';
+      if (window.crypto && crypto.getRandomValues) { var b = new Uint8Array(16); crypto.getRandomValues(b); for (var i = 0; i < b.length; i++) hex += ('0' + b[i].toString(16)).slice(-2); }
+      else { for (var j = 0; j < 32; j++) hex += '0123456789abcdef'[Math.floor(Math.random() * 16)]; }
+      sid = 'seat_' + hex;
+      try { ss.setItem('mt_sid', sid); } catch (_) {}
+    }
+    out.session_id = sid;
+    var stored = null;
+    try { stored = JSON.parse(ss.getItem('mt_src') || 'null'); } catch (_) {}
+    if (stored && typeof stored === 'object') {
+      out.referrer_host = stored.referrer_host || null;
+      out.utm_source = stored.utm_source || null;
+      out.utm_medium = stored.utm_medium || null;
+      out.utm_campaign = stored.utm_campaign || null;
+    } else {
+      try { if (document.referrer) { var rh = new URL(document.referrer).hostname; if (rh && rh !== location.hostname) out.referrer_host = rh; } } catch (_) {}
+      try {
+        var q = new URLSearchParams(location.search);
+        out.utm_source = q.get('utm_source') || null;
+        out.utm_medium = q.get('utm_medium') || null;
+        out.utm_campaign = q.get('utm_campaign') || null;
+      } catch (_) {}
+      try { ss.setItem('mt_src', JSON.stringify({ referrer_host: out.referrer_host, utm_source: out.utm_source, utm_medium: out.utm_medium, utm_campaign: out.utm_campaign })); } catch (_) {}
+      try { if (out.referrer_host) ss.setItem('mt_ref', out.referrer_host); } catch (_) {}
+      try { if (out.utm_source || out.utm_medium || out.utm_campaign) ss.setItem('mt_utm', JSON.stringify({ utm_source: out.utm_source, utm_medium: out.utm_medium, utm_campaign: out.utm_campaign })); } catch (_) {}
+    }
+  } catch (_) {}
+  return out;
+})();
+function mtrack(e){ try { var b = JSON.stringify({ e: e, p: location.pathname, referrer_host: mtSrc.referrer_host, utm_source: mtSrc.utm_source, utm_medium: mtSrc.utm_medium, utm_campaign: mtSrc.utm_campaign, session_id: mtSrc.session_id }); if (navigator.sendBeacon) { navigator.sendBeacon('/api/event', new Blob([b], { type: 'text/plain' })); } else { fetch('/api/event', { method: 'POST', body: b, headers: { 'content-type': 'text/plain' }, keepalive: true }).catch(function(){}); } } catch (_) {} }
+document.addEventListener('click', function(e){ var el = e.target; while (el && el !== document) { if (el.tagName === 'A') { var h = el.getAttribute('href') || ''; var isBuy = false; try { isBuy = el.pathname === '/buy'; } catch (_) {} if (!isBuy) isBuy = (h === '/buy' || h.slice(-4) === '/buy'); if (isBuy) { mtrack('pro_clicked'); if (mtSrc.session_id) { try { el.setAttribute('href', '/buy?client_reference_id=' + encodeURIComponent(mtSrc.session_id)); } catch (_) {} } } break; } el = el.parentNode; } });
+var fnlStarted = false;
+function fnlStart(){ if (fnlStarted) return; fnlStarted = true; mtrack('tool_started'); }
+var fnlPanel = null;
+function fnlMakePanel(anchor, sub, items, againLabel, againFn){
+  if (!anchor || fnlPanel) return;
+  fnlPanel = document.createElement('div');
+  fnlPanel.className = 'fnl-panel'; fnlPanel.hidden = true; fnlPanel.setAttribute('role', 'status');
+  fnlPanel.innerHTML = '<button type="button" class="fnl-x" aria-label="Close">&times;</button>' +
+    '<p class="fnl-title"></p>' +
+    '<p class="fnl-sub">' + sub + '</p>' +
+    '<ul class="ticks fnl-list">' + items + '</ul>' +
+    '<p class="fnl-price">Pro is a one-time $9.</p>' +
+    '<div class="fnl-row"><a class="btn primary fnl-buy" href="/buy">Get Pro</a><button type="button" class="btn fnl-again">' + againLabel + '</button></div>';
+  if (anchor.parentNode) anchor.parentNode.insertBefore(fnlPanel, anchor.nextSibling); else anchor.appendChild(fnlPanel);
+  fnlPanel.querySelector('.fnl-x').addEventListener('click', function(){ fnlPanel.hidden = true; });
+  fnlPanel.querySelector('.fnl-again').addEventListener('click', function(){ fnlPanel.hidden = true; if (againFn) againFn(); });
+}
+function fnlComplete(title, isProUser){
+  mtrack('tool_completed');
+  if (isProUser || !fnlPanel) return;
+  fnlPanel.querySelector('.fnl-title').textContent = title;
+  fnlPanel.hidden = false;
+  mtrack('pro_viewed');
+  try { fnlPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) {}
+}
 
   function isPro() { try { return !!localStorage.getItem(P + '_pro_key'); } catch (e) { return false; } }
   function showErr(t) { if (err) { err.hidden = !t; err.textContent = t || ''; } }
   function showMsg(t) { if (msg) { msg.hidden = !t; msg.textContent = t || ''; } }
+  app.addEventListener('input', fnlStart);
+  app.addEventListener('change', fnlStart);
+  app.addEventListener('click', fnlStart, true);
+  fnlMakePanel(app, 'Mila Seating Pro adds:', '<li>Unlimited seats and tables in a chart (free stops at 30 seats)</li><li>Save and load as many charts as you need, stored in your browser</li><li>Import guest and student lists from CSV</li><li>PDF export of the full seat list</li><li>No ads</li>', 'Make another', function(){ window.scrollTo({ top: 0, behavior: 'smooth' }); var n = $('names'); if (n) n.focus(); });
   function proGate(what) { showErr(what + ' is a Pro feature. Pro is a one-time $9 payment: unlimited seats and tables, save and load multiple charts, CSV guest-list import, and PDF export. See the Pro page to upgrade, then activate your key here.'); }
   function dl(name, blob) { var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 400); }
   function slug(s) { return (s || 'seating-chart').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'seating-chart'; }
@@ -179,7 +249,7 @@
   function exportPng() {
     var cv = document.createElement('canvas'); cv.width = 1680; cv.height = 1240;
     drawChart(cv.getContext('2d'), cv.width, cv.height);
-    cv.toBlob(function (b) { dl(slug(chart.title) + '.png', b); }, 'image/png');
+    cv.toBlob(function (b) { if (!b) return; dl(slug(chart.title) + '.png', b); fnlComplete('Your seating chart PNG is ready.', isPro()); }, 'image/png');
   }
   function exportPdf() {
     if (!isPro()) { proGate('PDF export'); return; }
@@ -263,7 +333,7 @@
       if (sel.value && lib[sel.value]) { delete lib[sel.value]; try { localStorage.setItem(P + '_library', JSON.stringify(lib)); } catch (e) {} renderLibrary(); showMsg('Deleted "' + sel.value + '".'); }
     });
     var png = $('pngbtn'); if (png) png.addEventListener('click', exportPng);
-    var pr = $('printbtn'); if (pr) pr.addEventListener('click', function () { window.print(); });
+    var pr = $('printbtn'); if (pr) pr.addEventListener('click', function () { window.print(); fnlComplete('Your seating chart is ready to print.', isPro()); });
     var pdf = $('pdfbtn'); if (pdf) pdf.addEventListener('click', exportPdf);
     board.addEventListener('click', function () { if (selected) { selected = null; renderPool(); renderBoard(); } });
     pool.addEventListener('dragover', function (ev) { ev.preventDefault(); });

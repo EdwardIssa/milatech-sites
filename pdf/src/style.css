@@ -29,3 +29,14 @@ body.busy{cursor:wait}
 #upsell{position:fixed;inset:0;background:rgba(18,20,32,.55);display:flex;align-items:center;justify-content:center;z-index:50;padding:16px}.modal-card{background:#fff;border-radius:16px;max-width:440px;width:100%;padding:26px;position:relative}.modal-card h2{margin-top:0}.mx{position:absolute;right:12px;top:10px;background:none;border:0;font-size:24px;cursor:pointer;color:#6b7184}
 .faq h3{margin-bottom:4px}.faq p{margin-top:0;color:#3c4152}
 @media (max-width:640px){main{padding:14px}.top nav a.hide{display:none}.actbar{bottom:8px}}
+
+/* funnel completion panel (2026-12-18) */
+.fnl-panel{position:relative;background:#fff;border:1px solid #e6e8ef;border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 1px 2px rgba(20,24,40,.04)}
+.fnl-title{font-size:19px;font-weight:800;margin:0 28px 4px 0;letter-spacing:-.015em}
+.fnl-sub{color:#555b6e;margin:0 0 4px}
+.fnl-list{margin:8px 0}
+.fnl-price{font-size:15px;color:#555b6e;margin:10px 0}
+.fnl-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.fnl-x{position:absolute;right:10px;top:8px;background:none;border:0;color:#8a8fa0;font-size:26px;padding:4px 8px;line-height:1;cursor:pointer}
+.fnl-x:hover{background:none;color:#1c1f26}
+@media print{.fnl-panel{display:none!important}}

@@ -12,11 +12,81 @@
     foundEl = document.getElementById('found-count'), wrap = document.getElementById('gridwrap'),
     sheet = document.getElementById('printsheet');
   var state = { puzzle: null, found: {}, start: null, seed: 1, solved: false };
+/* Buyer-source capture (2026-12-18): first-touch referrer HOST + utm_* from the landing
+   URL, plus a random per-session id, kept in sessionStorage only (no cookie, no IP,
+   no full referrer URL). session_id rides to Stripe as client_reference_id via /buy. */
+var mtSrc = (function(){
+  var out = { referrer_host: null, utm_source: null, utm_medium: null, utm_campaign: null, session_id: null };
+  try {
+    var ss = window.sessionStorage;
+    var sid = null;
+    try { sid = ss.getItem('mt_sid'); } catch (_) {}
+    if (!sid || !/^[A-Za-z0-9_-]{8,80}$/.test(sid)) {
+      var hex = '';
+      if (window.crypto && crypto.getRandomValues) { var b = new Uint8Array(16); crypto.getRandomValues(b); for (var i = 0; i < b.length; i++) hex += ('0' + b[i].toString(16)).slice(-2); }
+      else { for (var j = 0; j < 32; j++) hex += '0123456789abcdef'[Math.floor(Math.random() * 16)]; }
+      sid = 'ws_' + hex;
+      try { ss.setItem('mt_sid', sid); } catch (_) {}
+    }
+    out.session_id = sid;
+    var stored = null;
+    try { stored = JSON.parse(ss.getItem('mt_src') || 'null'); } catch (_) {}
+    if (stored && typeof stored === 'object') {
+      out.referrer_host = stored.referrer_host || null;
+      out.utm_source = stored.utm_source || null;
+      out.utm_medium = stored.utm_medium || null;
+      out.utm_campaign = stored.utm_campaign || null;
+    } else {
+      try { if (document.referrer) { var rh = new URL(document.referrer).hostname; if (rh && rh !== location.hostname) out.referrer_host = rh; } } catch (_) {}
+      try {
+        var q = new URLSearchParams(location.search);
+        out.utm_source = q.get('utm_source') || null;
+        out.utm_medium = q.get('utm_medium') || null;
+        out.utm_campaign = q.get('utm_campaign') || null;
+      } catch (_) {}
+      try { ss.setItem('mt_src', JSON.stringify({ referrer_host: out.referrer_host, utm_source: out.utm_source, utm_medium: out.utm_medium, utm_campaign: out.utm_campaign })); } catch (_) {}
+      try { if (out.referrer_host) ss.setItem('mt_ref', out.referrer_host); } catch (_) {}
+      try { if (out.utm_source || out.utm_medium || out.utm_campaign) ss.setItem('mt_utm', JSON.stringify({ utm_source: out.utm_source, utm_medium: out.utm_medium, utm_campaign: out.utm_campaign })); } catch (_) {}
+    }
+  } catch (_) {}
+  return out;
+})();
+function mtrack(e){ try { var b = JSON.stringify({ e: e, p: location.pathname, referrer_host: mtSrc.referrer_host, utm_source: mtSrc.utm_source, utm_medium: mtSrc.utm_medium, utm_campaign: mtSrc.utm_campaign, session_id: mtSrc.session_id }); if (navigator.sendBeacon) { navigator.sendBeacon('/api/event', new Blob([b], { type: 'text/plain' })); } else { fetch('/api/event', { method: 'POST', body: b, headers: { 'content-type': 'text/plain' }, keepalive: true }).catch(function(){}); } } catch (_) {} }
+document.addEventListener('click', function(e){ var el = e.target; while (el && el !== document) { if (el.tagName === 'A') { var h = el.getAttribute('href') || ''; var isBuy = false; try { isBuy = el.pathname === '/buy'; } catch (_) {} if (!isBuy) isBuy = (h === '/buy' || h.slice(-4) === '/buy'); if (isBuy) { mtrack('pro_clicked'); if (mtSrc.session_id) { try { el.setAttribute('href', '/buy?client_reference_id=' + encodeURIComponent(mtSrc.session_id)); } catch (_) {} } } break; } el = el.parentNode; } });
+var fnlStarted = false;
+function fnlStart(){ if (fnlStarted) return; fnlStarted = true; mtrack('tool_started'); }
+var fnlPanel = null;
+function fnlMakePanel(anchor, sub, items, againLabel, againFn){
+  if (!anchor || fnlPanel) return;
+  fnlPanel = document.createElement('div');
+  fnlPanel.className = 'fnl-panel'; fnlPanel.hidden = true; fnlPanel.setAttribute('role', 'status');
+  fnlPanel.innerHTML = '<button type="button" class="fnl-x" aria-label="Close">&times;</button>' +
+    '<p class="fnl-title"></p>' +
+    '<p class="fnl-sub">' + sub + '</p>' +
+    '<ul class="ticks fnl-list">' + items + '</ul>' +
+    '<p class="fnl-price">Pro is a one-time $9.</p>' +
+    '<div class="fnl-row"><a class="btn primary fnl-buy" href="/buy">Get Pro</a><button type="button" class="btn fnl-again">' + againLabel + '</button></div>';
+  if (anchor.parentNode) anchor.parentNode.insertBefore(fnlPanel, anchor.nextSibling); else anchor.appendChild(fnlPanel);
+  fnlPanel.querySelector('.fnl-x').addEventListener('click', function(){ fnlPanel.hidden = true; });
+  fnlPanel.querySelector('.fnl-again').addEventListener('click', function(){ fnlPanel.hidden = true; if (againFn) againFn(); });
+}
+function fnlComplete(title, isProUser){
+  mtrack('tool_completed');
+  if (isProUser || !fnlPanel) return;
+  fnlPanel.querySelector('.fnl-title').textContent = title;
+  fnlPanel.hidden = false;
+  mtrack('pro_viewed');
+  try { fnlPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) {}
+}
 
   function isPro() { try { return !!localStorage.getItem(P + '_pro_key'); } catch (e) { return false; } }
   function showErr(t) { if (!err) return; err.hidden = !t; err.textContent = t || ''; }
   function showMsg(t) { if (!msg) return; msg.hidden = !t; msg.textContent = t || ''; }
   function title() { return app.getAttribute('data-title') || 'Word Search'; }
+  app.addEventListener('input', fnlStart);
+  app.addEventListener('change', fnlStart);
+  app.addEventListener('click', fnlStart, true);
+  fnlMakePanel(document.getElementById('pro-state') || wrap, 'Mila Word Search Pro adds:', '<li>Answer keys: see the solution on screen and print it</li><li>Batch packs: many different puzzles from one list in a single printable PDF bundle</li><li>Custom fonts and color themes for your puzzles</li><li>No footer line on prints</li><li>No ads</li>', 'Make another', function(){ window.scrollTo({ top: 0, behavior: 'smooth' }); if (wordsEl) wordsEl.focus(); });
 
   function themeWords(key) { var t = C.THEMES[key]; return t ? t.words.join('\n') : ''; }
   function applyGrade() {
@@ -37,7 +107,7 @@
       dirs: dirsEl ? dirsEl.value : (app.getAttribute('data-dirs') || 'medium')
     };
   }
-  function generate(seed) {
+  function generate(seed, user) {
     showErr(''); showMsg('');
     var parsed = currentWords();
     if (parsed.words.length < 3) { showErr('Add at least 3 words (3 letters or more) to make a puzzle.'); return; }
@@ -49,6 +119,7 @@
     if (state.puzzle.unplaced && state.puzzle.unplaced.length) showMsg('Note: ' + state.puzzle.unplaced.join(', ') + ' did not fit and were left out. Try a bigger grid.');
     if (parsed.rejected.length) showMsg((state.puzzle.unplaced && state.puzzle.unplaced.length ? '' : '') + 'Skipped: ' + parsed.rejected.slice(0, 4).map(function (r) { return r.raw + ' (' + r.reason + ')'; }).join('; ') + (parsed.rejected.length > 4 ? '...' : ''));
     render();
+    if (user) fnlComplete('Your word search is ready.', isPro());
   }
   function cellId(r, c) { return r + ',' + c; }
   function render() {
@@ -123,6 +194,7 @@
     if (solution && !isPro()) { showErr('Answer keys are a Pro feature. Activate Pro to print the solution.'); return; }
     sheet.innerHTML = '<div class="ps-page"><h1 class="ps-title">' + title() + (solution ? ' - Answer Key' : '') + '</h1>' + gridTable(state.puzzle, solution) + bankList(state.puzzle) + sheetFooter() + '</div>';
     window.print();
+    if (!solution) fnlComplete('Your word search is ready to print.', isPro());
   }
   function runBatch() {
     if (!isPro()) { showErr('Batch packs are a Pro feature. Activate Pro to build a printable pack.'); return; }
@@ -156,14 +228,14 @@
     themeEl.innerHTML = opts;
     var dt = app.getAttribute('data-theme');
     if (dt && C.THEMES[dt]) { themeEl.value = dt; if (wordsEl && !wordsEl.value) wordsEl.value = themeWords(dt); }
-    themeEl.addEventListener('change', function () { if (themeEl.value && wordsEl) { wordsEl.value = themeWords(themeEl.value); if (gradeEl) applyGrade(); generate(); } });
+    themeEl.addEventListener('change', function () { if (themeEl.value && wordsEl) { wordsEl.value = themeWords(themeEl.value); if (gradeEl) applyGrade(); generate(null, true); } });
   } else if (wordsEl && !wordsEl.value) {
     var dt2 = app.getAttribute('data-theme');
     if (dt2 && C.THEMES[dt2]) wordsEl.value = themeWords(dt2);
   }
   if (sizeEl && app.getAttribute('data-size')) sizeEl.value = app.getAttribute('data-size');
   if (dirsEl && app.getAttribute('data-dirs')) dirsEl.value = app.getAttribute('data-dirs');
-  if (gradeEl) { gradeEl.addEventListener('change', function () { applyGrade(); generate(); }); applyGrade(); }
+  if (gradeEl) { gradeEl.addEventListener('change', function () { applyGrade(); generate(null, true); }); applyGrade(); }
   if (fontEl) { try { fontEl.value = localStorage.getItem(P + '_font') || 'clean'; } catch (e) {} fontEl.addEventListener('change', function () { gateStyle(fontEl, 'font'); }); }
   if (colorEl) { try { colorEl.value = localStorage.getItem(P + '_color') || 'grape'; } catch (e) {} colorEl.addEventListener('change', function () { gateStyle(colorEl, 'color'); }); }
   if (linesEl) linesEl.addEventListener('change', render);
@@ -172,8 +244,8 @@
     var b = ev.target.closest('[data-act]'); if (!b) return;
     var act = b.getAttribute('data-act');
     showErr('');
-    if (act === 'generate') generate();
-    else if (act === 'shuffle') generate(state.seed + 1);
+    if (act === 'generate') generate(null, true);
+    else if (act === 'shuffle') generate(state.seed + 1, true);
     else if (act === 'print') printPuzzle(false);
     else if (act === 'answer') {
       if (!state.puzzle) { showErr('Generate a puzzle first.'); return; }

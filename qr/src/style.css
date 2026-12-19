@@ -33,3 +33,14 @@ textarea.ta{width:100%;min-height:74px;font:15px system-ui;padding:10px 12px;bor
 .fields{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;width:100%}
 .fields label{display:flex;flex-direction:column;gap:4px;font-size:13px}
 .qrwrap{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start}
+
+/* ---- funnel completion panel (2026-12-18) ---- */
+.fnl-panel{position:relative;background:#fff;border:1px solid #e6e8ef;border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 1px 2px rgba(20,24,40,.04)}
+.fnl-title{font-size:19px;font-weight:800;margin:0 28px 4px 0;letter-spacing:-.015em}
+.fnl-sub{color:#555b6e;margin:0 0 4px}
+.fnl-list{margin:8px 0}
+.fnl-price{font-size:15px;color:#555b6e;margin:10px 0}
+.fnl-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.fnl-x{position:absolute;right:10px;top:8px;background:none;border:0;color:#8a8fa0;font-size:26px;padding:4px 8px;line-height:1;cursor:pointer}
+.fnl-x:hover{background:none;color:#1c1f26}
+@media print{.fnl-panel{display:none!important}}

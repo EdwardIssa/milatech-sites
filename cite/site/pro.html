@@ -6,4 +6,59 @@ main{max-width:1100px;margin:0 auto;padding:18px}.hero h1{font-size:clamp(28px,5
 .ticks{padding-left:0;list-style:none}.ticks li{padding-left:26px;position:relative;margin:6px 0}.ticks li:before{content:"\2713";position:absolute;left:0;color:var(--ac);font-weight:800}
 input{font:16px system-ui;padding:10px 12px;border:1px solid #d6d9e3;border-radius:10px;max-width:100%}
 footer{max-width:1100px;margin:30px auto;padding:18px;font-size:14px;color:#6b7184}.fl a{margin-right:16px;display:inline-block;margin-bottom:6px;color:#555b6e}.copy{margin-top:8px}
-</style><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3173775162505932" crossorigin="anonymous"></script><script>window.SITE_ADS=true;window.LS_PREFIX="mc";</script></head><body><header class="top"><a class="logo" href="/">Mila Cite</a><nav><a class="btn sm" href="/pro">Pro</a></nav></header><main><div class="content"><h1>Mila Cite Pro</h1><p class="price"><b>$9</b> one-time payment. No subscription.</p><ul class="ticks"><li>Unlimited sources per bibliography (free holds 10)</li><li>Export your bibliography as a .txt file</li><li>No ads</li></ul><a class="btn primary" href="/buy">Get Pro for $9</a><p class="small">Secure checkout by Stripe. 14-day money-back guarantee. <a href="/activate">Already have a key?</a></p></div></main><footer><div class="fl"><a href="/">Mila Cite</a><a href="/pro">Pro</a><a href="/activate">Activate key</a></div><div class="fl"><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/refund-policy">Refunds</a><a href="/contact">Contact</a><a href="https://tools.milatech.tech">Mila Tools</a><a href="https://apps.apple.com/us/app/id6831794707" rel="noopener">MILA app</a></div><div class="copy">&copy; 2026 Mila Tech LLC</div></footer></body></html>
+
+.pbadge{display:inline-block;margin:0 0 14px;padding:7px 14px;border:1.5px solid var(--ac);border-radius:999px;font-size:14px;font-weight:600;color:var(--ac)}
+
+/* Funnel completion panel (2026-12-18) */
+.fnl-panel{position:relative;background:#fff;border:1px solid #e6e8ef;border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 1px 2px rgba(20,24,40,.04)}
+.fnl-title{font-size:19px;font-weight:800;margin:0 28px 4px 0;letter-spacing:-.015em}
+.fnl-sub{color:#555b6e;margin:0 0 4px}
+.fnl-list{margin:8px 0}
+.fnl-price{font-size:15px;color:#555b6e;margin:10px 0}
+.fnl-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.fnl-x{position:absolute;right:10px;top:8px;background:none;border:0;color:#8a8fa0;font-size:26px;padding:4px 8px;line-height:1;cursor:pointer}
+.fnl-x:hover{background:none;color:#1c1f26}
+@media print{.fnl-panel{display:none!important}}
+</style><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3173775162505932" crossorigin="anonymous"></script><script>window.SITE_ADS=true;window.LS_PREFIX="mc";</script></head><body><header class="top"><a class="logo" href="/">Mila Cite</a><nav><a class="btn sm" href="/pro">Pro</a></nav></header><main><div class="content"><h1>Mila Cite Pro</h1><p class="price"><b>$9</b> one-time payment. No subscription.</p><ul class="ticks"><li>Unlimited sources per bibliography (free holds 10)</li><li>Export your bibliography as a .txt file</li><li>No ads</li></ul><a class="btn primary" href="/buy">Get Pro for $9</a><p class="small">Secure checkout by Stripe. 14-day money-back guarantee. <a href="/activate">Already have a key?</a> Lost your key? <a href="/recover">Recover it</a>.</p></div><script>
+/* Buyer-source capture (2026-12-18): first-touch referrer HOST + utm_* from the landing
+   URL, plus a random per-session id, kept in sessionStorage only (no cookie, no IP,
+   no full referrer URL). session_id rides to Stripe as client_reference_id via /buy. */
+var mtSrc = (function(){
+  var out = { referrer_host: null, utm_source: null, utm_medium: null, utm_campaign: null, session_id: null };
+  try {
+    var ss = window.sessionStorage;
+    var sid = null;
+    try { sid = ss.getItem('mt_sid'); } catch (_) {}
+    if (!sid || !/^[A-Za-z0-9_-]{8,80}$/.test(sid)) {
+      var hex = '';
+      if (window.crypto && crypto.getRandomValues) { var b = new Uint8Array(16); crypto.getRandomValues(b); for (var i = 0; i < b.length; i++) hex += ('0' + b[i].toString(16)).slice(-2); }
+      else { for (var j = 0; j < 32; j++) hex += '0123456789abcdef'[Math.floor(Math.random() * 16)]; }
+      sid = 'cit_' + hex;
+      try { ss.setItem('mt_sid', sid); } catch (_) {}
+    }
+    out.session_id = sid;
+    var stored = null;
+    try { stored = JSON.parse(ss.getItem('mt_src') || 'null'); } catch (_) {}
+    if (stored && typeof stored === 'object') {
+      out.referrer_host = stored.referrer_host || null;
+      out.utm_source = stored.utm_source || null;
+      out.utm_medium = stored.utm_medium || null;
+      out.utm_campaign = stored.utm_campaign || null;
+    } else {
+      try { if (document.referrer) { var rh = new URL(document.referrer).hostname; if (rh && rh !== location.hostname) out.referrer_host = rh; } } catch (_) {}
+      try {
+        var q = new URLSearchParams(location.search);
+        out.utm_source = q.get('utm_source') || null;
+        out.utm_medium = q.get('utm_medium') || null;
+        out.utm_campaign = q.get('utm_campaign') || null;
+      } catch (_) {}
+      try { ss.setItem('mt_src', JSON.stringify({ referrer_host: out.referrer_host, utm_source: out.utm_source, utm_medium: out.utm_medium, utm_campaign: out.utm_campaign })); } catch (_) {}
+      try { if (out.referrer_host) ss.setItem('mt_ref', out.referrer_host); } catch (_) {}
+      try { if (out.utm_source || out.utm_medium || out.utm_campaign) ss.setItem('mt_utm', JSON.stringify({ utm_source: out.utm_source, utm_medium: out.utm_medium, utm_campaign: out.utm_campaign })); } catch (_) {}
+    }
+  } catch (_) {}
+  return out;
+})();
+function mtrack(e){ try { var b = JSON.stringify({ e: e, p: location.pathname, referrer_host: mtSrc.referrer_host, utm_source: mtSrc.utm_source, utm_medium: mtSrc.utm_medium, utm_campaign: mtSrc.utm_campaign, session_id: mtSrc.session_id }); if (navigator.sendBeacon) { navigator.sendBeacon('/api/event', new Blob([b], { type: 'text/plain' })); } else { fetch('/api/event', { method: 'POST', body: b, headers: { 'content-type': 'text/plain' }, keepalive: true }).catch(function(){}); } } catch (_) {} }
+document.addEventListener('click', function(e){ var el = e.target; while (el && el !== document) { if (el.tagName === 'A') { var h = el.getAttribute('href') || ''; var isBuy = false; try { isBuy = el.pathname === '/buy'; } catch (_) {} if (!isBuy) isBuy = (h === '/buy' || h.slice(-4) === '/buy'); if (isBuy) { mtrack('pro_clicked'); if (mtSrc.session_id) { try { el.setAttribute('href', '/buy?client_reference_id=' + encodeURIComponent(mtSrc.session_id)); } catch (_) {} } } break; } el = el.parentNode; } });
+</script></main><footer><div class="fl"><a href="/">Mila Cite</a><a href="/pro">Pro</a><a href="/activate">Activate key</a></div><div class="fl"><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/refund-policy">Refunds</a><a href="/contact">Contact</a><a href="https://tools.milatech.tech">Mila Tools</a><a href="https://apps.apple.com/us/app/id6831794707" rel="noopener">MILA app</a></div><div class="copy">&copy; 2026 Mila Tech LLC</div></footer></body></html>

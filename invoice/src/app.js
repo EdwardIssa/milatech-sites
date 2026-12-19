@@ -28,9 +28,82 @@ if (proKey) {
   fetch('/api/license?key=' + encodeURIComponent(proKey)).then(function(r){ return r.json(); }).then(function(j){ if (j && j.valid === false) { LS.del('mi_pro_key'); location.reload(); } }).catch(function(){});
 }
 $$('[data-pro-state]').forEach(function(el){ el.textContent = pro ? 'Pro is active on this browser' : el.textContent; });
+/* Buyer-source capture (2026-12-18): first-touch referrer HOST + utm_* from the landing
+   URL, plus a random per-session id, kept in sessionStorage only (no cookie, no IP,
+   no full referrer URL). session_id rides to Stripe as client_reference_id via /buy. */
+var mtSrc = (function(){
+  var out = { referrer_host: null, utm_source: null, utm_medium: null, utm_campaign: null, session_id: null };
+  try {
+    var ss = window.sessionStorage;
+    var sid = null;
+    try { sid = ss.getItem('mt_sid'); } catch (_) {}
+    if (!sid || !/^[A-Za-z0-9_-]{8,80}$/.test(sid)) {
+      var hex = '';
+      if (window.crypto && crypto.getRandomValues) { var b = new Uint8Array(16); crypto.getRandomValues(b); for (var i = 0; i < b.length; i++) hex += ('0' + b[i].toString(16)).slice(-2); }
+      else { for (var j = 0; j < 32; j++) hex += '0123456789abcdef'[Math.floor(Math.random() * 16)]; }
+      sid = 'inv_' + hex;
+      try { ss.setItem('mt_sid', sid); } catch (_) {}
+    }
+    out.session_id = sid;
+    var stored = null;
+    try { stored = JSON.parse(ss.getItem('mt_src') || 'null'); } catch (_) {}
+    if (stored && typeof stored === 'object') {
+      out.referrer_host = stored.referrer_host || null;
+      out.utm_source = stored.utm_source || null;
+      out.utm_medium = stored.utm_medium || null;
+      out.utm_campaign = stored.utm_campaign || null;
+    } else {
+      try { if (document.referrer) { var rh = new URL(document.referrer).hostname; if (rh && rh !== location.hostname) out.referrer_host = rh; } } catch (_) {}
+      try {
+        var q = new URLSearchParams(location.search);
+        out.utm_source = q.get('utm_source') || null;
+        out.utm_medium = q.get('utm_medium') || null;
+        out.utm_campaign = q.get('utm_campaign') || null;
+      } catch (_) {}
+      try { ss.setItem('mt_src', JSON.stringify({ referrer_host: out.referrer_host, utm_source: out.utm_source, utm_medium: out.utm_medium, utm_campaign: out.utm_campaign })); } catch (_) {}
+      try { if (out.referrer_host) ss.setItem('mt_ref', out.referrer_host); } catch (_) {}
+      try { if (out.utm_source || out.utm_medium || out.utm_campaign) ss.setItem('mt_utm', JSON.stringify({ utm_source: out.utm_source, utm_medium: out.utm_medium, utm_campaign: out.utm_campaign })); } catch (_) {}
+    }
+  } catch (_) {}
+  return out;
+})();
+function mtrack(e){ try { var b = JSON.stringify({ e: e, p: location.pathname, referrer_host: mtSrc.referrer_host, utm_source: mtSrc.utm_source, utm_medium: mtSrc.utm_medium, utm_campaign: mtSrc.utm_campaign, session_id: mtSrc.session_id }); if (navigator.sendBeacon) { navigator.sendBeacon('/api/event', new Blob([b], { type: 'text/plain' })); } else { fetch('/api/event', { method: 'POST', body: b, headers: { 'content-type': 'text/plain' }, keepalive: true }).catch(function(){}); } } catch (_) {} }
+document.addEventListener('click', function(e){ var el = e.target; while (el && el !== document) { if (el.tagName === 'A') { var h = el.getAttribute('href') || ''; var isBuy = false; try { isBuy = el.pathname === '/buy'; } catch (_) {} if (!isBuy) isBuy = (h === '/buy' || h.slice(-4) === '/buy'); if (isBuy) { mtrack('pro_clicked'); if (mtSrc.session_id) { try { el.setAttribute('href', '/buy?client_reference_id=' + encodeURIComponent(mtSrc.session_id)); } catch (_) {} } } break; } el = el.parentNode; } });
+var fnlObsViewed = false;
 if (!root) return;
 
 /* ---------- build editor ---------- */
+/* ---------- funnel: tool_started + completion panel ---------- */
+var fnlStarted = false;
+function fnlStart(){ if (fnlStarted) return; fnlStarted = true; mtrack('tool_started'); }
+root.addEventListener('input', fnlStart);
+root.addEventListener('change', fnlStart);
+var fnlPanel = document.createElement('div');
+fnlPanel.className = 'fnl-panel'; fnlPanel.hidden = true; fnlPanel.setAttribute('role', 'status');
+fnlPanel.innerHTML = '<button type="button" class="fnl-x" aria-label="Close">&times;</button>' +
+  '<p class="fnl-title">Your invoice PDF is ready.</p>' +
+  '<p class="fnl-sub">Mila Invoice Pro adds:</p>' +
+  '<ul class="ticks fnl-list"><li>Your logo on every invoice, estimate and receipt</li><li>Modern and Minimal templates, in your brand color</li><li>No &quot;Made with Mila Invoice&quot; footer</li><li>Saved clients and invoice history</li><li>No ads</li></ul>' +
+  '<p class="fnl-price">Pro is a one-time $9.</p>' +
+  '<div class="fnl-row"><a class="btn fnl-buy" href="/buy">Get Pro</a><button type="button" class="ghost fnl-again">Make another</button></div>';
+var fnlActions = $('.actions', root);
+if (fnlActions && fnlActions.parentNode) fnlActions.parentNode.insertBefore(fnlPanel, fnlActions.nextSibling); else root.appendChild(fnlPanel);
+$('.fnl-x', fnlPanel).addEventListener('click', function(){ fnlPanel.hidden = true; });
+$('.fnl-again', fnlPanel).addEventListener('click', function(){ fnlPanel.hidden = true; window.scrollTo({ top: root.offsetTop - 70, behavior: 'smooth' }); var f = $('#f-number'); if (f) f.focus(); });
+function fnlComplete(kind){
+  mtrack('tool_completed');
+  if (pro) return;
+  var noun = (S.type || 'Invoice').toLowerCase();
+  $('.fnl-title', fnlPanel).textContent = kind === 'print' ? 'Your ' + noun + ' is ready to print.' : 'Your ' + noun + ' PDF is ready.';
+  fnlPanel.hidden = false;
+  mtrack('pro_viewed');
+  try { fnlPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) {}
+}
+var fnlUpsellEl = document.querySelector('.procta');
+if (fnlUpsellEl && 'IntersectionObserver' in window) {
+  var fnlObs = new IntersectionObserver(function(es){ es.forEach(function(en){ if (en.isIntersecting && !fnlObsViewed) { fnlObsViewed = true; mtrack('pro_viewed'); fnlObs.disconnect(); } }); }, { threshold: 0.35 });
+  fnlObs.observe(fnlUpsellEl);
+}
 var curSel = $('#f-currency');
 Object.keys(MI.CUR).forEach(function(c){ var o = document.createElement('option'); o.value = c; o.textContent = c + ' (' + MI.CUR[c][0].trim() + ')'; curSel.appendChild(o); });
 function paid(t){ return S.paid === 'full' ? t.total : MI.round(Math.max(MI.num(S.paid), 0), t.d); }
@@ -230,8 +303,8 @@ function fname(){ return (S.type + '-' + (S.number || 'document')).replace(/[^A-
 function afterExport(){ saveHistory(); if (S.number === LS.get('mi_next_' + S.type, PREFIX[S.type] + '0001')) LS.set('mi_next_' + S.type, MI.nextNumber(S.number)); LS.set('mi_draft', S); }
 function ensurePDF(cb){ if (window.jspdf) return cb(); var b = $('#dl-btn'); b.disabled = true; b.textContent = 'Preparing PDF...'; var s = document.createElement('script'); s.src = window.MI_JSPDF; s.integrity = window.MI_JSPDF_SRI; s.crossOrigin = 'anonymous';
   s.onload = function(){ b.disabled = false; b.textContent = 'Download PDF'; cb(); }; s.onerror = function(){ b.disabled = false; b.textContent = 'Download PDF'; alert('Could not load the PDF engine. Check your connection and try again, or use Print and choose Save as PDF.'); }; document.head.appendChild(s); }
-$('#dl-btn').addEventListener('click', function(){ ensurePDF(function(){ try { var d = buildPDF(); d.save(fname()); afterExport(); if (window.gtagEv) window.gtagEv('pdf'); } catch(e){ alert('Sorry, the PDF could not be created: ' + e.message); } }); });
-$('#print-btn').addEventListener('click', function(){ afterExport(); window.print(); });
+$('#dl-btn').addEventListener('click', function(){ ensurePDF(function(){ try { var d = buildPDF(); d.save(fname()); afterExport(); fnlComplete('pdf'); if (window.gtagEv) window.gtagEv('pdf'); } catch(e){ alert('Sorry, the PDF could not be created: ' + e.message); } }); });
+$('#print-btn').addEventListener('click', function(){ afterExport(); window.print(); fnlComplete('print'); });
 setTimeout(function(){ if (!window.jspdf) { var l = document.createElement('link'); l.rel = 'preload'; l.as = 'script'; l.href = window.MI_JSPDF; l.crossOrigin = 'anonymous'; l.integrity = window.MI_JSPDF_SRI; document.head.appendChild(l); } }, 1500);
 fill();
 window.__MI = {S: function(){ return S; }, buildPDF: buildPDF, T: T};

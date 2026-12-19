@@ -7,14 +7,60 @@
   var proKey = LS.get('mp_pro_key', null), pro = !!proKey;
   // Ads: real AdSense, free users only, loaded here so Pro users never download it.
   if (!pro && window.MP_ADS) {
-    var ad = document.createElement('script'); ad.async = true; ad.crossOrigin = 'anonymous'; ad.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3173775162505932'; document.head.appendChild(ad);
-    $$('ins.adsbygoogle').forEach(function () { try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {} });
+    if (!document.querySelector('script[src*="adsbygoogle.js"]')) { var ad = document.createElement('script'); ad.async = true; ad.crossOrigin = 'anonymous'; ad.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3173775162505932'; document.head.appendChild(ad); }
+    $$('ins.adsbygoogle').forEach(function (slot) { if (slot.getAttribute('data-adsbygoogle-status') || (slot.nextElementSibling && slot.nextElementSibling.tagName === 'SCRIPT' && slot.nextElementSibling.textContent.indexOf('adsbygoogle') > -1)) return; try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {} });
   } else $$('ins.adsbygoogle').forEach(function (x) { x.remove(); });
   document.documentElement.classList.toggle('is-pro', pro);
+  /* Buyer-source capture (2026-12-18): first-touch referrer HOST + utm_* from the landing
+     URL, plus a random per-session id, kept in sessionStorage only (no cookie, no IP,
+     no full referrer URL). session_id rides to Stripe as client_reference_id via /buy. */
+  var mtSrc = (function(){
+    var out = { referrer_host: null, utm_source: null, utm_medium: null, utm_campaign: null, session_id: null };
+    try {
+      var ss = window.sessionStorage;
+      var sid = null;
+      try { sid = ss.getItem('mt_sid'); } catch (_) {}
+      if (!sid || !/^[A-Za-z0-9_-]{8,80}$/.test(sid) || sid.indexOf('pdf_') !== 0) {
+        var hex = '';
+        if (window.crypto && crypto.getRandomValues) { var b = new Uint8Array(16); crypto.getRandomValues(b); for (var i = 0; i < b.length; i++) hex += ('0' + b[i].toString(16)).slice(-2); }
+        else { for (var j = 0; j < 32; j++) hex += '0123456789abcdef'[Math.floor(Math.random() * 16)]; }
+        sid = 'pdf_' + hex;
+        try { ss.setItem('mt_sid', sid); } catch (_) {}
+      }
+      out.session_id = sid;
+      var stored = null;
+      try { stored = JSON.parse(ss.getItem('mt_src') || 'null'); } catch (_) {}
+      if (stored && typeof stored === 'object') {
+        out.referrer_host = stored.referrer_host || null;
+        out.utm_source = stored.utm_source || null;
+        out.utm_medium = stored.utm_medium || null;
+        out.utm_campaign = stored.utm_campaign || null;
+      } else {
+        try { if (document.referrer) { var rh = new URL(document.referrer).hostname; if (rh && rh !== location.hostname) out.referrer_host = rh; } } catch (_) {}
+        try {
+          var q = new URLSearchParams(location.search);
+          out.utm_source = q.get('utm_source') || null;
+          out.utm_medium = q.get('utm_medium') || null;
+          out.utm_campaign = q.get('utm_campaign') || null;
+        } catch (_) {}
+        try { ss.setItem('mt_src', JSON.stringify({ referrer_host: out.referrer_host, utm_source: out.utm_source, utm_medium: out.utm_medium, utm_campaign: out.utm_campaign })); } catch (_) {}
+        try { if (out.referrer_host) ss.setItem('mt_ref', out.referrer_host); } catch (_) {}
+        try { if (out.utm_source || out.utm_medium || out.utm_campaign) ss.setItem('mt_utm', JSON.stringify({ utm_source: out.utm_source, utm_medium: out.utm_medium, utm_campaign: out.utm_campaign })); } catch (_) {}
+      }
+    } catch (_) {}
+    return out;
+  })();
+  function mtrack(e){ try { var b = JSON.stringify({ e: e, p: location.pathname, referrer_host: mtSrc.referrer_host, utm_source: mtSrc.utm_source, utm_medium: mtSrc.utm_medium, utm_campaign: mtSrc.utm_campaign, session_id: mtSrc.session_id }); if (navigator.sendBeacon) { navigator.sendBeacon('/api/event', new Blob([b], { type: 'text/plain' })); } else { fetch('/api/event', { method: 'POST', body: b, headers: { 'content-type': 'text/plain' }, keepalive: true }).catch(function(){}); } } catch (_) {} }
+  document.addEventListener('click', function(e){ var el = e.target; while (el && el !== document) { if (el.tagName === 'A') { var h = el.getAttribute('href') || ''; var isBuy = false; try { isBuy = el.pathname === '/buy'; } catch (_) {} if (!isBuy) isBuy = (h === '/buy' || h.slice(-4) === '/buy'); if (isBuy) { mtrack('pro_clicked'); if (mtSrc.session_id) { try { el.setAttribute('href', '/buy?client_reference_id=' + encodeURIComponent(mtSrc.session_id)); } catch (_) {} } } break; } el = el.parentNode; } });
+  var fnlStarted = false, fnlProSeen = false;
+  function fnlStart(){ if (fnlStarted) return; fnlStarted = true; mtrack('tool_started'); }
+  function fnlProViewed(){ if (fnlProSeen) return; fnlProSeen = true; mtrack('pro_viewed'); }
+  (function(){ var t = document.querySelector('.ticks'); if (t && 'IntersectionObserver' in window) { var o = new IntersectionObserver(function(es){ es.forEach(function(en){ if (en.isIntersecting) { fnlProViewed(); o.disconnect(); } }); }, { threshold: 0.35 }); o.observe(t); } })();
+
   if (proKey) fetch('/api/license?key=' + encodeURIComponent(proKey)).then(function (r) { return r.json(); }).then(function (j) { if (j && j.valid === false) { LS.del('mp_pro_key'); location.reload(); } }).catch(function () {});
   // upsell modal
   var modal = $('#upsell');
-  function upsell(why) { if (pro || !modal) return; $('#up-why').textContent = why || ''; modal.hidden = false; var b = $('#up-buy'); if (b) b.focus(); }
+  function upsell(why) { if (pro || !modal) return; $('#up-why').textContent = why || ''; modal.hidden = false; fnlProViewed(); var b = $('#up-buy'); if (b) b.focus(); }
   if (modal) { modal.addEventListener('click', function (e) { if (e.target === modal || e.target.closest('.mx')) modal.hidden = true; }); document.addEventListener('keydown', function (e) { if (e.key === 'Escape') modal.hidden = true; }); }
   var root = $('#app'); if (!root) return;
   var MP = window.MP, TOOL = root.getAttribute('data-tool');
@@ -35,6 +81,27 @@
     '<div id="msgs" aria-live="polite"></div><div id="files"></div><div id="panel"></div><div id="grid" class="grid" hidden></div><div id="act" class="actbar" hidden></div><div id="out" aria-live="polite"></div>' +
     '<p class="privacy">🔒 Your PDFs are processed on your device and never uploaded. <a href="/guides/is-it-safe-to-merge-pdf-online">How to check</a></p>';
   var el = { drop: $('#drop'), file: $('#file'), msgs: $('#msgs'), files: $('#files'), panel: $('#panel'), grid: $('#grid'), act: $('#act'), out: $('#out') };
+  /* Completion-moment Pro panel (2026-12-18): shown after the free output is delivered,
+     unlocks verbatim from /pro, suppressed for Pro users. */
+  var fnlPanel = document.createElement('div');
+  fnlPanel.className = 'fnl-panel'; fnlPanel.hidden = true; fnlPanel.setAttribute('role', 'status');
+  fnlPanel.innerHTML = '<button type="button" class="fnl-x" aria-label="Close">&times;</button>' +
+    '<p class="fnl-title">Your PDF is ready.</p>' +
+    '<p class="fnl-sub">Mila PDF Pro adds:</p>' +
+    '<ul class="ticks fnl-list"><li>No file count or size limits (free: up to 5 files to merge, one file per other tool, 25 MB each, 12 parts per split)</li><li>Batch mode: apply the same split, rotate, delete, extract or reverse to many PDFs at once, one ZIP out</li><li>Real page thumbnails with drag and drop reordering, including across files in the merge page view</li><li>Split every N pages, and split by bookmarks with bookmark-named parts</li><li>No ads</li></ul>' +
+    '<p class="fnl-price">Pro is a one-time $9.</p>' +
+    '<div class="fnl-row"><a class="btn primary fnl-buy" href="/buy">Get Pro</a><button type="button" class="btn fnl-again">Make another</button></div>';
+  
+  fnlPanel.querySelector('.fnl-x').addEventListener('click', function(){ fnlPanel.hidden = true; });
+  fnlPanel.querySelector('.fnl-again').addEventListener('click', function(){ fnlPanel.hidden = true; resetAll(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  function fnlComplete(){
+    mtrack('tool_completed');
+    if (pro) return;
+    el.out.appendChild(fnlPanel); fnlPanel.hidden = false;
+    fnlProViewed();
+    try { fnlPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) {}
+  }
+
   // preload the editing library while the visitor picks files, so it also works once the connection drops
   needLib().catch(function () {});
   $('#pick').addEventListener('click', function (e) { e.stopPropagation(); el.file.click(); });
@@ -48,7 +115,7 @@
   function clearMsgs() { el.msgs.textContent = ''; }
   var proLink = ' <a href="/pro">See Pro</a>';
   // ---- adding files ----
-  async function addFiles(list) {
+  async function addFiles(list) { if (list && list.length) fnlStart();
     if (S.busy || !list.length) return;
     clearMsgs(); clearResult();
     try { await needLib(); } catch (e) { say('err', esc(e.message)); return; }
@@ -123,7 +190,7 @@
       var url = URL.createObjectURL(blob); S.urls.push(url);
       S.result = { name: fname, size: blob.size, files: done.map(function (d) { return { name: d.name, pages: d.pages, size: d.data.length }; }), secs: (Date.now() - t0) / 1000, checked: done.every(function (d) { return d.checked; }) };
       showResult(url, fname, blob.size, done);
-      var a = document.createElement('a'); a.href = url; a.download = fname; document.body.appendChild(a); a.click(); a.remove();
+      var a = document.createElement('a'); a.href = url; a.download = fname; document.body.appendChild(a); a.click(); a.remove(); fnlComplete();
     } catch (e) { say('err', esc(e && e.message ? e.message : String(e))); }
     S.busy = false; setBusy(false);
   }

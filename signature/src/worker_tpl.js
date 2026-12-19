@@ -25,6 +25,26 @@ export function newKey() {
 }
 const KEY_RE = /^MILA-[A-HJ-NP-Z2-9]{4}-[A-HJ-NP-Z2-9]{4}-[A-HJ-NP-Z2-9]{4}-[A-HJ-NP-Z2-9]{4}$/;
 const SESSION_RE = /^cs_(live|test)_[A-Za-z0-9]{10,200}$/;
+// Buyer-source capture (2026-12-18): funnel_events_signature with referrer_host/utm_*/session_id.
+// Self-migrating so a fresh DB works and the live table upgrades in place; cached per isolate.
+let funnelReady = null, funnelDb = null;
+async function ensureFunnel(db) {
+  if (funnelDb !== db) { funnelDb = db; funnelReady = null; }
+  if (!funnelReady) {
+    funnelReady = (async () => {
+      await db.prepare('CREATE TABLE IF NOT EXISTS funnel_events_signature (id INTEGER PRIMARY KEY AUTOINCREMENT, site TEXT NOT NULL, event TEXT NOT NULL, page TEXT, ts TEXT NOT NULL, referrer_host TEXT, utm_source TEXT, utm_medium TEXT, utm_campaign TEXT, session_id TEXT)').run();
+      const cols = await db.prepare('PRAGMA table_info(funnel_events_signature)').all();
+      const have = new Set(((cols && cols.results) || []).map(r => r.name));
+      for (const c of ['referrer_host', 'utm_source', 'utm_medium', 'utm_campaign', 'session_id']) {
+        if (!have.has(c)) await db.prepare('ALTER TABLE funnel_events_signature ADD COLUMN ' + c + ' TEXT').run();
+      }
+    })().catch(e => { funnelReady = null; throw e; });
+  }
+  return funnelReady;
+}
+function cleanHost(v) { if (typeof v !== 'string') return null; const s = v.trim().toLowerCase().slice(0, 120); return /^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)*$/.test(s) ? s : null; }
+function cleanUtm(v) { if (typeof v !== 'string') return null; const s = v.replace(/[\u0000-\u001f\u007f<>"']/g, '').trim().slice(0, 120); return s || null; }
+function cleanSid(v) { if (typeof v !== 'string') return null; const s = v.trim().slice(0, 80); return /^[A-Za-z0-9_-]+$/.test(s) ? s : null; }
 export const SCHEMA = 'CREATE TABLE IF NOT EXISTS licenses_signature (key TEXT PRIMARY KEY, session TEXT UNIQUE NOT NULL, payment_intent TEXT, email TEXT, amount INTEGER, currency TEXT, livemode INTEGER, event TEXT, created TEXT NOT NULL, revoked INTEGER NOT NULL DEFAULT 0)';
 export async function handleWebhook(req, env) {
   const body = await req.text();
@@ -44,6 +64,28 @@ export async function handleWebhook(req, env) {
     .bind(newKey(), o.id, o.payment_intent || null, email, o.amount_total ?? null, o.currency || null, ev.livemode ? 1 : 0, ev.id || null, new Date().toISOString()).run();
   return json({ received: true });
 }
+export function keyEmailText(key) {
+  return 'Here is your Mila Signature Pro license key.\n\n' +
+    'Your license key:\n' + key + '\n\n' +
+    'Switch Pro on in any browser:\n' +
+    '1. Go to https://signature.milatech.tech/activate\n' +
+    '2. Paste your key and click Activate.\n\n' +
+    'Pro is a one-time payment, no subscription. Every Pro purchase comes with a 14-day money-back guarantee: if it is not right for you, just reply to this email for a full refund.\n\n' +
+    'Questions? Email us at edward@milatech.tech.\n\n- Mila Tech';
+}
+export function keyEmailHtml(key) {
+  const url = 'https://signature.milatech.tech/activate';
+  return '<div style="font-family:Arial,Helvetica,sans-serif;max-width:560px;margin:0 auto;color:#1c1a26;padding:24px">' +
+    '<p style="font-size:20px;font-weight:700;margin:0 0 4px">Mila Tech</p>' +
+    '<p style="margin:0 0 18px;color:#555">Here is your Mila Signature Pro license key.</p>' +
+    '<p style="margin:0 0 6px">Your license key:</p>' +
+    '<p style="font-family:Consolas,Menlo,monospace;font-size:18px;font-weight:700;letter-spacing:1px;background:#f4f1ff;border:1px solid #ddd3fa;border-radius:10px;padding:12px 14px;margin:0 0 18px">' + key + '</p>' +
+    '<p style="margin:0 0 6px">Switch Pro on in any browser:</p>' +
+    '<p style="margin:0 0 18px">1. Go to <a href="' + url + '">' + url + '</a><br>2. Paste your key and click Activate.</p>' +
+    '<p style="margin:0 0 18px;color:#555">Pro is a one-time payment, no subscription. Every Pro purchase comes with a 14-day money-back guarantee: if it is not right for you, just reply to this email for a full refund.</p>' +
+    '<p style="color:#555">Questions? Email us at <a href="mailto:edward@milatech.tech">edward@milatech.tech</a>.</p>' +
+    '<p style="color:#555">- Mila Tech</p></div>';
+}
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);
@@ -61,7 +103,52 @@ export default {
       const row = await env.DB.prepare('SELECT 1 AS ok FROM licenses_signature WHERE key = ? AND revoked = 0').bind(key).first();
       return json({ valid: !!row });
     }
-    if (p === '/buy') { if (!env.PAYMENT_LINK_URL) return Response.redirect(url.origin + '/pro', 302); return new Response(null, { status: 303, headers: { location: env.PAYMENT_LINK_URL, 'cache-control': 'no-store' } }); }
+    if (p === '/buy') {
+      if (!env.PAYMENT_LINK_URL) return Response.redirect(url.origin + '/pro', 302);
+      const ref = url.searchParams.get('client_reference_id') || '';
+      let loc = env.PAYMENT_LINK_URL;
+      if (/^[A-Za-z0-9_-]{1,120}$/.test(ref)) loc += (loc.includes('?') ? '&' : '?') + 'client_reference_id=' + encodeURIComponent(ref);
+      return new Response(null, { status: 303, headers: { location: loc, 'cache-control': 'no-store' } });
+    }
+    if (p === '/api/recover') {
+  if (req.method !== 'POST') return json({ error: 'method not allowed' }, 405);
+  let d; try { const t = await req.text(); if (t.length > 512) return json({ error: 'too large' }, 413); d = JSON.parse(t); } catch { return json({ error: 'invalid json' }, 400); }
+  const email = d && typeof d.email === 'string' ? d.email.trim().toLowerCase() : '';
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) || email.length > 254) return json({ error: 'invalid email' }, 400);
+  const ip = req.headers.get('cf-connecting-ip') || '';
+  const since = new Date(Date.now() - 3600e3).toISOString();
+  try {
+    await env.DB.prepare('CREATE TABLE IF NOT EXISTS recover_log_signature (id INTEGER PRIMARY KEY AUTOINCREMENT, email TEXT, ip TEXT, ts TEXT NOT NULL)').run();
+    const byEmail = await env.DB.prepare('SELECT COUNT(*) AS c FROM recover_log_signature WHERE email = ? AND ts > ?').bind(email, since).first();
+    const byIp = ip ? await env.DB.prepare('SELECT COUNT(*) AS c FROM recover_log_signature WHERE ip = ? AND ts > ?').bind(ip, since).first() : { c: 0 };
+    if ((byEmail && byEmail.c >= 3) || (byIp && byIp.c >= 10)) return json({ error: 'too many requests, try again later' }, 429);
+    await env.DB.prepare('INSERT INTO recover_log_signature (email, ip, ts) VALUES (?, ?, ?)').bind(email, ip, new Date().toISOString()).run();
+  } catch { return json({ error: 'store failed' }, 500); }
+  const generic = { ok: true, message: 'If a Pro purchase matches that email, your license key is on its way to that inbox.' };
+  const row = await env.DB.prepare('SELECT key FROM licenses_signature WHERE lower(email) = ? AND revoked = 0 ORDER BY created DESC LIMIT 1').bind(email).first();
+  if (!row) return json(generic);
+  if (env.RESEND_API_KEY) {
+    try {
+      const r = await fetch('https://api.resend.com/emails', { method: 'POST', headers: { authorization: 'Bearer ' + env.RESEND_API_KEY, 'content-type': 'application/json' }, body: JSON.stringify({ from: 'Mila Tech <keys@milatech.tech>', to: [email], reply_to: 'edward@milatech.tech', subject: 'Your Mila Signature Pro license key', text: keyEmailText(row.key), html: keyEmailHtml(row.key) }) });
+      if (!r.ok) console.error('recover send failed', r.status);
+    } catch (e) { console.error('recover send error', String(e).slice(0, 200)); }
+    return json(generic);
+  }
+  return json({ ok: true, key: row.key, message: 'Here is your license key.' });
+}
+    if (p === '/api/event') {
+  if (req.method !== 'POST') return json({ error: 'method not allowed' }, 405);
+  let d; try { const t = await req.text(); if (t.length > 2048) return json({ error: 'too large' }, 413); d = JSON.parse(t); } catch { return json({ error: 'invalid json' }, 400); }
+  const EV = new Set(['tool_started', 'tool_completed', 'pro_viewed', 'pro_clicked']);
+  if (!d || !EV.has(d.e)) return json({ error: 'invalid event' }, 400);
+  const page = typeof d.p === 'string' ? d.p.slice(0, 200) : '';
+  try {
+    await ensureFunnel(env.DB);
+    await env.DB.prepare('INSERT INTO funnel_events_signature (site, event, page, ts, referrer_host, utm_source, utm_medium, utm_campaign, session_id) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)')
+      .bind('signature', d.e, page, new Date().toISOString(), cleanHost(d.referrer_host), cleanUtm(d.utm_source), cleanUtm(d.utm_medium), cleanUtm(d.utm_campaign), cleanSid(d.session_id)).run();
+  } catch { return json({ error: 'store failed' }, 500); }
+  return json({ ok: true });
+}
     if (p.startsWith('/api/')) return json({ error: 'not found' }, 404);
     if (p.length > 1 && p.endsWith('/')) return Response.redirect(url.origin + p.replace(/\/+$/, '') + url.search, 301);
     if (p.endsWith('.html')) return Response.redirect(url.origin + (p === '/index.html' ? '/' : p.slice(0, -5)) + url.search, 301);

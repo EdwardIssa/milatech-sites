@@ -17,7 +17,79 @@ if (proKey) {
   fetch('/api/license?key=' + encodeURIComponent(proKey)).then(function(r){ return r.json(); }).then(function(j){ if (j && j.valid === false) { LS.del('ps_pro_key'); location.reload(); } }).catch(function(){});
 }
 $$('[data-pro-state]').forEach(function(el){ el.textContent = pro ? 'Pro is active on this browser' : el.textContent; });
+/* Buyer-source capture (2026-12-18): first-touch referrer HOST + utm_* from the landing
+   URL, plus a random per-session id, kept in sessionStorage only (no cookie, no IP,
+   no full referrer URL, no stub content). session_id rides to Stripe as client_reference_id via /buy. */
+var mtSrc = (function(){
+  var out = { referrer_host: null, utm_source: null, utm_medium: null, utm_campaign: null, session_id: null };
+  try {
+    var ss = window.sessionStorage;
+    var sid = null;
+    try { sid = ss.getItem('mt_sid'); } catch (_) {}
+    if (!sid || !/^[A-Za-z0-9_-]{8,80}$/.test(sid) || sid.indexOf('ps_') !== 0) {
+      var hex = '';
+      if (window.crypto && crypto.getRandomValues) { var b = new Uint8Array(16); crypto.getRandomValues(b); for (var i = 0; i < b.length; i++) hex += ('0' + b[i].toString(16)).slice(-2); }
+      else { for (var j = 0; j < 32; j++) hex += '0123456789abcdef'[Math.floor(Math.random() * 16)]; }
+      sid = 'ps_' + hex;
+      try { ss.setItem('mt_sid', sid); } catch (_) {}
+    }
+    out.session_id = sid;
+    var stored = null;
+    try { stored = JSON.parse(ss.getItem('mt_src') || 'null'); } catch (_) {}
+    if (stored && typeof stored === 'object') {
+      out.referrer_host = stored.referrer_host || null;
+      out.utm_source = stored.utm_source || null;
+      out.utm_medium = stored.utm_medium || null;
+      out.utm_campaign = stored.utm_campaign || null;
+    } else {
+      try { if (document.referrer) { var rh = new URL(document.referrer).hostname; if (rh && rh !== location.hostname) out.referrer_host = rh; } } catch (_) {}
+      try {
+        var q = new URLSearchParams(location.search);
+        out.utm_source = q.get('utm_source') || null;
+        out.utm_medium = q.get('utm_medium') || null;
+        out.utm_campaign = q.get('utm_campaign') || null;
+      } catch (_) {}
+      try { ss.setItem('mt_src', JSON.stringify({ referrer_host: out.referrer_host, utm_source: out.utm_source, utm_medium: out.utm_medium, utm_campaign: out.utm_campaign })); } catch (_) {}
+      try { if (out.referrer_host) ss.setItem('mt_ref', out.referrer_host); } catch (_) {}
+      try { if (out.utm_source || out.utm_medium || out.utm_campaign) ss.setItem('mt_utm', JSON.stringify({ utm_source: out.utm_source, utm_medium: out.utm_medium, utm_campaign: out.utm_campaign })); } catch (_) {}
+    }
+  } catch (_) {}
+  return out;
+})();
+function mtrack(e){ try { var b = JSON.stringify({ e: e, p: location.pathname, referrer_host: mtSrc.referrer_host, utm_source: mtSrc.utm_source, utm_medium: mtSrc.utm_medium, utm_campaign: mtSrc.utm_campaign, session_id: mtSrc.session_id }); if (navigator.sendBeacon) { navigator.sendBeacon('/api/event', new Blob([b], { type: 'text/plain' })); } else { fetch('/api/event', { method: 'POST', body: b, headers: { 'content-type': 'text/plain' }, keepalive: true }).catch(function(){}); } } catch (_) {} }
+document.addEventListener('click', function(e){ var el = e.target; while (el && el !== document) { if (el.tagName === 'A') { var h = el.getAttribute('href') || ''; var isBuy = false; try { isBuy = el.pathname === '/buy'; } catch (_) {} if (!isBuy) isBuy = (h === '/buy' || h.slice(-4) === '/buy'); if (isBuy) { mtrack('pro_clicked'); if (mtSrc.session_id) { try { el.setAttribute('href', '/buy?client_reference_id=' + encodeURIComponent(mtSrc.session_id)); } catch (_) {} } } break; } el = el.parentNode; } });
+var fnlObsViewed = false;
 if (!root) return;
+/* ---------- funnel: tool_started + completion panel ---------- */
+var fnlStarted = false;
+function fnlStart(){ if (fnlStarted) return; fnlStarted = true; mtrack('tool_started'); }
+root.addEventListener('input', fnlStart);
+root.addEventListener('change', fnlStart);
+var fnlPanel = document.createElement('div');
+fnlPanel.className = 'fnl-panel'; fnlPanel.hidden = true; fnlPanel.setAttribute('role', 'status');
+fnlPanel.innerHTML = '<button type="button" class="fnl-x" aria-label="Close">&times;</button>' +
+  '<p class="fnl-title">Your pay stub PDF is ready.</p>' +
+  '<p class="fnl-sub">Mila Pay Stub Pro adds:</p>' +
+  '<ul class="ticks fnl-list"><li>Modern, Minimal and Bold templates</li><li>Your logo and brand color</li><li>No &quot;Made with Mila Pay Stub&quot; footer</li><li>Saved employees</li><li>Batch stubs from a spreadsheet (ZIP of PDFs)</li><li>Pay stub history on your device</li><li>No ads</li></ul>' +
+  '<p class="fnl-price">Pro is a one-time $9.</p>' +
+  '<div class="fnl-row"><a class="btn fnl-buy" href="/buy">Get Pro</a><button type="button" class="ghost fnl-again">Make another</button></div>';
+var fnlActions = $('.actions', root);
+if (fnlActions && fnlActions.parentNode) fnlActions.parentNode.insertBefore(fnlPanel, fnlActions.nextSibling); else root.appendChild(fnlPanel);
+$('.fnl-x', fnlPanel).addEventListener('click', function(){ fnlPanel.hidden = true; });
+$('.fnl-again', fnlPanel).addEventListener('click', function(){ fnlPanel.hidden = true; window.scrollTo({ top: root.offsetTop - 70, behavior: 'smooth' }); });
+function fnlComplete(title){
+  mtrack('tool_completed');
+  if (pro) return;
+  if (title) $('.fnl-title', fnlPanel).textContent = title;
+  fnlPanel.hidden = false;
+  mtrack('pro_viewed');
+  try { fnlPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) {}
+}
+var fnlUpsellEl = document.querySelector('.procta');
+if (fnlUpsellEl && 'IntersectionObserver' in window) {
+  var fnlObs = new IntersectionObserver(function(es){ es.forEach(function(en){ if (en.isIntersecting && !fnlObsViewed) { fnlObsViewed = true; mtrack('pro_viewed'); fnlObs.disconnect(); } }); }, { threshold: 0.35 });
+  fnlObs.observe(fnlUpsellEl);
+}
 
 /* ---------- state ---------- */
 function blank(){
@@ -269,8 +341,8 @@ function ready(){ var Rr = R(); if (!(S.employer || '').trim() || !(S.empName ||
 function afterExport(){ saveHistory(); LS.set('ps_draft', S); }
 function ensurePDF(cb){ if (window.jspdf) return cb(); var b = $('#dl-btn'); b.disabled = true; b.textContent = 'Preparing PDF...'; var s = document.createElement('script'); s.src = window.PS_JSPDF; s.integrity = window.PS_JSPDF_SRI; s.crossOrigin = 'anonymous';
   s.onload = function(){ b.disabled = false; b.textContent = 'Download PDF'; cb(); }; s.onerror = function(){ b.disabled = false; b.textContent = 'Download PDF'; alert('Could not load the PDF engine. Check your connection and try again, or use Print and choose Save as PDF.'); }; document.head.appendChild(s); }
-$('#dl-btn').addEventListener('click', function(){ var why = ready(); if (why) { alert(why); return; } ensurePDF(function(){ try { var d = buildPDF(S); d.save(fname(S)); afterExport(); } catch(e){ alert('Sorry, the PDF could not be created: ' + e.message); } }); });
-$('#print-btn').addEventListener('click', function(){ var why = ready(); if (why) { alert(why); return; } afterExport(); window.print(); });
+$('#dl-btn').addEventListener('click', function(){ var why = ready(); if (why) { alert(why); return; } ensurePDF(function(){ try { var d = buildPDF(S); d.save(fname(S)); afterExport(); fnlComplete('Your pay stub PDF is ready.'); } catch(e){ alert('Sorry, the PDF could not be created: ' + e.message); } }); });
+$('#print-btn').addEventListener('click', function(){ var why = ready(); if (why) { alert(why); return; } afterExport(); fnlComplete('Your pay stub is ready to print.'); window.print(); });
 
 /* ---------- batch stubs (Pro) ---------- */
 function crc32(u){ var t = crc32.t; if (!t) { t = crc32.t = new Uint32Array(256); for (var n = 0; n < 256; n++) { var c = n; for (var k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } }
@@ -320,10 +392,10 @@ $('#batch-run').addEventListener('click', function(){
   $('#batch-go').hidden = false;
 });
 function goodBatch(){ return batch.filter(function(b){ return !b.bad; }); }
-$('#batch-pdf').addEventListener('click', function(){ ensurePDF(function(){ var g = goodBatch(); if (!g.length) return; var d = newDoc('Pay stubs ' + S.payDate); g.forEach(function(b, i){ if (i) d.addPage(); drawStub(d, b.St, b.R); }); d.save('Pay-stubs-' + (S.payDate || today()) + '.pdf'); LS.set('ps_draft', S); }); });
+$('#batch-pdf').addEventListener('click', function(){ ensurePDF(function(){ var g = goodBatch(); if (!g.length) return; var d = newDoc('Pay stubs ' + S.payDate); g.forEach(function(b, i){ if (i) d.addPage(); drawStub(d, b.St, b.R); }); d.save('Pay-stubs-' + (S.payDate || today()) + '.pdf'); LS.set('ps_draft', S); fnlComplete('Your pay stubs PDF is ready.'); }); });
 $('#batch-zip').addEventListener('click', function(){ ensurePDF(function(){ var g = goodBatch(); if (!g.length) return; var files = [], used = {};
   g.forEach(function(b){ var d = newDoc('Pay stub ' + b.St.empName); drawStub(d, b.St, b.R); footers(d); var nm = fname(b.St); if (used[nm]) { used[nm]++; nm = nm.replace(/\.pdf$/, '-' + used[nm] + '.pdf'); } else used[nm] = 1; files.push({name: nm, data: new Uint8Array(d.output('arraybuffer'))}); });
-  dl(zipStore(files), 'Pay-stubs-' + (S.payDate || today()) + '.zip'); }); });
+  dl(zipStore(files), 'Pay-stubs-' + (S.payDate || today()) + '.zip'); fnlComplete('Your pay stubs ZIP is ready.'); }); });
 $('#batch-pdf').addEventListener('click', function(){}, {once: false});
 
 /* ---------- init ---------- */
